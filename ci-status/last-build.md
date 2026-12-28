@@ -1,6 +1,6 @@
-run: 52265279991
+run: 52267091402
 result: failure
-time: 2026-12-28T09:28:50Z
+time: 2026-12-28T09:37:48Z
 
 ## error excerpt
 ```
@@ -52,20 +52,20 @@ time: 2026-12-28T09:28:50Z
 ```
 ## prune log
 ```
-PRUNE_RM rm-manga: MangaInpaintModelControls.kt
-PRUNE_RM rm-manga: MangaLocalCapabilities.kt
-PRUNE_RM rm-manga: MangaModelSection.kt
-PRUNE_RM rm-manga: MangaOcrOptionsControls.kt
-PRUNE_RM rm-manga: MangaOptionItems.kt
-PRUNE_RM rm-manga: MangaTranslationContract.kt
-PRUNE_RM rm-manga: MangaTranslationDiagnosticsSheet.kt
-PRUNE_RM rm-manga: MangaTranslationGlobalSettingsContent.kt
-PRUNE_RM rm-manga: MangaTranslationOptions.kt
-PRUNE_RM rm-manga: MangaTranslationSheet.kt
-PRUNE_RM rm-manga: MangaTranslationStatus.kt
-PRUNE_RM rm-manga: MangaTranslationViewModel.kt
-PRUNE_SUMMARY 改动 7 处，删除 14 文件，warnings=[]
-PRUNE_DONE 批次 6 已提交
+PRUNE_SAME rm-manga: MangaInpaintModelControls.kt
+PRUNE_SAME rm-manga: MangaLocalCapabilities.kt
+PRUNE_SAME rm-manga: MangaModelSection.kt
+PRUNE_SAME rm-manga: MangaOcrOptionsControls.kt
+PRUNE_SAME rm-manga: MangaOptionItems.kt
+PRUNE_SAME rm-manga: MangaTranslationContract.kt
+PRUNE_SAME rm-manga: MangaTranslationDiagnosticsSheet.kt
+PRUNE_SAME rm-manga: MangaTranslationGlobalSettingsContent.kt
+PRUNE_SAME rm-manga: MangaTranslationOptions.kt
+PRUNE_SAME rm-manga: MangaTranslationSheet.kt
+PRUNE_SAME rm-manga: MangaTranslationStatus.kt
+PRUNE_SAME rm-manga: MangaTranslationViewModel.kt
+PRUNE_SUMMARY 改动 0 处，删除 0 文件，warnings=['mr-translation-state', 'mr-page-callbacks', 'mr-footer', 'mr-translate-sheet', 'manga-screen', 'ov-translate-action', 'manga-sheets', 'cfg-translation-focus', 'cfg-translation-item', 'nav-translation-vm']
+PRUNE_NOOP 没有需要改动的文件
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -97,7 +97,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 16s
-164 actionable tasks: 90 executed, 74 from cache
+BUILD FAILED in 1m 38s
+164 actionable tasks: 88 executed, 76 from cache
 ::endgroup::
 ```
