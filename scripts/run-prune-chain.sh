@@ -2,7 +2,7 @@
 # 拾阅裁剪链：按固定顺序执行全部 prune 脚本，日志写入 /tmp/prune.log。
 # 后续批次只需在 CHAIN 里追加脚本名（本文件改动也会触发构建），workflow 不用再改。
 # 容错：某脚本因「改动已全部落地、无东西可提交」而退出非 0 时，视为跳过而非失败。
-# rev: prune-chain-8（9h + 修复一 + 修复二）
+# rev: prune-chain-9（接入 9i：等值比较折叠）
 set -euo pipefail
 
 LOG=/tmp/prune.log
@@ -27,6 +27,7 @@ CHAIN=(
   prune-batch9g.py
   prune-batch9h-repair.py
   prune-batch9h-repair2.py
+  prune-batch9i.py
   prune-empty-koin.py
   prune-guard-baseline.py
 )
