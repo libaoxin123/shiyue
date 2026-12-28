@@ -1,6 +1,6 @@
-run: 52338043160
+run: 52340880336
 result: success
-time: 2026-12-28T16:45:08Z
+time: 2026-12-28T16:58:08Z
 
 ## error excerpt
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- * [new tag]         v0.1.44    -> v0.1.44
- * [new tag]         v0.1.45    -> v0.1.45
- * [new tag]         v0.1.48    -> v0.1.48
- * [new tag]         v0.1.49    -> v0.1.49
- * [new tag]         v0.1.53    -> v0.1.53
  * [new tag]         v0.1.54    -> v0.1.54
+ * [new tag]         v0.1.57    -> v0.1.57
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   bee9e40..f963f86  main -> main
-PRUNE_REPAIR 9l1: 补回 2 个文件
-  ui/widget/components/coui/CouiPageBackdrop.kt
-  ui/widget/components/mochi/KeyboardClick.kt
+   d9e20df..e400577  main -> main
+PRUNE_9L2: /ui/widget/components/AppTextField.kt 删除 2 处 AppCouiTextField 死分支
+PRUNE_9L2: /ui/widget/components/SearchBar.kt 删除 1 处 AppCouiSearchBar 死分支
+PRUNE_9L2: 共 4 处改动
+  ui/widget/components/AppTextField.kt
+  ui/widget/components/SearchBar.kt
+  ui/widget/components/coui/AppCouiTextField.kt
+  ui/widget/components/coui/AppCouiSearchBar.kt
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -81,7 +81,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798475871088.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798476775594.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 9s
+BUILD SUCCESSFUL in 4m 50s
 171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
