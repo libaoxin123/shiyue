@@ -1,6 +1,6 @@
-run: 52322605295
+run: 52325006006
 result: failure
-time: 2026-12-28T15:16:02Z
+time: 2026-12-28T15:26:52Z
 
 ## error excerpt
 ```
@@ -27,14 +27,14 @@ time: 2026-12-28T15:16:02Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SplicedColumnGroup.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SelectionItemCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
-/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
-/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/modalBottomSheet/AppModalBottomSheet.kt
-/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/navigation/AppNavigationBar.kt
 --
 /tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt:766:64 Unresolved reference 'recordReaderWhileSelecting'.
 /tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/main/MainScreen.kt:385:21 Cannot infer type for type parameter 'E'. Specify it explicitly.
@@ -60,18 +60,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-  app/src/main/java/io/legado/app/ui/theme/hazeStyle/HazeLegado.kt: PRUNE_9J if: 消除常量分支 4 处
-  app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt: PRUNE_9J val: 常量布尔局部替换 2 处
-  app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt: PRUNE_9J if: 消除常量分支 2 处
-  app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt: PRUNE_9J if: 消除常量分支 1 处
-  app/src/main/java/io/legado/app/ui/book/read/ReaderSelectionMenuSurface.kt: PRUNE_9J if: 消除常量分支 1 处
-  app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt: PRUNE_9J if: 消除常量分支 1 处
-  app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt: PRUNE_9J val: 常量布尔局部替换 1 处
-  app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt: PRUNE_9J if: 消除常量分支 1 处
-  app/src/main/java/io/legado/app/ui/book/readaloud/ReadAloudBarCapsule.kt: PRUNE_9J if: 消除常量分支 4 处
-  app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt: PRUNE_9J val: 常量布尔局部替换 3 处
-  app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt: PRUNE_9J if: 消除常量分支 6 处
-PRUNE_9J: 39 个文件
+hint: Disable this message with "git config set advice.mergeConflict false"
+PRUNE_WARN repair: 回滚冲突，跳过
+PRUNE_REPAIR import: ui/widget/components/AppScaffold.kt 清掉 7 条引擎 import
+PRUNE_REPAIR import: ui/widget/components/AppTextField.kt 清掉 3 条引擎 import
+PRUNE_REPAIR import: ui/widget/components/navigation/AppNavigationBar.kt 清掉 1 条引擎 import
+PRUNE_SAME repair: 9h 内容已收敛
+=== prune-batch9h-repair2.py ===
+PRUNE_SAME repair2: 无重复局部声明
+=== prune-batch9i.py ===
+PRUNE_SAME 9i: 无引擎等值比较可折叠
+=== prune-batch9j.py ===
+PRUNE_SAME 9j: 无常量死分支
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -105,7 +105,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 11s
-164 actionable tasks: 89 executed, 75 from cache
+BUILD FAILED in 1m 55s
+164 actionable tasks: 88 executed, 76 from cache
 ::endgroup::
 ```
