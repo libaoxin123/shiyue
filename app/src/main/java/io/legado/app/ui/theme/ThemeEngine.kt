@@ -53,28 +53,17 @@ object ThemeEngine {
         useBuiltInPalette: Boolean = false,
     ): ColorScheme {
         val resolvedMode = resolveMode(mode = mode, forceOpaque = forceOpaque)
-        val useOxygenDefaults = composeEngine == ComposeEngine.Oxygen && useBuiltInPalette
-        val baseColorScheme = if (useOxygenDefaults) {
-            oxygenDefaultColorScheme(darkTheme)
-        } else if (
-            composeEngine == ComposeEngine.Coui && useBuiltInPalette &&
-            resolvedMode == AppThemeMode.Dynamic && ThemeResolver.isCouiSupported()
-        ) {
-            couiDefaultColorScheme(darkTheme)
-        } else {
-            resolveBaseColorScheme(
-                context = context,
-                mode = resolvedMode,
-                darkTheme = darkTheme,
-                paletteStyle = paletteStyle,
-                materialVersion = materialVersion,
-                customSeedColor = customSeedColor,
-                customContrast = customContrast,
-            )
-        }
-
+        val baseColorScheme = resolveBaseColorScheme(
+            context = context,
+            mode = resolvedMode,
+            darkTheme = darkTheme,
+            paletteStyle = paletteStyle,
+            materialVersion = materialVersion,
+            customSeedColor = customSeedColor,
+            customContrast = customContrast,
+        )
         val colors = baseColorScheme.applyAmoledIfNeeded(darkTheme = darkTheme, isAmoled = isAmoled)
-        return if (useOxygenDefaults) colors else colors.applyTransparentIfNeeded(mode = resolvedMode, forceOpaque = forceOpaque)
+        return colors.applyTransparentIfNeeded(mode = resolvedMode, forceOpaque = forceOpaque)
     }
 
     private fun resolveMode(

@@ -208,59 +208,12 @@ private fun AppThemeActual(
         LocalLegadoThemeColors provides themeColors,
         LocalDensity provides appDensity,
     ) {
-        when (themeColors.composeEngine) {
-            ComposeEngine.Miuix -> {
-                MiuixThemeWrapper(
-                    themeColors = themeColors,
-                    customFontFamily = customFontFamily,
-                    applyBackground = applyBackground,
-                    content = effectiveContent
-                )
-            }
-            ComposeEngine.Mochi -> {
-                val parentRegistry = LocalMochiBackdropRegistry.current
-                val registry = parentRegistry ?: remember { MochiBackdropRegistry() }
-                CompositionLocalProvider(LocalMochiBackdropRegistry provides registry) {
-                    val themedContent: @Composable () -> Unit = {
-                        MaterialThemeWrapper(themeColors, customFontFamily, applyBackground) {
-                            ProvideMochiTheme(themeColors.colorScheme, themeColors.isDark, content = effectiveContent)
-                        }
-                    }
-                    if (parentRegistry == null) {
-                        val backdrop = registry.currentSheet?.let { Modifier.mochiSheetBackdrop(it) }
-                        Box(backdrop ?: Modifier, propagateMinConstraints = true) { themedContent() }
-                    } else {
-                        themedContent()
-                    }
-                }
-            }
-            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Coui -> {
-                MaterialThemeWrapper(
-                    themeColors = themeColors,
-                    customFontFamily = customFontFamily,
-                    applyBackground = applyBackground,
-                ) {
-                    if (themeColors.composeEngine == ComposeEngine.Oxygen) {
-                        ProvideOxygenTheme(useDefaultColors = useBuiltInPalette, content = effectiveContent)
-                    } else if (themeColors.composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
-                        ProvideCouiTheme(themeColors.isDark, useBuiltInPalette) {
-                            if (appShellSettings.eInkGlobalMode) {
-                                effectiveContent()
-                            } else {
-                                // COUI 菜单的玻璃材质要采样所属窗口的内容根；单参数版保留隔离，
-                                // 与 Mochi 分支一样用 propagateMinConstraints 保持内容测量不变。
-                                ProvideCouiMenuBackdrop { backdropModifier ->
-                                    Box(backdropModifier, propagateMinConstraints = true) {
-                                        effectiveContent()
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        effectiveContent()
-                    }
-                }
-            }
+        MaterialThemeWrapper(
+            themeColors = themeColors,
+            customFontFamily = customFontFamily,
+            applyBackground = applyBackground,
+        ) {
+            effectiveContent()
         }
     }
 }
