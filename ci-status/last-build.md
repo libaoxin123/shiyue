@@ -1,6 +1,6 @@
-run: 52326273357
-result: failure
-time: 2026-12-28T15:34:29Z
+run: 52327959518
+result: success
+time: 2026-12-28T15:45:16Z
 
 ## error excerpt
 ```
@@ -35,20 +35,6 @@ time: 2026-12-28T15:34:29Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
---
-/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:184:30 Cannot infer type for type parameter 'R'. Specify it explicitly.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:185:21 None of the following candidates is applicable:
-/tmp/build.log-
-/tmp/build.log-fun AppText(text: String, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit
-/tmp/build.log-fun AppText(text: AnnotatedString, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit:
-/tmp/build.log-  Argument type mismatch: actual type is 'String', but 'AnnotatedString' was expected.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:188:38 Argument type mismatch: actual type is 'Color', but 'FontFamily?' was expected.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:229:9 None of the following candidates is applicable:
-/tmp/build.log-
-/tmp/build.log-fun AppText(text: String, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit
-/tmp/build.log-fun AppText(text: AnnotatedString, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit:
-/tmp/build.log-  Argument type mismatch: actual type is 'String', but 'AnnotatedString' was expected.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:232:26 Argument type mismatch: actual type is 'Color', but 'FontFamily?' was expected.
 ```
 ## prune warn
 ```
@@ -70,8 +56,8 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
  * [new tag]         v0.1.49    -> v0.1.49
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   7af59a1..7d28efd  main -> main
-PRUNE_9J_REPAIR: 7 个文件
+   536032a..e1315af  main -> main
+PRUNE_REVERT 9j: 还原 38 个文件到 9i 基线
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -88,16 +74,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-   > Kotlin compiler: CANNOT_INFER_PARAMETER_TYPE
-       Kotlin compiler error
-         Cannot infer type for type parameter 'R'. Specify it explicitly.
-         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:184
+> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
+> Task :app:mergeAppCoreDebugJavaResource
+> Task :app:dexBuilderAppCoreDebug FROM-CACHE
+> Task :app:mergeProjectDexAppCoreDebug FROM-CACHE
+> Task :app:packageAppCoreDebug
+> Task :app:createAppCoreDebugApkListingFileRedirect
+> Task :app:assembleAppCoreDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798472492092.json
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -105,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 16s
-164 actionable tasks: 90 executed, 74 from cache
+BUILD SUCCESSFUL in 3m 36s
+171 actionable tasks: 92 executed, 79 from cache
 ::endgroup::
 ```
