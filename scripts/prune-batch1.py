@@ -2,10 +2,12 @@
 """拾阅裁剪批次 1：移除视频播放。
 
 策略：保留 MainRouteVideoPlay 路由类（MainActivity、书源入口、RSS 页面还在引用），
-把导航条目改成占位（进即返回），删掉播放器三个实现文件与 Koin 注册。
+把导航条目改成占位（进即返回），删掉播放器三个实现文件、Koin 注册，
+并把 MainActivity 里画中画入口一并摘掉。
 幂等：重复执行不会报错；锚点找不到就判失败，让 CI 红掉而不是默默改错。
 """
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -70,13 +72,37 @@ def patch_koin(src):
         return src
     out = src.replace("import io.legado.app.ui.book.video.VideoPlayerViewModel\n", "")
     out = out.replace("    viewModelOf(::VideoPlayerViewModel)\n", "")
+    if "VideoPlayerViewModel" in out:
+        return None
     return out
 
 
 patch(KOIN, patch_koin, "koin-video")
 
 
-# 3. 阅读菜单：默认启用的按钮去掉「朗读」
+# 3. MainActivity：去掉画中画入口
+MAIN_ACT = "app/src/main/java/io/legado/app/ui/main/MainActivity.kt"
+
+def patch_main_activity(src):
+    if "enterVideoPip" not in src:
+        return src
+    out = src.replace("import io.legado.app.ui.book.video.enterVideoPip\n", "")
+    out = re.sub(
+        r"\n        if \(!isVideoRouteOnTop\) return\n"
+        r"        if \(!VideoPlay\.state\.value\.isPlaying\) return\n"
+        r"        enterVideoPip\(\)\n",
+        "\n",
+        out,
+    )
+    if "enterVideoPip" in out:
+        return None
+    return out
+
+
+patch(MAIN_ACT, patch_main_activity, "main-activity-pip")
+
+
+# 4. 阅读菜单：默认启用的按钮去掉「朗读」
 BTN = "app/src/main/java/io/legado/app/ui/book/read/ReadButtonConfigDelegate.kt"
 
 def patch_buttons(src):
@@ -97,7 +123,7 @@ def patch_buttons(src):
 patch(BTN, patch_buttons, "default-buttons")
 
 
-# 4. 删除视频播放三个实现文件
+# 5. 删除视频播放三个实现文件
 VIDEO_FILES = [
     "app/src/main/java/io/legado/app/ui/book/video/VideoPlayerContract.kt",
     "app/src/main/java/io/legado/app/ui/book/video/VideoPlayerScreen.kt",

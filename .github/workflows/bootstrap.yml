@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-video
+      SHIYUE_REV: prune-video-2
     steps:
       - name: Checkout
         uses: actions/checkout@v5
