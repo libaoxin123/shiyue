@@ -1,6 +1,6 @@
-run: 52325006006
+run: 52326273357
 result: failure
-time: 2026-12-28T15:26:52Z
+time: 2026-12-28T15:34:29Z
 
 ## error excerpt
 ```
@@ -36,19 +36,19 @@ time: 2026-12-28T15:26:52Z
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
 --
-/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt:766:64 Unresolved reference 'recordReaderWhileSelecting'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/main/MainScreen.kt:385:21 Cannot infer type for type parameter 'E'. Specify it explicitly.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/main/MainScreen.kt:672:92 Unresolved reference 'backdrop' on receiver of type 'Nothing'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:216:55 Unresolved reference 'scrollBehavior' on receiver of type 'Nothing'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:226:127 Unresolved reference 'value' on receiver of type 'Nothing'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:172:41 Unresolved reference 'summary' on receiver of type 'Nothing'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:172:65 Function invocation 'disabled()' expected.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:175:17 None of the following candidates is applicable:
+/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:184:30 Cannot infer type for type parameter 'R'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:185:21 None of the following candidates is applicable:
 /tmp/build.log-
-/tmp/build.log-fun Icon(painter: Painter, contentDescription: String?, modifier: Modifier = ..., tint: Color = ...): Unit:
-/tmp/build.log-  Argument type mismatch: actual type is 'Any', but 'Color' was expected.
+/tmp/build.log-fun AppText(text: String, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit
+/tmp/build.log-fun AppText(text: AnnotatedString, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit:
+/tmp/build.log-  Argument type mismatch: actual type is 'String', but 'AnnotatedString' was expected.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:188:38 Argument type mismatch: actual type is 'Color', but 'FontFamily?' was expected.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:229:9 None of the following candidates is applicable:
 /tmp/build.log-
-/tmp/build.log-fun Icon(painter: Painter, tint: ColorProducer?, contentDescription: String?, modifier: Modifier = ...): Unit:
+/tmp/build.log-fun AppText(text: String, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit
+/tmp/build.log-fun AppText(text: AnnotatedString, modifier: Modifier = ..., color: Color = ..., fontSize: TextUnit = ..., fontStyle: FontStyle? = ..., fontWeight: FontWeight? = ..., fontFamily: FontFamily? = ..., letterSpacing: TextUnit = ..., textDecoration: TextDecoration? = ..., textAlign: TextAlign? = ..., lineHeight: TextUnit = ..., overflow: TextOverflow = ..., softWrap: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., onTextLayout: ((TextLayoutResult) -> Unit)? = ..., style: TextStyle? = ...): Unit:
+/tmp/build.log-  Argument type mismatch: actual type is 'String', but 'AnnotatedString' was expected.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:232:26 Argument type mismatch: actual type is 'Color', but 'FontFamily?' was expected.
 ```
 ## prune warn
 ```
@@ -60,18 +60,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-hint: Disable this message with "git config set advice.mergeConflict false"
-PRUNE_WARN repair: 回滚冲突，跳过
-PRUNE_REPAIR import: ui/widget/components/AppScaffold.kt 清掉 7 条引擎 import
-PRUNE_REPAIR import: ui/widget/components/AppTextField.kt 清掉 3 条引擎 import
-PRUNE_REPAIR import: ui/widget/components/navigation/AppNavigationBar.kt 清掉 1 条引擎 import
-PRUNE_SAME repair: 9h 内容已收敛
-=== prune-batch9h-repair2.py ===
-PRUNE_SAME repair2: 无重复局部声明
-=== prune-batch9i.py ===
-PRUNE_SAME 9i: 无引擎等值比较可折叠
-=== prune-batch9j.py ===
-PRUNE_SAME 9j: 无常量死分支
+ * [new tag]         v0.1.39    -> v0.1.39
+ * [new tag]         v0.1.40    -> v0.1.40
+ * [new tag]         v0.1.42    -> v0.1.42
+ * [new tag]         v0.1.43    -> v0.1.43
+ * [new tag]         v0.1.44    -> v0.1.44
+ * [new tag]         v0.1.45    -> v0.1.45
+ * [new tag]         v0.1.48    -> v0.1.48
+ * [new tag]         v0.1.49    -> v0.1.49
+Current branch main is up to date.
+To https://github.com/libaoxin123/shiyue
+   7af59a1..7d28efd  main -> main
+PRUNE_9J_REPAIR: 7 个文件
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -88,10 +88,10 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-   > Kotlin compiler: UNRESOLVED_REFERENCE
+   > Kotlin compiler: CANNOT_INFER_PARAMETER_TYPE
        Kotlin compiler error
-         Unresolved reference 'recordReaderWhileSelecting'.
-         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt:766
+         Cannot infer type for type parameter 'R'. Specify it explicitly.
+         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:184
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -105,7 +105,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 55s
-164 actionable tasks: 88 executed, 76 from cache
+BUILD FAILED in 2m 16s
+164 actionable tasks: 90 executed, 74 from cache
 ::endgroup::
 ```
