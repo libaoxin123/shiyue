@@ -41,18 +41,29 @@ jobs:
     name: Build appCore debug APK
     needs: mirror
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
           ref: main
 
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Build（全流程日志）
         run: |
           exec > >(tee /tmp/build.log) 2>&1
           set -x
           set -e
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
 
           echo "=== submodules ==="
           while read -r name url sha; do
@@ -101,11 +112,11 @@ jobs:
             echo
             echo '## error excerpt'
             echo '```'
-            grep -m1 -A 30 -E "What went wrong|FAILURE:|error:" /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            grep -m1 -A 25 -E "What went wrong|FAILURE:|error:" /tmp/build.log 2>/dev/null | head -35 || echo "no error line"
             echo '```'
             echo '## tail'
             echo '```'
-            tail -30 /tmp/build.log 2>/dev/null || echo "no build log"
+            tail -25 /tmp/build.log 2>/dev/null || echo "no build log"
             echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
