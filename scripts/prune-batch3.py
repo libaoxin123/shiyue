@@ -113,35 +113,42 @@ def patch_koin(src):
     if not any(v in src for v in VMS):
         return src
     lines = src.splitlines(True)
-    out = []
+    drop = set()
     i = 0
     while i < len(lines):
         line = lines[i]
         if any(v in line for v in VMS):
             stripped = line.strip()
-            indent = len(line) - len(line.lstrip(" "))
-            if stripped.startswith("viewModelOf(") or stripped.startswith("import "):
+            if stripped.startswith("import ") or stripped.startswith("viewModelOf("):
                 print(f"PRUNE_LINE koin: {stripped}")
+                drop.add(i)
                 i += 1
                 continue
-            end = None
-            if not stripped.startswith("single") and not stripped.startswith("factory"):
-                for idx in range(i, len(lines)):
-                    if lines[idx].rstrip("\n") == " " * indent + ")" or (
-                        idx > i and lines[idx].strip() == "),"
-                    ):
-                        end = idx
+            open_idx = None
+            for idx in range(i, max(i - 8, -1), -1):
+                if lines[idx].strip().startswith("viewModel {"):
+                    open_idx = idx
+                    break
+            close_idx = None
+            if open_idx is not None:
+                o_indent = len(lines[open_idx]) - len(lines[open_idx].lstrip(" "))
+                for idx in range(i, min(i + 12, len(lines))):
+                    if lines[idx].rstrip("\n") == " " * o_indent + "}":
+                        close_idx = idx
                         break
-            if end is None:
-                print(f"PRUNE_LINE koin: {stripped}")
+            if open_idx is None or close_idx is None:
+                print(f"PRUNE_WARN koin: 无法定位注册块 {stripped}")
+                warnings.append(f"koin-{stripped}")
+                drop.add(i)
                 i += 1
                 continue
-            print(f"PRUNE_BLOCK koin: {stripped} +{end - i} 行")
-            i = end + 1
+            print(f"PRUNE_BLOCK koin: viewModel 块 {close_idx - open_idx + 1} 行 ({stripped})")
+            for idx in range(open_idx, close_idx + 1):
+                drop.add(idx)
+            i = close_idx + 1
             continue
-        out.append(line)
         i += 1
-    return "".join(out)
+    return "".join(l for idx, l in enumerate(lines) if idx not in drop)
 
 
 patch(KOIN, patch_koin, "koin-knowledge")
