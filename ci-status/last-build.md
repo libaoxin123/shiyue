@@ -1,6 +1,6 @@
-run: 52229589400
+run: 52230693695
 result: failure
-time: 2026-12-28T05:15:55Z
+time: 2026-12-28T05:25:45Z
 
 ## error excerpt
 ```
@@ -26,7 +26,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 58s
+BUILD FAILED in 2m 44s
 164 actionable tasks: 89 executed, 75 from cache
 ::endgroup::
 ```
@@ -54,7 +54,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 58s
+BUILD FAILED in 2m 44s
 164 actionable tasks: 89 executed, 75 from cache
 ::endgroup::
 ```
