@@ -69,7 +69,27 @@ fun ReadConfigScreen(
         }
     ) { paddingValues ->
         @Composable
-        fun         LazyColumn(
+        fun Setting(setting: ReadSetting, content: @Composable () -> Unit) {
+            SettingSearchTarget(
+                settingId = setting.id,
+                locate = setting == target && groupReady && !focusHandled,
+                topInset = paddingValues.calculateTopPadding(),
+                onLocated = { focusHandled = true },
+            ) {
+                content()
+                if (setting == ReadSetting.BrightnessMode &&
+                    requestedSetting == ReadSetting.BrightnessPosition && target != requestedSetting
+                ) {
+                    AppText(
+                        stringResource(
+                            R.string.settings_search_brightness_guidance,
+                            stringResource(R.string.brightness_bar_vertical),
+                        )
+                    )
+                }
+            }
+        }
+        LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = adaptiveContentPadding(
@@ -187,17 +207,6 @@ fun ReadConfigScreen(
                     }
 
                     if (settings.showBrightnessView == "2") {
-                        Setting(ReadSetting.BrightnessPosition) {
-                            DropdownListSettingItem(
-                                title = stringResource(ReadSetting.BrightnessPosition.titleRes),
-                                selectedValue = settings.brightnessVwPos,
-                                displayEntries = stringArrayResource(R.array.brightness_bar_position_title),
-                                entryValues = stringArrayResource(R.array.brightness_bar_position_value),
-                                onValueChange = {
-                                    onIntent(ReadConfigIntent.BrightnessVwPosChanged(it))
-                                }
-                            )
-                        }
                     }
 
                     Setting(ReadSetting.Underline) {
