@@ -26,10 +26,12 @@ import com.itos.coui.menu.Menu
 import com.itos.coui.menu.couiMenuAnchor
 import com.itos.coui.menu.rememberCouiMenuAnchor
 import com.itos.coui.topappbar.TopAppBarButton as CouiTopAppBarButton
+import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalHasMiuixPopupHost
 import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.widget.components.coui.LocalAppCouiNativeToolbar
+import io.legado.app.ui.widget.components.coui.canUseCouiSettingMenu
 import io.legado.app.ui.widget.components.coui.rememberCouiCapsuleRenderer
 import io.legado.app.ui.widget.components.divider.PillDivider
 import io.legado.app.ui.widget.components.icon.AppIcon
@@ -45,6 +47,7 @@ import kotlinx.collections.immutable.toImmutableList
 import top.yukonga.miuix.kmp.basic.DropdownDefaults
 import top.yukonga.miuix.kmp.basic.DropdownEntry
 import top.yukonga.miuix.kmp.basic.DropdownItem
+import top.yukonga.miuix.kmp.glass.GlassPopupItem
 import top.yukonga.miuix.kmp.menu.OverlayIconDropdownMenu
 import top.yukonga.miuix.kmp.menu.WindowIconDropdownMenu
 import top.yukonga.miuix.kmp.popup.OverlayDropdownPopup
@@ -123,11 +126,66 @@ fun AppChoiceDropdown(
     onDismissRequest: () -> Unit = {},
     trigger: @Composable AppMenuTriggerScope.() -> Unit = {},
 ) {
-MaterialChoice(
-    options, selectedId, onSelect, title, modifier, enabled,
-    unavailableIds, onUnavailableSelected, anchor,
-    embeddedExpanded, onDismissRequest, triggerShape, trigger,
-)
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Mochi -> MochiChoice(
+            options, selectedId, onSelect, title, modifier, enabled,
+            unavailableIds, onUnavailableSelected, commitAfterDismiss, anchor,
+            embeddedExpanded, onDismissRequest, triggerShape, trigger,
+        )
+
+        ComposeEngine.Coui -> if (canUseCouiSettingMenu()) {
+            CouiChoice(
+                options, selectedId, onSelect, title, modifier, enabled,
+                unavailableIds, onUnavailableSelected, anchor,
+                embeddedExpanded, onDismissRequest, triggerShape, trigger,
+            )
+        } else {
+            MaterialChoice(
+                options, selectedId, onSelect, title, modifier, enabled,
+                unavailableIds, onUnavailableSelected, anchor,
+                embeddedExpanded, onDismissRequest, triggerShape, trigger,
+            )
+        }
+
+        ComposeEngine.Oxygen, ComposeEngine.Material -> MaterialChoice(
+            options, selectedId, onSelect, title, modifier, enabled,
+            unavailableIds, onUnavailableSelected, anchor,
+            embeddedExpanded, onDismissRequest, triggerShape, trigger,
+        )
+
+        ComposeEngine.Miuix -> when {
+            // 受控模式优先：库的 Icon 弹层不支持外部控制开合。
+            embeddedExpanded != null -> MiuixCompactChoice(
+                options, selectedId, onSelect, title, modifier, enabled,
+                unavailableIds, onUnavailableSelected, embeddedExpanded, onDismissRequest,
+                triggerShape, trigger,
+            )
+
+            // Icon 形态必须让库渲染图标按钮，不能落到设置行。
+            anchor == AppMenuAnchor.Icon -> MiuixIconChoice(
+                options, selectedId, onSelect, modifier, enabled,
+                unavailableIds, onUnavailableSelected, trigger,
+            )
+
+            compact -> MiuixCompactChoice(
+                options, selectedId, onSelect, title, modifier, enabled,
+                unavailableIds, onUnavailableSelected, null, {}, triggerShape, trigger,
+            )
+
+            // Miuix 的 DropdownPreference 已经是原生菜单实现，由库渲染整行。
+            else -> DropdownListSettingItem(
+                title = title,
+                selectedValue = selectedId ?: "",
+                displayEntries = options.map { it.label }.toTypedArray(),
+                entryValues = options.map { it.id }.toTypedArray(),
+                description = summary,
+                enabled = enabled,
+                unavailableValues = options.filterNot { it.enabled }.map { it.id }.toSet() + unavailableIds,
+                onUnavailableSelected = onUnavailableSelected,
+                onValueChange = onSelect,
+            )
+        }
+    }
 }
 
 /**

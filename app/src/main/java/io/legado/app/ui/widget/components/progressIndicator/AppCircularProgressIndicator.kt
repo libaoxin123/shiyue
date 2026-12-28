@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme.composeEngine
 import androidx.compose.material3.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator as MiuixCircularProgressIndicator
 
 @Composable
 fun AppCircularProgressIndicator(
@@ -14,16 +15,32 @@ fun AppCircularProgressIndicator(
     progress: Float? = null,
     strokeWidth: Dp = if (composeEngine == ComposeEngine.Oxygen) io.oxygenx.ui.feedback.ProgressDefaults.CircularStroke else 4.dp,
 ) {
-    if (progress != null) {
-        CircularProgressIndicator(
-            progress = { progress },
-            modifier = modifier,
-            strokeWidth = strokeWidth,
-        )
-    } else {
-        CircularProgressIndicator(
-            modifier = modifier,
-            strokeWidth = strokeWidth,
-        )
+    when (composeEngine) {
+        ComposeEngine.Oxygen -> {
+            io.oxygenx.material3.ProvideMaterial3Content {
+                io.oxygenx.ui.feedback.CircularProgressIndicator(modifier = modifier, progress = progress, strokeWidth = strokeWidth)
+            }
+        }
+        ComposeEngine.Miuix -> {
+            MiuixCircularProgressIndicator(
+                modifier = modifier,
+                progress = progress,
+                strokeWidth = strokeWidth,
+            )
+        }
+        ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+            if (progress != null) {
+                CircularProgressIndicator(
+                    progress = { progress },
+                    modifier = modifier,
+                    strokeWidth = strokeWidth,
+                )
+            } else {
+                CircularProgressIndicator(
+                    modifier = modifier,
+                    strokeWidth = strokeWidth,
+                )
+            }
+        }
     }
 }

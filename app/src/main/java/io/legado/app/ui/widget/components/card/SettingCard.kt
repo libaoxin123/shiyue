@@ -18,6 +18,7 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
 import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
+import top.yukonga.miuix.kmp.basic.BasicComponent
 
 // import top.yukonga.miuix.kmp.basic.theme.LocalColors as MiuixLocalColors
 
@@ -47,20 +48,32 @@ fun SettingCard(
         }
         return
     }
-    val baseColors = colors ?: CardDefaults.cardColors(
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-    )
 
-    GlassCard(
-        modifier = modifier,
-        onClick = onClick,
-        cornerRadius = cornerRadius,
-        containerColor = baseColors.containerColor,
-        contentColor = baseColors.contentColor,
-        elevation = elevation,
-        border = border,
-        defaultEInkBorder = false,
-        content = content,
-    )
+    when (composeEngine) {
+        ComposeEngine.Miuix -> {
+            BasicComponent(
+                modifier = modifier,
+                onClick = onClick,
+                content = content
+            )
+        }
+        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+            val baseColors = colors ?: CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+
+            GlassCard(
+                modifier = modifier,
+                onClick = onClick,
+                cornerRadius = cornerRadius,
+                containerColor = baseColors.containerColor,
+                contentColor = baseColors.contentColor,
+                elevation = elevation,
+                border = border,
+                defaultEInkBorder = false,
+                content = content,
+            )
+        }
+    }
 }

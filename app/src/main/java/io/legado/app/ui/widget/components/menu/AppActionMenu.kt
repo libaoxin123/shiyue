@@ -33,11 +33,13 @@ import com.itos.coui.menu.CouiMenuItem
 import com.itos.coui.menu.Menu
 import com.itos.coui.menu.couiMenuAnchor
 import com.itos.coui.menu.rememberCouiMenuAnchor
+import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalHasMiuixPopupHost
 import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.widget.components.AppGlassOverlayState
 import io.legado.app.ui.widget.components.LocalAppGlassOverlay
+import io.legado.app.ui.widget.components.coui.canUseCouiSettingMenu
 import io.legado.app.ui.widget.components.topbar.LocalMiuixGlassTopBar
 import io.legado.app.ui.widget.components.topbar.TopBarActionSurface
 import io.legado.app.ui.widget.components.divider.PillDivider
@@ -55,6 +57,7 @@ import top.yukonga.miuix.kmp.popup.OverlayDropdownPopup
 import top.yukonga.miuix.kmp.popup.WindowDropdownPopup
 import top.yukonga.miuix.kmp.glass.GlassIconButton as MiuixGlassIconButton
 import top.yukonga.miuix.kmp.glass.GlassIconDropdownMenu
+import top.yukonga.miuix.kmp.glass.GlassPopupItem
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import top.yukonga.miuix.kmp.glass.glassPopupAnchor
 import top.yukonga.miuix.kmp.glass.glassPopupAnchorContent
@@ -127,10 +130,40 @@ fun AppActionMenu(
     onDismissRequest: () -> Unit = {},
     trigger: @Composable AppMenuTriggerScope.() -> Unit,
 ) {
-LegacyActions(
-    groups, onAction, modifier, enabled, anchor, title, triggerShape,
-    embeddedExpanded, onDismissRequest, trigger,
-)
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Mochi -> MochiActions(
+            groups, onAction, modifier, enabled, anchor, triggerShape,
+            embeddedExpanded, onDismissRequest, trigger,
+        )
+
+        ComposeEngine.Coui -> if (canUseCouiSettingMenu()) {
+            CouiActions(
+                groups, onAction, modifier, enabled, anchor, title, triggerShape,
+                embeddedExpanded, onDismissRequest, trigger,
+            )
+        } else {
+            LegacyActions(
+                groups, onAction, modifier, enabled, anchor, title, triggerShape,
+                embeddedExpanded, onDismissRequest, trigger,
+            )
+        }
+
+        ComposeEngine.Miuix -> if (embeddedExpanded != null || anchor == AppMenuAnchor.Row) {
+            // 受控模式优先：库的 `Icon*DropdownMenu` 自持 expanded，无法从外部开合。
+            // 库的图标弹层也不支持受控，改走 popup 形态（与 AppChoiceDropdown 一致）。
+            MiuixRowActions(
+                groups, onAction, modifier, enabled, title, triggerShape,
+                embeddedExpanded, onDismissRequest, trigger,
+            )
+        } else {
+            MiuixActions(groups, onAction, modifier, enabled, trigger)
+        }
+
+        ComposeEngine.Oxygen, ComposeEngine.Material -> LegacyActions(
+            groups, onAction, modifier, enabled, anchor, title, triggerShape,
+            embeddedExpanded, onDismissRequest, trigger,
+        )
+    }
 }
 
 @Composable
