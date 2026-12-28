@@ -182,13 +182,6 @@ android {
             dimension = "engine"
             buildConfigField("boolean", "MANGA_LOCAL_ENGINE", "false")
         }
-        // 漫画增强版：内置 ML Kit、ONNX Runtime、气泡模型和本地引擎装配。
-        // 产品标记与变体名统一用 comic，不再叫 full——它相对 core 多的就是漫画本地翻译能力。
-        create("comic") {
-            dimension = "engine"
-            buildConfigField("boolean", "MANGA_LOCAL_ENGINE", "true")
-            proguardFile("proguard-manga-engine.pro")
-        }
     }
 
     compileOptions {
@@ -357,12 +350,6 @@ dependencies {
     implementation(libs.accompanist.webview)
     implementation(libs.kotlinx.coroutines.android)
     // Bundled recognizers work without Google Play Services or first-use downloads.
-    // 仅 comic（漫画增强版）内置；core 用 UnavailableMangaLocalEngine 装配，依赖图里不得出现这些库。
-    "comicImplementation"(libs.onnxruntime.android)
-    "comicImplementation"("com.google.mlkit:text-recognition:${libs.versions.mlkitText.get()}")
-    "comicImplementation"("com.google.mlkit:text-recognition-japanese:${libs.versions.mlkitText.get()}")
-    "comicImplementation"("com.google.mlkit:text-recognition-chinese:${libs.versions.mlkitText.get()}")
-    "comicImplementation"("com.google.mlkit:text-recognition-korean:${libs.versions.mlkitText.get()}")
     implementation(libs.kotlinx.datetime)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
