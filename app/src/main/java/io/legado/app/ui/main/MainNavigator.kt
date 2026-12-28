@@ -161,7 +161,6 @@ object MainNavigator {
 
             is MainRouteAiChat -> {
                 if (
-                    currentRoute == MainRouteSettingsAi ||
                     currentRoute == MainRouteHome ||
                     currentRoute is MainRouteReadBook ||
                     currentRoute is MainRouteReadManga
@@ -171,7 +170,6 @@ object MainNavigator {
                     backStack.clear()
                     backStack.add(MainRouteHome)
                     backStack.add(MainRouteSettings)
-                    backStack.add(MainRouteSettingsAi)
                     backStack.add(route)
                 }
             }
@@ -182,11 +180,6 @@ object MainNavigator {
             MainRouteSettingsCover,
             MainRouteSettingsTheme,
             MainRouteSettingsBackup,
-            MainRouteSettingsAi,
-            is MainRouteSettingsAiProviderEdit,
-            is MainRouteSettingsAiModelEdit,
-            MainRouteSettingsAiSummary,
-            MainRouteSettingsAiPrompt,
             MainRouteSettingsCustomTheme,
             MainRouteSettingsThemeManage,
             MainRouteSettingsDownloadCache,
@@ -590,7 +583,6 @@ object MainNavigator {
             MainRouteConst.ROUTE_SETTINGS_COVER -> MainRouteSettingsCover
             MainRouteConst.ROUTE_SETTINGS_THEME -> MainRouteSettingsTheme
             MainRouteConst.ROUTE_SETTINGS_BACKUP -> MainRouteSettingsBackup
-            MainRouteConst.ROUTE_SETTINGS_AI -> MainRouteSettingsAi
             MainRouteConst.ROUTE_AI_CHAT -> MainRouteAiChat()
             MainRouteConst.ROUTE_SETTINGS_CUSTOM_THEME -> MainRouteSettingsCustomTheme
             MainRouteConst.ROUTE_SETTINGS_BUBBLE -> MainRouteSettingsBubble

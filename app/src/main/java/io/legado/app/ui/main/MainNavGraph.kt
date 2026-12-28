@@ -129,11 +129,6 @@ import io.legado.app.feature.settings.manga.MangaConfigRouteScreen
 import io.legado.app.feature.manga.translation.MangaTranslationGlobalSettingsContent
 import io.legado.app.feature.manga.translation.MangaTranslationIntent
 import io.legado.app.feature.manga.translation.MangaTranslationViewModel
-import io.legado.app.ui.config.ai.AiConfigRouteScreen
-import io.legado.app.ui.config.ai.AiModelEditRouteScreen
-import io.legado.app.ui.config.ai.AiProviderEditRouteScreen
-import io.legado.app.ui.config.ai.prompt.AiPromptConfigRouteScreen
-import io.legado.app.ui.config.ai.summary.AiSummaryConfigRouteScreen
 import io.legado.app.ui.config.backupConfig.BackupConfigRouteScreen
 import io.legado.app.ui.config.coverConfig.CoverAlbumManageRouteScreen
 import io.legado.app.ui.config.coverConfig.CoverConfigRouteScreen
@@ -645,7 +640,6 @@ fun MainActivity.mainEntryProvider(
             onNavigateToCover = { pushRoute(MainRouteSettingsCover) },
             onNavigateToTheme = { pushRoute(MainRouteSettingsTheme) },
             onNavigateToBackup = { pushRoute(MainRouteSettingsBackup) },
-            onNavigateToAi = { pushRoute(MainRouteSettingsAi) },
             onNavigateToDownloadCache = { pushRoute(MainRouteSettingsDownloadCache) },
             onNavigateToTranslation = { pushRoute(MainRouteSettingsTranslation) },
             onNavigateToLab = { pushRoute(MainRouteSettingsLabConfig) },
@@ -717,37 +711,15 @@ fun MainActivity.mainEntryProvider(
         SettingsDestinationContent(SettingsSearchPage.Backup, onNavigateBack)
     }
 
-    entry<MainRouteSettingsAi> {
-        SettingsDestinationContent(SettingsSearchPage.Ai, onNavigateBack)
-    }
 
-    entry<MainRouteSettingsAiSummary> {
-        SettingsDestinationContent(SettingsSearchPage.AiSummary, onNavigateBack)
-    }
 
-    entry<MainRouteSettingsAiPrompt> {
-        SettingsDestinationContent(SettingsSearchPage.AiPrompt, onNavigateBack)
-    }
 
-    entry<MainRouteSettingsAiProviderEdit> { route ->
-        AiProviderEditRouteScreen(
-            providerId = route.providerId,
-            onBackClick = { onNavigateBack() }
-        )
-    }
 
     // 拾阅：AI 聊天页已移除，保留路由键占位
     entry<MainRouteAiChat> {
         LaunchedEffect(Unit) { onNavigateBack() }
     }
 
-    entry<MainRouteSettingsAiModelEdit> { route ->
-        AiModelEditRouteScreen(
-            providerId = route.providerId,
-            modelProfileId = route.modelProfileId,
-            onBackClick = { onNavigateBack() }
-        )
-    }
 
     entry<MainRouteSettingsDownloadCache> {
         SettingsDestinationContent(SettingsSearchPage.Download, onNavigateBack)
@@ -1882,7 +1854,6 @@ private fun MainEntryNavigation.SettingsDestinationContent(
             val translation by translationViewModel.uiState.collectAsStateWithLifecycle()
             LaunchedEffect(translationViewModel) { translationViewModel.onIntent(MangaTranslationIntent.BindGlobal) }
             MangaConfigRouteScreen(onBackClick = { onNavigateBack() },
-                onOpenAiSettings = { pushRoute(MainRouteSettingsAi) },
                 translationContent = { MangaTranslationGlobalSettingsContent(translation, translationViewModel::onIntent) },
                 startAtTranslation = startAtMangaTranslation, translationReady = translation.loaded,
                 onOpenCacheSettings = { pushRoute(MainRouteSettingsDownloadCache) })
@@ -1919,29 +1890,9 @@ private fun MainEntryNavigation.SettingsDestinationContent(
         SettingsSearchPage.Backup -> {
             BackupConfigRouteScreen(onBackClick = { onNavigateBack() })
         }
-        SettingsSearchPage.Ai -> {
-            AiConfigRouteScreen(
-                onBackClick = { onNavigateBack() },
-                onNavigateToProviderEdit = { providerId ->
-                    pushRoute(MainRouteSettingsAiProviderEdit(providerId = providerId))
-                },
-                onNavigateToModelEdit = { providerId, modelProfileId ->
-                    pushRoute(
-                        MainRouteSettingsAiModelEdit(
-                            providerId = providerId,
-                            modelProfileId = modelProfileId
-                        )
-                    )
-                },
-                onNavigateToTranslation = { pushRoute(MainRouteSettingsTranslation) },
-                onNavigateToAiSummary = { pushRoute(MainRouteSettingsAiSummary) },
-                onNavigateToAiPrompt = { pushRoute(MainRouteSettingsAiPrompt) }
-            )
-        }
         SettingsSearchPage.Translation -> {
             TranslationConfigRouteScreen(
-                onBackClick = { onNavigateBack() },
-                onNavigateToAi = { pushRoute(MainRouteSettingsAi) }
+                onBackClick = { onNavigateBack() }
             )
         }
         SettingsSearchPage.Private -> {
@@ -1985,12 +1936,6 @@ private fun MainEntryNavigation.SettingsDestinationContent(
                 },
                 onBackClick = onNavigateBack,
             )
-        }
-        SettingsSearchPage.AiSummary -> {
-            AiSummaryConfigRouteScreen(onBackClick = { onNavigateBack() })
-        }
-        SettingsSearchPage.AiPrompt -> {
-            AiPromptConfigRouteScreen(onBackClick = { onNavigateBack() })
         }
         SettingsSearchPage.CustomTheme -> {
             CustomThemeRouteScreen(

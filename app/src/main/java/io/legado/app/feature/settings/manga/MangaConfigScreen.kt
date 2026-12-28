@@ -42,7 +42,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun MangaConfigRouteScreen(
     onBackClick: () -> Unit,
-    onOpenAiSettings: () -> Unit,
     onOpenCacheSettings: () -> Unit,
     translationContent: @Composable () -> Unit = {},
     startAtTranslation: Boolean = false,
@@ -50,7 +49,7 @@ fun MangaConfigRouteScreen(
     viewModel: MangaConfigViewModel = koinViewModel(),
 ) {
     MangaConfigScreen(viewModel.uiState.collectAsStateWithLifecycle().value, viewModel::onIntent,
-        onBackClick, onOpenAiSettings, onOpenCacheSettings, translationContent, startAtTranslation, translationReady)
+        onBackClick, onOpenCacheSettings, translationContent, startAtTranslation, translationReady)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,7 +58,6 @@ fun MangaConfigScreen(
     state: MangaConfigUiState,
     onIntent: (MangaConfigIntent) -> Unit,
     onBackClick: () -> Unit,
-    onOpenAiSettings: () -> Unit,
     onOpenCacheSettings: () -> Unit,
     translationContent: @Composable () -> Unit = {},
     startAtTranslation: Boolean = false,

@@ -233,8 +233,11 @@ internal fun Preferences.toTranslationSettings(): TranslationSettings {
     val storedProvider = compatDsString(PreferKey.llmProvider)
         ?: TranslationConstants.PROVIDER_GOOGLE
     return TranslationSettings(
-        provider = if (storedProvider == TranslationConstants.PROVIDER_OPENAI) {
-            TranslationConstants.PROVIDER_APP_AI
+        provider = if (
+            storedProvider == TranslationConstants.PROVIDER_OPENAI ||
+            storedProvider == TranslationConstants.PROVIDER_APP_AI
+        ) {
+            TranslationConstants.PROVIDER_GOOGLE
         } else {
             storedProvider
         },
