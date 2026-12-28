@@ -1,6 +1,6 @@
-run: 52258591838
-result: success
-time: 2026-12-28T08:49:09Z
+run: 52261182348
+result: failure
+time: 2026-12-28T09:02:17Z
 
 ## error excerpt
 ```
@@ -35,23 +35,37 @@ time: 2026-12-28T08:49:09Z
 /tmp/prune.log-PRUNE_SAME more-ai_chat: app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt 已是目标状态
 /tmp/prune.log-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/AiTaskResultSheet.kt 已不存在
 /tmp/prune.log-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiChatScreen.kt 已不存在
+--
+/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:659:5 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:660:9 Unresolved reference 'AiProviderEditViewModel'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:662:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:663:29 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:666:5 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:667:9 Unresolved reference 'AiModelEditViewModel'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:670:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:671:29 Cannot infer type for type parameter 'T'. Specify it explicitly.
+/tmp/build.log-
+/tmp/build.log-> Task :app:compileAppCoreDebugKotlin FAILED
+/tmp/build.log-> Task :app:copyRoomSchemas NO-SOURCE
+/tmp/build.log-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_9-1798448393640.json
+/tmp/build.log-
 ```
 ## prune log
 ```
-PRUNE_NOOP 没有需要改动的文件
-PRUNE_SAME nav-MainRouteAiChat: 已是占位
-PRUNE_SAME nav-aichat: app/src/main/java/io/legado/app/ui/main/MainNavGraph.kt 已是目标状态
-PRUNE_SAME koin-aichat: app/src/main/java/io/legado/app/di/appModule.kt 已是目标状态
-PRUNE_SAME contract-ai_chat: app/src/main/java/io/legado/app/ui/book/read/ReadBookContract.kt 已是目标状态
-PRUNE_SAME defs-ai_chat: app/src/main/java/io/legado/app/ui/book/read/ReadMenuActionDefs.kt 已是目标状态
-PRUNE_SAME more-ai_chat: app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt 已是目标状态
-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/AiTaskResultSheet.kt 已不存在
-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiChatScreen.kt 已不存在
-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiChatViewModel.kt 已不存在
-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiReasoningCard.kt 已不存在
-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiThinkingStepsCard.kt 已不存在
-PRUNE_SUMMARY 改动 0 处，删除 0 文件，warnings=[]
-PRUNE_NOOP 没有需要改动的文件
+PRUNE_RM rm-ai: AiModelEditContract.kt
+PRUNE_RM rm-ai: AiModelEditScreen.kt
+PRUNE_RM rm-ai: AiModelEditViewModel.kt
+PRUNE_RM rm-ai: AiProviderEditContract.kt
+PRUNE_RM rm-ai: AiProviderEditScreen.kt
+PRUNE_RM rm-ai: AiProviderEditViewModel.kt
+PRUNE_RM rm-ai: prompt/AiPromptConfigContract.kt
+PRUNE_RM rm-ai: prompt/AiPromptConfigScreen.kt
+PRUNE_RM rm-ai: prompt/AiPromptConfigViewModel.kt
+PRUNE_RM rm-ai: summary/AiSummaryConfigContract.kt
+PRUNE_RM rm-ai: summary/AiSummaryConfigScreen.kt
+PRUNE_RM rm-ai: summary/AiSummaryConfigViewModel.kt
+PRUNE_SUMMARY 改动 10 处，删除 15 文件，warnings=[]
+PRUNE_DONE 批次 5 已提交
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -66,16 +80,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
-> Task :app:packageAppCoreDebug
-> Task :app:createAppCoreDebugApkListingFileRedirect
-> Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_8-1798447360334.json
+   > Kotlin compiler: CANNOT_INFER_PARAMETER_TYPE
+       Kotlin compiler error
+         Cannot infer type for type parameter 'T'. Specify it explicitly.
+         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/di/appModule.kt:659
 
-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -83,7 +97,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 20s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD FAILED in 2m 26s
+164 actionable tasks: 89 executed, 75 from cache
 ::endgroup::
 ```
