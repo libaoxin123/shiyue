@@ -372,17 +372,47 @@ fun MainScreen(
     val themeSettings = LocalAppUiConfiguration.current.theme
     val isEInkTheme = themeSettings.isEInkAppTheme
         themeSettings.useHyperOs4Components
-    val mochiPageBackdrop = null
+    val mochiPageBackdrop = if (false && useLiquidGlass) rememberMochiBackdrop(LegadoTheme.colorScheme.background) else null
     val pageBackground = LegadoTheme.colorScheme.background
-    val couiNavigation = null
-    val miuixPageBackdrop = null
+    val couiNavigation = if (false && useLiquidGlass &&
+        pageBackground.alpha == 1f && ThemeResolver.isCouiSupported()
+    ) {
+        val renderer = rememberCouiCapsuleRenderer()
+        if (renderer != null) {
+            val pageBackdrop = rememberCouiBackdrop {
+                drawRect(pageBackground)
+                drawContent()
+            }
+            remember(pageBackdrop, renderer) { CouiFloatingNavigation(pageBackdrop, renderer) }
+        } else null
+    } else null
+    val miuixPageBackdrop = if (false && useLiquidGlass) {
+        rememberMiuixLayerBackdrop(backgroundColor = floatingBarSurfaceColor)
+    } else null
     val floatingBarBackdrop = if (engine == ComposeEngine.Material && useLiquidGlass) {
         rememberLayerBackdrop {
             drawRect(floatingBarSurfaceColor)
             drawContent()
         }
     } else null
-    val mochiTabs = persistentListOf()
+    val mochiTabs = if (false) {
+        destinations.map { destination ->
+            val label = stringResource(destination.labelId)
+            val iconPath = mainUiState.resolvedIconPath(destination, selected = false, dark = isDark)
+            val selectedPath = mainUiState.resolvedIconPath(destination, selected = true, dark = isDark)
+            MochiTabItem(
+                label = label,
+                selectedIcon = { tint -> ProvideAppContentColor(tint) {
+                    NavigationIcon(destination, true, selectedPath, tint = tint)
+                } },
+                icon = { tint -> ProvideAppContentColor(tint) {
+                    NavigationIcon(destination, false, iconPath, tint = tint)
+                } },
+            )
+        }.toImmutableList()
+    } else {
+        persistentListOf()
+    }
     val onMochiTabSelect: (Int) -> Unit = { index ->
         destinations.getOrNull(index)?.let { handleMainDestinationClick(index, it) }
     }

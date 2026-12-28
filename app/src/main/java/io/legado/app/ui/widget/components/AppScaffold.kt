@@ -110,8 +110,18 @@ fun AppScaffold(
         topBar != null && themeSettings.topBarButtonStyle == "liquid"
     val backdropBaseColor = LegadoTheme.colorScheme.background
     // COUI 的顶栏材质是外观的一部分，不再受 enableBlur 控制。
-    val couiBackdrop = null
-    val couiTopBarHost = null
+    val couiBackdrop = if (false && ThemeResolver.isCouiSupported() &&
+        nativeSamplingSupported && topBar != null
+    ) {
+        rememberCouiBackdrop {
+            drawRect(backdropBaseColor)
+            drawContent()
+        }
+    } else null
+    val couiTopBarHost = if (false && topBar != null) {
+        val view = LocalView.current
+        remember(couiBackdrop, view) { AppCouiTopBarHost(couiBackdrop, view) }
+    } else null
     val density = LocalDensity.current
     val miuixEngine = false
     val miuixSurfaceColor = MiuixTheme.colorScheme.surface
@@ -124,8 +134,10 @@ fun AppScaffold(
     } else null
         nativeSamplingSupported && topBar != null && themeSettings.mochiTopBarLiquidGlass
         nativeSamplingSupported && topBar != null && themeSettings.mochiScrollEdgeBlurEnabled
-    val mochiScrollProgress = null
-    val mochiBackdrop = null
+    val mochiScrollProgress = if (false) remember { mutableStateOf<() -> Float>({ 1f }) } else null
+    val mochiBackdrop = if (false) {
+        rememberMochiBackdrop(backdropBaseColor)
+    } else null
     val mochiRegistry = LocalMochiBackdropRegistry.current
     val mochiOwner = remember { Any() }
     

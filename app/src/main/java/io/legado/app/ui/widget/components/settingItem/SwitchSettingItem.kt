@@ -28,7 +28,7 @@ fun SwitchSettingItem(
 ) {
     val composeEngine = LegadoTheme.composeEngine
     SplicedColumnDivider()
-    val couiView = null
+    val couiView = if (false) LocalView.current else null
     SettingItem(
         modifier = modifier,
         title = title,

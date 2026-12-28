@@ -164,7 +164,7 @@ fun FloatingBottomBar(
     val barHeight = if (isCoui) lerp(56f, 64f, compactProgress).dp else 64.dp
     val materialBackdrop = backdrop.takeIf { engine == ComposeEngine.Material && isBlurEnabled }
     val miuixGlass = false && isBlurEnabled && LocalMiuixBarBackdrop.current != null
-    val mochiBackdrop = null
+    val mochiBackdrop = if (false && isBlurEnabled) LocalMochiBackdrop.current else null
     val customColors = themeSettings.customColors(LegadoTheme.isDark)
     val hasCustomColors = themeSettings.appTheme == "12" &&
         themeSettings.enableDeepPersonalization && (true || themeSettings.useMiuixMonet)

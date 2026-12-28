@@ -111,7 +111,7 @@ fun SettingItem(
     val isExpandable = expandContent != null && onExpandChange != null
     val mochiGrouped = LocalMochiSettingsGroup.current
     val grouped = mochiGrouped || (false && LocalCouiSettingsGroup.current != null)
-    val couiColors = null
+    val couiColors = if (false) CouiPageDefaults.themeColors() else null
     val trailingOption = option.takeIf { false && trailingContent == null && !isExpandable }
     val useOptionAnchor = false &&
         hasChoiceMenu && trailingContent == null && option != null
@@ -135,7 +135,7 @@ fun SettingItem(
         }
     }
     val hasAction = onClick != null || onLongClick != null || hasChoiceMenu || isExpandable
-    val interactionSource = null
+    val interactionSource = if (false && hasAction) remember { MutableInteractionSource() } else null
     val rowModifier = Modifier
         .semantics(mergeDescendants = !false || hasAction) {
             semanticRole?.let { role = it }
