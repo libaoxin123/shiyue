@@ -2,13 +2,15 @@
 """拾阅裁剪批次 6：移除漫画 AI 翻译（OCR + 修图 + 术语表 + 模型配置）。
 
 删除 feature/manga/translation 下全部 14 个文件，并摘掉三处接线：
-  1. 漫画阅读器（RouteScreen / Screen / Overlays / Sheets）：翻译 ViewModel、
-     页脚翻译状态、菜单「翻译」按钮、长按页面的翻译/重绘/保存译文/清除译文四宫格；
-  2. 漫画设置页：翻译分组与「进入后聚焦翻译」逻辑；
-  3. 设置导航：漫画设置里的翻译内容槽与阅读器跳设置回调。
+  1. 漫画阅读器（MangaReaderRouteScreen / Screen / Overlays / Sheets）：
+     翻译 ViewModel、页脚翻译状态、菜单「翻译」按钮、长按页面的
+     翻译/重绘/保存译文/清除译文四宫格，全部移除；
+  2. 漫画设置页（MangaConfigScreen）：翻译分组与「进入后聚焦翻译」逻辑；
+  3. 设置导航（MainNavGraph）：漫画设置里的翻译内容槽与阅读器跳设置回调。
 
-保留：data/domain 层（MangaTranslationGateway / Repository / 实体），避免 Room schema
-与业务层连带；Page.translatedImageUrl 渲染路径不动（没翻译产物时它就是 null）。
+保留：data/domain 层（MangaTranslationGateway / Repository / 实体），
+避免 Room schema 与业务层连带；Page.translatedImageUrl 渲染路径不动
+（没有翻译产物时它就是 null，不影响原图显示）。
 """
 import pathlib
 import subprocess
@@ -45,19 +47,33 @@ def patch(path, fn, label):
     changed.append(label)
 
 
-def cut(src, start_marker, end_marker, repl, label):
-    i = src.find(start_marker)
-    if i < 0:
+def drop_lines(src, start, stop, repl="", label=""):
+    """按整行删除 [start, stop) 区间，start/stop 用去掉行尾空白后的精确文本匹配。"""
+    lines = src.splitlines(True)
+    si = None
+    for i, line in enumerate(lines):
+        if line.rstrip() == start.rstrip():
+            si = i
+            break
+    if si is None:
         print(f"PRUNE_WARN {label}: 找不到起点")
         warnings.append(label)
         return src
-    j = src.find(end_marker, i)
-    if j < 0:
+    ei = None
+    for k in range(si + 1, len(lines)):
+        if lines[k].rstrip() == stop.rstrip():
+            ei = k
+            break
+    if ei is None:
         print(f"PRUNE_WARN {label}: 找不到终点")
         warnings.append(label)
         return src
-    print(f"PRUNE_BLOCK {label}: 删 {src[i:j].count(chr(10))} 行")
-    return src[:i] + repl + src[j:]
+    if repl:
+        lines[si:ei] = [repl]
+    else:
+        del lines[si:ei]
+    print(f"PRUNE_BLOCK {label}: 删 {ei - si} 行")
+    return "".join(lines)
 
 
 # ---------- 漫画阅读路由 ----------
@@ -73,12 +89,11 @@ def patch_mr(src):
     ):
         if imp in out:
             out = out.replace(imp, "", 1)
-    out = cut(
+    out = drop_lines(
         out,
-        "    val translationViewModel: MangaTranslationViewModel",
+        '    val translationViewModel: MangaTranslationViewModel = koinViewModel(key = "manga-translation:$openRequestId")',
         "    val currentIsTopRoute by rememberUpdatedState(isTopRoute)",
-        "",
-        "mr-translation-state",
+        label="mr-translation-state",
     )
     out = out.replace(
         "val hasModalOverlay = state.activeSheet != null || state.activeDialog != null || translation.open",
@@ -86,19 +101,25 @@ def patch_mr(src):
         1,
     )
     out = out.replace("        state = translatedState,", "        state = state,", 1)
-    out = cut(
+    out = out.replace("        onOpenTranslation = openTranslation,\n", "", 1)
+    out = drop_lines(
         out,
-        "        onOpenTranslation = openTranslation,",
+        "        onTranslatePage = if (!translation.loaded || translation.busy) null else { key, force ->",
         "        hazeState = if (useMenuHaze) menuHazeState else null,",
-        "",
-        "mr-callbacks",
+        label="mr-page-callbacks",
     )
-    out = cut(
+    out = drop_lines(
         out,
         "        footerStatus = { if (isTopRoute) MangaTranslationStatus(",
-        "    if (state.activeSheet == MangaReaderSheet.Catalog",
-        "    )\n",
-        "mr-footer-and-sheet",
+        "    )",
+        label="mr-footer",
+    )
+    out = out.replace("        ) },\n    )\n", "    )\n", 1)
+    out = drop_lines(
+        out,
+        "    if (isTopRoute) {",
+        "    if (state.activeSheet == MangaReaderSheet.Catalog && state.bookUrl.isNotEmpty()) {",
+        label="mr-translate-sheet",
     )
     return out
 
@@ -132,12 +153,12 @@ def patch_ms(src):
         "            MangaFooter(state)",
         1,
     )
-    out = cut(
+    out = drop_lines(
         out,
         "        MangaReaderPageActionsSheet(sheet.companionPageKey != null, onIntent,",
-        "            } })\n",
-        "        MangaReaderPageActionsSheet(sheet.companionPageKey != null, onIntent)\n",
-        "ms-page-actions",
+        "    if (state.activeSheet == MangaReaderSheet.ChangeSource) {",
+        repl="        MangaReaderPageActionsSheet(sheet.companionPageKey != null, onIntent)\n    }\n",
+        label="ms-page-actions",
     )
     return out
 
@@ -236,21 +257,20 @@ def patch_cfg(src):
         "        onBackClick, onOpenCacheSettings)",
         1,
     )
-    out = cut(
+    out = drop_lines(
         out,
         "    var translationFocused by rememberSaveable { mutableStateOf(false) }",
-        "    AppScaffold(",
-        "",
-        "cfg-translation-focus",
+        "    AppScaffold(modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection), topBar = {",
+        label="cfg-translation-focus",
     )
-    out = cut(
+    out = drop_lines(
         out,
         '            item("translation") {',
-        "            state.error?.let",
-        "",
-        "cfg-translation-item",
+        '            state.error?.let { error -> item("error") {',
+        label="cfg-translation-item",
     )
-    out = out.replace("private const val TranslationGroupIndex = 5\n", "", 1)
+    if "private const val TranslationGroupIndex = 5\n" in out:
+        out = out.replace("private const val TranslationGroupIndex = 5\n", "", 1)
     return out
 
 
@@ -278,6 +298,9 @@ def patch_nav(src):
     if old in out:
         out = out.replace(old, "", 1)
         print("PRUNE_BLOCK nav: 漫画设置翻译 VM")
+    else:
+        print("PRUNE_WARN nav: 找不到漫画设置翻译 VM")
+        warnings.append("nav-translation-vm")
     out = out.replace(
         "            MangaConfigRouteScreen(onBackClick = { onNavigateBack() },\n"
         "                translationContent = { MangaTranslationGlobalSettingsContent(translation, translationViewModel::onIntent) },\n"
@@ -296,10 +319,11 @@ patch(NAV, patch_nav, "manga-nav")
 # ---------- Koin ----------
 def patch_koin(src):
     out = src
-    out = out.replace(
-        "import io.legado.app.feature.manga.translation.MangaTranslationViewModel\n", ""
-    )
-    out = out.replace("    viewModelOf(::MangaTranslationViewModel)\n", "")
+    for line in (
+        "import io.legado.app.feature.manga.translation.MangaTranslationViewModel\n",
+        "    viewModelOf(::MangaTranslationViewModel)\n",
+    ):
+        out = out.replace(line, "")
     return out
 
 
