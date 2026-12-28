@@ -206,14 +206,6 @@ fun BookInfoEditContent(
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
-        BookKnowledgeEditCard(
-            bookUrl = uiState.book?.bookUrl.orEmpty(),
-            onOpenCharacterList = onOpenCharacterList,
-            onOpenCharacterNetwork = onOpenCharacterNetwork,
-            onOpenKnowledgeList = onOpenKnowledgeList,
-            onOpenEventList = onOpenEventList,
-        )
-        Spacer(modifier = Modifier.height(16.dp))
         BookTypeDropdown(
             bookTypes = listOf(
                 BookInfoEditType.TEXT to stringResource(R.string.book_type_text),
@@ -290,60 +282,6 @@ fun BookInfoEditContent(
     }
 }
 
-@Composable
-private fun BookKnowledgeEditCard(
-    bookUrl: String,
-    onOpenCharacterList: (String) -> Unit,
-    onOpenCharacterNetwork: (String) -> Unit,
-    onOpenKnowledgeList: (String) -> Unit,
-    onOpenEventList: (String) -> Unit,
-) {
-    NormalCard(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            AppText(
-                text = stringResource(R.string.book_info_knowledge),
-                style = LegadoTheme.typography.titleMedium,
-            )
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                    MediumOutlinedButton(
-                        onClick = { onOpenCharacterList(bookUrl) },
-                        enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
-                        text = stringResource(R.string.book_characters),
-                    )
-                }
-                item {
-                    MediumOutlinedButton(
-                        onClick = { onOpenCharacterNetwork(bookUrl) },
-                        enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Group,
-                        text = stringResource(R.string.character_network),
-                    )
-                }
-                item {
-                    MediumOutlinedButton(
-                        onClick = { onOpenKnowledgeList(bookUrl) },
-                        enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Book,
-                        text = stringResource(R.string.book_knowledge),
-                    )
-                }
-                item {
-                    MediumOutlinedButton(
-                        onClick = { onOpenEventList(bookUrl) },
-                        enabled = bookUrl.isNotEmpty(),
-                        icon = Icons.Default.Timeline,
-                        text = stringResource(R.string.plot_events),
-                    )
-                }
-            }
-        }
-    }
-}
 
 @Composable
 fun BookTypeDropdown(

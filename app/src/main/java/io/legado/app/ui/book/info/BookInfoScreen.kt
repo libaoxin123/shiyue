@@ -508,30 +508,6 @@ private fun BookInfoScreenContent(
                                             onSourceClick = { onIntent(BookInfoIntent.ChangeSourceClick) },
                                             onReadRecordClick = { onIntent(BookInfoIntent.ReadRecordClick) },
                                         )
-                                        if (
-                                            state.characters.isNotEmpty() ||
-                                            state.knowledgeEntries.isNotEmpty() ||
-                                            state.recentEvents.isNotEmpty()
-                                        ) {
-                                            BookInfoCharacters(
-                                                characters = state.characters,
-                                                onCharacterClick = {
-                                                    onIntent(BookInfoIntent.CharacterClick(it))
-                                                },
-                                                onNetworkClick = {
-                                                    onIntent(BookInfoIntent.CharacterNetworkClick)
-                                                },
-                                                onViewAllClick = {
-                                                    onIntent(BookInfoIntent.CharacterListClick)
-                                                },
-                                                onKnowledgeClick = {
-                                                    onIntent(BookInfoIntent.KnowledgeListClick)
-                                                },
-                                                onEventsClick = {
-                                                    onIntent(BookInfoIntent.EventListClick)
-                                                },
-                                            )
-                                        }
                                         BookInfoSummary(
                                             book = book,
                                             tocLoadFailed = state.tocLoadFailed,

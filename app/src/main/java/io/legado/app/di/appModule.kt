@@ -271,13 +271,6 @@ import io.legado.app.ui.book.import.remote.ServerConfigViewModel
 import io.legado.app.ui.book.import.remote.ServersViewModel
 import io.legado.app.ui.book.info.BookInfoViewModel
 import io.legado.app.ui.book.info.edit.BookInfoEditViewModel
-import io.legado.app.ui.book.knowledge.BookCharacterDetailViewModel
-import io.legado.app.ui.book.knowledge.BookCharacterListViewModel
-import io.legado.app.ui.book.knowledge.BookCharacterNetworkViewModel
-import io.legado.app.ui.book.knowledge.BookEventDetailViewModel
-import io.legado.app.ui.book.knowledge.BookEventListViewModel
-import io.legado.app.ui.book.knowledge.BookKnowledgeDetailViewModel
-import io.legado.app.ui.book.knowledge.BookKnowledgeListViewModel
 import io.legado.app.ui.book.manage.BookshelfManageScreenViewModel
 import io.legado.app.ui.book.manga.MangaReaderViewModel
 import io.legado.app.ui.book.read.ReadBookViewModel
@@ -729,30 +722,12 @@ val appModule = module {
         )
     }
     viewModel { (bookUrl: String, characterId: String?) ->
-        BookCharacterDetailViewModel(
-            bookUrl = bookUrl,
-            characterId = characterId,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModel { (bookUrl: String) ->
-        BookCharacterNetworkViewModel(
-            bookUrl = bookUrl,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModel { (bookUrl: String) ->
-        BookKnowledgeListViewModel(
-            bookUrl = bookUrl,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModel { (bookUrl: String) ->
-        BookCharacterListViewModel(
-            bookUrl = bookUrl,
-            bookKnowledgeGateway = get(),
-            identifyBookCharacters = get(),
-        )
     }
     viewModel { (bookUrl: String) ->
         BookVoiceCastingViewModel(
@@ -774,24 +749,10 @@ val appModule = module {
      */
     single { ReadAloudPlayerViewModel(get(), get(), get()) }
     viewModel { (bookUrl: String, entryId: String?) ->
-        BookKnowledgeDetailViewModel(
-            bookUrl = bookUrl,
-            entryId = entryId,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModel { (bookUrl: String) ->
-        BookEventListViewModel(
-            bookUrl = bookUrl,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModel { (bookUrl: String, eventId: String?) ->
-        BookEventDetailViewModel(
-            bookUrl = bookUrl,
-            eventId = eventId,
-            bookKnowledgeGateway = get(),
-        )
     }
     viewModelOf(::MangaReaderViewModel)
     viewModelOf(::ReaderSessionViewModel)
