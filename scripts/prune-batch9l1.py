@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """批次 9l1：删除引擎专属组件里零外部引用的文件（纯删，不改调用点）。
 
-这 6 个文件在 9k 之后已经没有任何外部引用，只被同目录文件或彼此引用：
-  coui/AppCouiFloatingActionButton.kt  coui/CouiControls.kt  coui/CouiPageBackdrop.kt
-  coui/CouiSettingMenu.kt  mochi/MochiBackdropCompat.kt  mochi/MochiControls.kt
+这 3 个文件在 9k 之后已经没有任何外部引用（其余三个见 prune-batch9l1-repair.py 的说明）：
+  coui/AppCouiFloatingActionButton.kt  coui/CouiSettingMenu.kt  mochi/MochiBackdropCompat.kt
 """
 import os
 import subprocess
@@ -13,11 +12,8 @@ ROOT = "app/src/main/java/io/legado/app/ui/widget/components"
 
 FILES = [
     "coui/AppCouiFloatingActionButton.kt",
-    "coui/CouiControls.kt",
-    "coui/CouiPageBackdrop.kt",
     "coui/CouiSettingMenu.kt",
     "mochi/MochiBackdropCompat.kt",
-    "mochi/MochiControls.kt",
 ]
 
 
