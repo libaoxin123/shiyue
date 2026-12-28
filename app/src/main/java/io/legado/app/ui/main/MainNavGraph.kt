@@ -180,17 +180,8 @@ import io.legado.app.ui.replace.ReplaceRuleRouteScreen
 import io.legado.app.ui.replace.edit.ReplaceEditRouteScreen
 import io.legado.app.ui.replace.edit.ReplaceEditViewModel
 import io.legado.app.ui.rss.article.MainRouteRssSort
-import io.legado.app.ui.rss.article.RssSortRouteScreen
-import io.legado.app.ui.rss.favorites.RssFavoritesRouteScreen
 import io.legado.app.data.entities.RssArticle
 import io.legado.app.ui.rss.read.MainRouteRssRead
-import io.legado.app.ui.rss.read.RssReadRouteScreen
-import io.legado.app.ui.rss.source.debug.RssSourceDebugRoute
-import io.legado.app.ui.rss.source.debug.RssSourceDebugViewModel
-import io.legado.app.ui.rss.source.edit.RssSourceEditRoute
-import io.legado.app.ui.rss.source.edit.RssSourceEditViewModel
-import io.legado.app.ui.rss.source.manage.RssSourceRouteScreen
-import io.legado.app.ui.rss.subscription.RuleSubRouteScreen
 import io.legado.app.ui.widget.components.changeSource.ChangeSourceSheet
 import io.legado.app.ui.widget.components.privacy.PrivateReadGate
 import io.legado.app.ui.widget.components.privacy.PrivateVerifyGate
@@ -481,36 +472,13 @@ fun MainActivity.mainEntryProvider(
             onSearch = { onNavigateToRoute(MainRouteSearch(null, it.toString())) },
         )
     }
+    // 拾阅：RssSourceManage 页面已移除（保留路由键，进入即退回上一层）
     entry<MainRouteRssSourceManage> {
-        RssSourceRouteScreen(
-            onBackClick = onNavigateBack,
-            onEditSource = { onNavigateToRoute(MainRouteRssSourceEdit(it.sourceUrl)) },
-            onAddSource = { onNavigateToRoute(MainRouteRssSourceEdit()) },
-        )
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
-    entry<MainRouteRssSourceEdit> { route ->
-        val viewModel = koinViewModel<RssSourceEditViewModel>(
-            key = "RssSourceEdit:${route.sourceUrl.orEmpty()}",
-        )
-        RssSourceEditRoute(
-            sourceUrl = route.sourceUrl,
-            viewModel = viewModel,
-            onBack = { savedSourceUrl ->
-                if (backStack.size == 1) {
-                    savedSourceUrl?.let {
-                        this@mainEntryProvider.setResult(
-                            android.app.Activity.RESULT_OK,
-                            Intent().putExtra("origin", it),
-                        )
-                    }
-                    this@mainEntryProvider.finish()
-                } else onNavigateBack()
-            },
-            onLogin = {
-                onNavigateToRoute(MainRouteSourceLogin(SourceLoginType.RssSource, it))
-            },
-            onDebug = { onNavigateToRoute(MainRouteRssSourceDebug(it)) },
-        )
+    // 拾阅：RssSourceEdit 页面已移除（保留路由键，进入即退回上一层）
+    entry<MainRouteRssSourceEdit> {
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
     entry<MainRouteBookSourceDebug> { route ->
         val viewModel = koinViewModel<BookSourceDebugViewModel>(
@@ -518,11 +486,9 @@ fun MainActivity.mainEntryProvider(
         )
         BookSourceDebugRoute(route.sourceUrl, viewModel, onNavigateBack)
     }
-    entry<MainRouteRssSourceDebug> { route ->
-        val viewModel = koinViewModel<RssSourceDebugViewModel>(
-            key = "RssSourceDebug:${route.sourceUrl.orEmpty()}",
-        )
-        RssSourceDebugRoute(route.sourceUrl, viewModel, onNavigateBack)
+    // 拾阅：RssSourceDebug 页面已移除（保留路由键，进入即退回上一层）
+    entry<MainRouteRssSourceDebug> {
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
     entry<MainRouteHome> {
         val mainViewModel = koinViewModel<MainViewModel>()
@@ -1312,112 +1278,25 @@ fun MainActivity.mainEntryProvider(
         )
     }
 
-    entry<MainRouteRssSort> { route ->
-        RssSortRouteScreen(
-            sourceUrl = route.sourceUrl,
-            initialSortUrl = route.sortUrl,
-            initialSearchKey = route.key,
-            onBackClick = { onNavigateBack() },
-            onSearch = { key ->
-                onNavigateToRoute(
-                    MainRouteRssSort(
-                        sourceUrl = route.sourceUrl,
-                        key = key
-                    )
-                )
-            },
-            onOpenRead = { title, origin, link, openUrl ->
-                if (link?.contains("@js:") == true) {
-                    onNavigateToRoute(
-                        MainRouteRssSort(
-                            sourceUrl = origin,
-                            sortUrl = link
-                        )
-                    )
-                } else {
-                    onNavigateToRoute(
-                        MainRouteRssRead(
-                            title = title,
-                            origin = origin,
-                            link = link,
-                            openUrl = openUrl
-                        )
-                    )
-                }
-            },
-            onOpenVideoPlayer = { article ->
-                onNavigateToRoute(
-                    MainRouteVideoPlay(
-                        rssOrigin = article.origin,
-                        rssLink = article.link,
-                        rssSort = article.sort,
-                        rssTitle = article.title,
-                    )
-                )
-            },
-            onEditSource = { onNavigateToRoute(MainRouteRssSourceEdit(it)) },
-            onLogin = {
-                onNavigateToRoute(MainRouteSourceLogin(SourceLoginType.RssSource, it))
-            },
-        )
+    // 拾阅：RssSort 页面已移除（保留路由键，进入即退回上一层）
+    entry<MainRouteRssSort> {
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
 
     // 与内置浏览器一致：不覆盖宿主转场，交由 NavDisplay 的全局 transitionSpec 结算。
-    entry<MainRouteRssRead> { route ->
-        RssReadRouteScreen(
-            title = route.title,
-            origin = route.origin,
-            link = route.link,
-            openUrl = route.openUrl,
-            startPage = route.startPage,
-            onBackClick = { onNavigateBack() },
-            onOpenArticles = { sortUrl, targetOrigin ->
-                onNavigateToRoute(
-                    MainRouteRssSort(
-                        sourceUrl = targetOrigin ?: route.origin,
-                        sortUrl = sortUrl
-                    )
-                )
-            },
-            onOpenVideoPlayer = { article ->
-                onNavigateToRoute(
-                    MainRouteVideoPlay(
-                        rssOrigin = article.origin,
-                        rssLink = article.link,
-                        rssSort = article.sort,
-                        rssTitle = article.title,
-                    )
-                )
-            },
-            onFullscreenChanged = { fullscreen ->
-                updateRssReadFullscreen(route, fullscreen)
-            },
-        )
+    // 拾阅：RssRead 页面已移除（保留路由键，进入即退回上一层）
+    entry<MainRouteRssRead> {
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
 
+    // 拾阅：RssFavorites 页面已移除（保留路由键，进入即退回上一层）
     entry<MainRouteRssFavorites> {
-        RssFavoritesRouteScreen(
-            onBackClick = { onNavigateBack() },
-            onOpenRead = { title, origin, link, openUrl ->
-                onNavigateToRoute(
-                    MainRouteRssRead(
-                        title = title,
-                        origin = origin,
-                        link = link,
-                        openUrl = openUrl
-                    )
-                )
-            }
-        )
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
 
+    // 拾阅：RuleSub 页面已移除（保留路由键，进入即退回上一层）
     entry<MainRouteRuleSub> {
-        RuleSubRouteScreen(
-            onBackClick = { onNavigateBack() },
-            onImportBookSource = {
-                onNavigateToRoute(MainRouteBookSourceManage(it))
-            },
-        )
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
 
     entry<MainRouteReadRecord> {

@@ -20,7 +20,6 @@ import io.legado.app.R
 import io.legado.app.base.BaseComposeActivity
 import io.legado.app.constant.AppLog
 import io.legado.app.domain.gateway.OtherSettingsGateway
-import io.legado.app.feature.rss.source.RssSourceImportDialog
 import io.legado.app.help.config.BubblePackageManager
 import io.legado.app.ui.main.MainIntent
 import io.legado.app.exception.InvalidBooksDirException
@@ -175,7 +174,8 @@ class FileAssociationActivity : BaseComposeActivity(transparent = true) {
         val loading by loadingFlow.collectAsStateWithLifecycle()
         val showSelectDir by showSelectDirFlow.collectAsStateWithLifecycle()
         val source by rssImportSource.collectAsStateWithLifecycle()
-        source?.let { RssSourceImportDialog(it, onClose = ::finish) }
+        // 拾阅：RSS 源导入已移除
+        if (source != null) finish()
         if (loading && source == null) {
             Box(
                 modifier = Modifier.fillMaxSize(),
