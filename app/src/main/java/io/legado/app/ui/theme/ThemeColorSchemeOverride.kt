@@ -127,6 +127,36 @@ fun ProvideColorSchemeOverride(
             themeSettings.paletteStyle,
         )
     }
+    val miuixController = remember(
+        composeEngine,
+        isEInkTheme,
+        miuixColorSchemeMode,
+        overrideThemeMode.isDark,
+        seedColor,
+        miuixPaletteStyle,
+        miuixColorSpec
+    ) {
+        when (composeEngine) {
+            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> null
+            ComposeEngine.Miuix -> if (isEInkTheme) {
+                ThemeController(
+                    colorSchemeMode = if (overrideThemeMode.isDark) ColorSchemeMode.Dark else ColorSchemeMode.Light,
+                    lightColors = miuixEInkLightColors(),
+                    darkColors = miuixEInkDarkColors(),
+                    isDark = overrideThemeMode.isDark,
+                )
+            } else {
+                ThemeController(
+                    colorSchemeMode = miuixColorSchemeMode,
+                    keyColor = seedColor,
+                    paletteStyle = miuixPaletteStyle,
+                    colorSpec = miuixColorSpec,
+                    isDark = overrideThemeMode.isDark
+                )
+            }
+        }
+    }
+
     // 记录本次覆盖，供玻璃 sheet / dialog 把色板带进 root popup host 的独立 composition。
     val overrideState = remember(colorScheme, seedColor, resolvedIsDark) {
         ThemeOverrideState(
@@ -140,12 +170,122 @@ fun ProvideColorSchemeOverride(
         LocalLegadoColorScheme provides legadoColorScheme,
         LocalThemeOverride provides overrideState
     ) {
-        MaterialTheme(
-            colorScheme = colorScheme,
-            typography = MaterialTheme.typography,
-            shapes = MaterialTheme.shapes
-        ) {
-            content()
+        when (composeEngine) {
+            ComposeEngine.Miuix -> {
+                MiuixTheme(controller = requireNotNull(miuixController)) {
+                    content()
+                }
+            }
+            ComposeEngine.Mochi -> {
+                MaterialTheme(
+                    colorScheme = colorScheme,
+                    typography = MaterialTheme.typography,
+                    shapes = MaterialTheme.shapes
+                ) {
+                    ProvideMochiTheme(colorScheme, resolvedIsDark, content = content)
+                }
+            }
+            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Coui -> {
+                MaterialTheme(
+                    colorScheme = colorScheme,
+                    typography = MaterialTheme.typography,
+                    shapes = MaterialTheme.shapes
+                ) {
+                    if (composeEngine == ComposeEngine.Oxygen) {
+                        ProvideOxygenTheme(colorScheme, resolvedIsDark, content = content)
+                    } else if (composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
+                        ProvideCouiTheme(resolvedIsDark, content = content)
+                    } else {
+                        content()
+                    }
+                }
+            }
         }
     }
+}
+
+private fun ColorSchemeMode.toMiuixMonetMode(): ColorSchemeMode {
+    return when (this) {
+        ColorSchemeMode.Light,
+        ColorSchemeMode.MonetLight -> ColorSchemeMode.MonetLight
+
+        ColorSchemeMode.Dark,
+        ColorSchemeMode.MonetDark -> ColorSchemeMode.MonetDark
+
+        else -> ColorSchemeMode.MonetSystem
+    }
+}
+
+@Composable
+fun ColorScheme.animateColorSchemeAsState(
+    animationSpec: FiniteAnimationSpec<Color> = tween(
+        durationMillis = 700,
+        easing = FastOutSlowInEasing
+    )
+): ColorScheme {
+    val transition = updateTransition(
+        targetState = this,
+        label = "theme_color_scheme_transition"
+    )
+
+    @Composable
+    fun animateColor(label: String, color: ColorScheme.() -> Color): Color {
+        return transition.animateColor(
+            transitionSpec = { animationSpec },
+            label = label
+        ) { scheme ->
+            scheme.color()
+        }.value
+    }
+
+    return ColorScheme(
+        primary = animateColor("scheme-primary") { primary },
+        onPrimary = animateColor("scheme-onPrimary") { onPrimary },
+        primaryContainer = animateColor("scheme-primaryContainer") { primaryContainer },
+        onPrimaryContainer = animateColor("scheme-onPrimaryContainer") { onPrimaryContainer },
+        inversePrimary = animateColor("scheme-inversePrimary") { inversePrimary },
+        secondary = animateColor("scheme-secondary") { secondary },
+        onSecondary = animateColor("scheme-onSecondary") { onSecondary },
+        secondaryContainer = animateColor("scheme-secondaryContainer") { secondaryContainer },
+        onSecondaryContainer = animateColor("scheme-onSecondaryContainer") { onSecondaryContainer },
+        tertiary = animateColor("scheme-tertiary") { tertiary },
+        onTertiary = animateColor("scheme-onTertiary") { onTertiary },
+        tertiaryContainer = animateColor("scheme-tertiaryContainer") { tertiaryContainer },
+        onTertiaryContainer = animateColor("scheme-onTertiaryContainer") { onTertiaryContainer },
+        background = animateColor("scheme-background") { background },
+        onBackground = animateColor("scheme-onBackground") { onBackground },
+        surface = animateColor("scheme-surface") { surface },
+        onSurface = animateColor("scheme-onSurface") { onSurface },
+        surfaceVariant = animateColor("scheme-surfaceVariant") { surfaceVariant },
+        onSurfaceVariant = animateColor("scheme-onSurfaceVariant") { onSurfaceVariant },
+        surfaceTint = animateColor("scheme-surfaceTint") { surfaceTint },
+        inverseSurface = animateColor("scheme-inverseSurface") { inverseSurface },
+        inverseOnSurface = animateColor("scheme-inverseOnSurface") { inverseOnSurface },
+        error = animateColor("scheme-error") { error },
+        onError = animateColor("scheme-onError") { onError },
+        errorContainer = animateColor("scheme-errorContainer") { errorContainer },
+        onErrorContainer = animateColor("scheme-onErrorContainer") { onErrorContainer },
+        outline = animateColor("scheme-outline") { outline },
+        outlineVariant = animateColor("scheme-outlineVariant") { outlineVariant },
+        scrim = animateColor("scheme-scrim") { scrim },
+        surfaceBright = animateColor("scheme-surfaceBright") { surfaceBright },
+        surfaceDim = animateColor("scheme-surfaceDim") { surfaceDim },
+        surfaceContainer = animateColor("scheme-surfaceContainer") { surfaceContainer },
+        surfaceContainerHigh = animateColor("scheme-surfaceContainerHigh") { surfaceContainerHigh },
+        surfaceContainerHighest = animateColor("scheme-surfaceContainerHighest") { surfaceContainerHighest },
+        surfaceContainerLow = animateColor("scheme-surfaceContainerLow") { surfaceContainerLow },
+        surfaceContainerLowest = animateColor("scheme-surfaceContainerLowest") { surfaceContainerLowest },
+        primaryFixed = animateColor("scheme-primaryFixed") { primaryFixed },
+        primaryFixedDim = animateColor("scheme-primaryFixedDim") { primaryFixedDim },
+        onPrimaryFixed = animateColor("scheme-onPrimaryFixed") { onPrimaryFixed },
+        onPrimaryFixedVariant = animateColor("scheme-onPrimaryFixedVariant") { onPrimaryFixedVariant },
+        secondaryFixed = animateColor("scheme-secondaryFixed") { secondaryFixed },
+        secondaryFixedDim = animateColor("scheme-secondaryFixedDim") { secondaryFixedDim },
+        onSecondaryFixed = animateColor("scheme-onSecondaryFixed") { onSecondaryFixed },
+        onSecondaryFixedVariant = animateColor("scheme-onSecondaryFixedVariant") { onSecondaryFixedVariant },
+        tertiaryFixed = animateColor("scheme-tertiaryFixed") { tertiaryFixed },
+        tertiaryFixedDim = animateColor("scheme-tertiaryFixedDim") { tertiaryFixedDim },
+        onTertiaryFixed = animateColor("scheme-onTertiaryFixed") { onTertiaryFixed },
+        onTertiaryFixedVariant = animateColor("scheme-onTertiaryFixedVariant") { onTertiaryFixedVariant }
+    )
 }
