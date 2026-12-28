@@ -150,25 +150,7 @@ fun CoverConfigScreen(
                     )
                 }
 
-                SearchableSetting("cover.cover_show_stroke") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.cover_show_stroke),
-                        checked = settings.showStroke,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetShowStroke(value))
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.default_color") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.default_color),
-                        checked = settings.useDefaultColor,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetUseDefaultColor(value))
-                        }
-                    )
-                }
 
                 SearchableSetting("cover.cover_restrict_ratio") {
                     SwitchSettingItem(
@@ -183,181 +165,21 @@ fun CoverConfigScreen(
             }
 
             SplicedColumnGroup {
-                SearchableSetting("cover.cover_info_orientation") {
-                    DropdownListSettingItem(
-                        title = stringResource(R.string.cover_info_orientation),
-                        selectedValue = settings.infoOrientation,
-                        displayEntries = arrayOf(
-                            stringResource(R.string.screen_portrait),
-                            stringResource(R.string.screen_landscape)
-                        ),
-                        entryValues = arrayOf("0", "1"),
-                        onValueChange = { value ->
-                            onIntent(CoverConfigIntent.SetInfoOrientation(value))
-                        }
-                    )
-                }
             }
 
             SplicedColumnGroup(title = stringResource(R.string.network_book_badge_setting)) {
-                SearchableSetting("cover.network_book_badge_setting") {
-                    DropdownListSettingItem(
-                        title = stringResource(R.string.network_book_badge_setting),
-                        selectedValue = settings.exploreFilterState.toString(),
-                        displayEntries = arrayOf(
-                            stringResource(R.string.filter_show_all),
-                            stringResource(R.string.filter_hide_in_shelf),
-                            stringResource(R.string.filter_hide_same_name_author),
-                            stringResource(R.string.filter_show_not_in_shelf_only)
-                        ),
-                        entryValues = arrayOf("0", "1", "2", "3"),
-                        onValueChange = { value ->
-                            onIntent(CoverConfigIntent.SetExploreFilterState(value.toInt()))
-                        }
-                    )
-                }
             }
 
             SplicedColumnGroup(title = stringResource(R.string.day)) {
-                SearchableSetting("cover.text_color.day") {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.text_color),
-                        option = "#${Integer.toHexString(settings.textColor).uppercase()}",
-                        onClick = {
-                            onIntent(
-                                CoverConfigIntent.ShowSheet(
-                                    CoverConfigSheet.Color(CoverColorField.Text)
-                                )
-                            )
-                        },
-                        trailingContent = {
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(settings.textColor))
-                                    .border(1.dp, LegadoTheme.colorScheme.outlineVariant, CircleShape)
-                            )
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.text_shadow_color.day") {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.text_shadow_color),
-                        option = "#${Integer.toHexString(settings.shadowColor).uppercase()}",
-                        onClick = {
-                            onIntent(
-                                CoverConfigIntent.ShowSheet(
-                                    CoverConfigSheet.Color(CoverColorField.Shadow)
-                                )
-                            )
-                        },
-                        trailingContent = {
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(settings.shadowColor))
-                                    .border(1.dp, LegadoTheme.colorScheme.outlineVariant, CircleShape)
-                            )
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.cover_show_name.day") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.cover_show_name),
-                        description = stringResource(R.string.cover_show_name_summary),
-                        checked = settings.showName,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetShowName(value))
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.cover_show_author.day") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.cover_show_author),
-                        description = stringResource(R.string.cover_show_author_summary),
-                        checked = settings.showAuthor,
-                        enabled = settings.showName,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetShowAuthor(value))
-                        }
-                    )
-                }
             }
 
             SplicedColumnGroup(title = stringResource(R.string.night)) {
-                SearchableSetting("cover.text_color.night") {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.text_color),
-                        option = "#${Integer.toHexString(settings.textColorDark).uppercase()}",
-                        onClick = {
-                            onIntent(
-                                CoverConfigIntent.ShowSheet(
-                                    CoverConfigSheet.Color(CoverColorField.TextDark)
-                                )
-                            )
-                        },
-                        trailingContent = {
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(settings.textColorDark))
-                                    .border(1.dp, LegadoTheme.colorScheme.outlineVariant, CircleShape)
-                            )
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.text_shadow_color.night") {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.text_shadow_color),
-                        option = "#${Integer.toHexString(settings.shadowColorDark).uppercase()}",
-                        onClick = {
-                            onIntent(
-                                CoverConfigIntent.ShowSheet(
-                                    CoverConfigSheet.Color(CoverColorField.ShadowDark)
-                                )
-                            )
-                        },
-                        trailingContent = {
-                            Box(
-                                modifier = Modifier
-                                    .size(28.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(settings.shadowColorDark))
-                                    .border(1.dp, LegadoTheme.colorScheme.outlineVariant, CircleShape)
-                            )
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.cover_show_name.night") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.cover_show_name),
-                        description = stringResource(R.string.cover_show_name_summary),
-                        checked = settings.showNameDark,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetShowNameDark(value))
-                        }
-                    )
-                }
 
-                SearchableSetting("cover.cover_show_author.night") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.cover_show_author),
-                        description = stringResource(R.string.cover_show_author_summary),
-                        checked = settings.showAuthorDark,
-                        enabled = settings.showNameDark,
-                        onCheckedChange = { value ->
-                            onIntent(CoverConfigIntent.SetShowAuthorDark(value))
-                        }
-                    )
-                }
                 }
             }
         }

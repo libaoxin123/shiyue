@@ -62,85 +62,19 @@ fun OtherConfigScreen(
                     )
                 }
 
-                SearchableSetting("other.update_to_variant_title") {
-                    DropdownListSettingItem(
-                        title = stringResource(R.string.update_to_variant_title),
-                        description = stringResource(R.string.update_to_variant_summary),
-                        selectedValue = state.updateToVariant,
-                        displayEntries = stringArrayResource(R.array.default_app_variant),
-                        entryValues = stringArrayResource(R.array.default_app_variant_value),
-                        onValueChange = { onIntent(OtherConfigIntent.UpdateToVariantChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.update_endpoint_title") {
-                    DropdownListSettingItem(
-                        title = stringResource(R.string.update_endpoint_title),
-                        description = stringResource(R.string.update_endpoint_summary),
-                        selectedValue = state.updateEndpoint,
-                        displayEntries = stringArrayResource(R.array.update_endpoint),
-                        entryValues = stringArrayResource(R.array.update_endpoint_value),
-                        onValueChange = { onIntent(OtherConfigIntent.UpdateEndpointChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.auto_check_update_on_start_title") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.auto_check_update_on_start_title),
-                        description = stringResource(R.string.auto_check_update_on_start_summary),
-                        checked = state.autoCheckUpdateOnStart,
-                        onCheckedChange = { onIntent(OtherConfigIntent.AutoCheckUpdateOnStartChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.web_service_auto_start") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.web_service_auto_start),
-                        checked = state.webServiceAutoStart,
-                        onCheckedChange = { onIntent(OtherConfigIntent.WebServiceAutoStartChanged(it)) }
-                    )
-                }
             }
 
             SplicedColumnGroup(title = stringResource(R.string.main_activity)) {
 
-                SearchableSetting("other.pt_auto_refresh") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.pt_auto_refresh),
-                        description = stringResource(R.string.ps_auto_refresh),
-                        checked = state.autoRefresh,
-                        onCheckedChange = { onIntent(OtherConfigIntent.AutoRefreshChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.pt_default_read") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.pt_default_read),
-                        description = stringResource(R.string.ps_default_read),
-                        checked = state.defaultToRead,
-                        onCheckedChange = { onIntent(OtherConfigIntent.DefaultToReadChanged(it)) }
-                    )
-                }
             }
 
             SplicedColumnGroup(title = stringResource(R.string.read)) {
 
-                SearchableSetting("other.book_tree_uri_t") {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.book_tree_uri_t),
-                        description = state.defaultBookTreeUri,
-                        onClick = { onIntent(OtherConfigIntent.ShowOverlay(OtherConfigOverlay.FilePicker)) }
-                    )
-                }
 
-                SearchableSetting("other.anti_alias") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.anti_alias),
-                        description = stringResource(R.string.pref_anti_alias_summary),
-                        checked = state.antiAlias,
-                        onCheckedChange = { onIntent(OtherConfigIntent.AntiAliasChanged(it)) }
-                    )
-                }
 
                 SearchableSetting("other.replace_enable_default_t") {
                     SwitchSettingItem(
@@ -151,32 +85,8 @@ fun OtherConfigScreen(
                     )
                 }
 
-                SearchableSetting("other.media_button_on_exit_title") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.media_button_on_exit_title),
-                        description = stringResource(R.string.media_button_on_exit_summary),
-                        checked = state.mediaButtonOnExit,
-                        onCheckedChange = { onIntent(OtherConfigIntent.MediaButtonOnExitChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.read_aloud_by_media_button_title") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.read_aloud_by_media_button_title),
-                        description = stringResource(R.string.read_aloud_by_media_button_summary),
-                        checked = state.readAloudByMediaButton,
-                        onCheckedChange = { onIntent(OtherConfigIntent.ReadAloudByMediaButtonChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.ignore_audio_focus_title") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.ignore_audio_focus_title),
-                        description = stringResource(R.string.ignore_audio_focus_summary),
-                        checked = state.ignoreAudioFocus,
-                        onCheckedChange = { onIntent(OtherConfigIntent.IgnoreAudioFocusChanged(it)) }
-                    )
-                }
 
                 SearchableSetting("other.auto_clear_expired") {
                     SwitchSettingItem(
@@ -187,47 +97,13 @@ fun OtherConfigScreen(
                     )
                 }
 
-                SearchableSetting("other.show_add_to_shelf_alert_title") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.show_add_to_shelf_alert_title),
-                        description = stringResource(R.string.show_add_to_shelf_alert_summary),
-                        checked = state.showAddToShelfAlert,
-                        onCheckedChange = { onIntent(OtherConfigIntent.ShowAddToShelfAlertChanged(it)) }
-                    )
-                }
 
             }
 
                 SplicedColumnGroup(title = stringResource(R.string.other_setting)) {
 
-                    SearchableSetting("other.background_battery_optimization_title") {
-                        ClickableSettingItem(
-                            title = stringResource(R.string.background_battery_optimization_title),
-                            description = stringResource(
-                                if (state.isBatteryIgnored) R.string.battery_optimization_status_ignored
-                                else R.string.battery_optimization_status_not_ignored
-                            ),
-                            onClick = { onIntent(OtherConfigIntent.ShowOverlay(OtherConfigOverlay.BatteryOptimizationGuide)) }
-                        )
-                    }
 
-                SearchableSetting("other.web_service_wake_lock") {
-                    SwitchSettingItem(
-                        title = stringResource(R.string.web_service_wake_lock),
-                        description = stringResource(R.string.web_service_wake_lock_summary),
-                        checked = state.webServiceWakeLock,
-                        onCheckedChange = { onIntent(OtherConfigIntent.WebServiceWakeLockChanged(it)) }
-                    )
-                }
 
-                SearchableSetting("other.source_edit_text_max_line") {
-                    InputSettingItem(
-                        title = stringResource(R.string.source_edit_text_max_line),
-                        value = state.sourceEditMaxLine.toString(),
-                        defaultValue = 500.toString(),
-                        onConfirm = { onIntent(OtherConfigIntent.SourceEditMaxLineChanged(it.toIntOrNull() ?: 500)) }
-                    )
-                }
 
                 SearchableSetting("other.direct_link_upload_rule") {
                     ClickableSettingItem(

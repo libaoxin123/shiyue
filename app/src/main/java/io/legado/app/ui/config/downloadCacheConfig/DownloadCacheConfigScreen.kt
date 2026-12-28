@@ -119,54 +119,8 @@ fun DownloadCacheConfigScreen(
                         )
                     }
 
-                    SearchableSetting("download.cache_book_threads_num_title") {
-                        SliderSettingItem(
-                            title = stringResource(R.string.cache_book_threads_num_title),
-                            description = stringResource(R.string.cache_book_threads_num_summary),
-                            value = settings.cacheBookThreadCount
-                                .coerceIn(1, CacheBook.maxDownloadConcurrency)
-                                .toFloat(),
-                            defaultValue = CacheBook.maxDownloadConcurrency.toFloat(),
-                            valueRange = 1f..CacheBook.maxDownloadConcurrency.toFloat(),
-                            onValueChange = {
-                                onIntent(
-                                    DownloadCacheConfigIntent.SetCacheBookThreadCount(it.toInt())
-                                )
-                            }
-                        )
-                    }
 
-                    SearchableSetting("download.pre_download") {
-                        SliderSettingItem(
-                            title = stringResource(R.string.pre_download),
-                            description = stringResource(
-                                R.string.pre_download_s,
-                                settings.preDownloadNum
-                            ),
-                            value = settings.preDownloadNum.toFloat(),
-                            defaultValue = 10f,
-                            valueRange = 0f..100f,
-                            onValueChange = {
-                                onIntent(DownloadCacheConfigIntent.SetPreDownloadNum(it.toInt()))
-                            }
-                        )
-                    }
 
-                    SearchableSetting("download.pre_download_prev") {
-                        SliderSettingItem(
-                            title = stringResource(R.string.pre_download_prev),
-                            description = stringResource(
-                                R.string.pre_download_prev_s,
-                                settings.preDownloadNumPrev
-                            ),
-                            value = settings.preDownloadNumPrev.toFloat(),
-                            defaultValue = 0f,
-                            valueRange = 0f..100f,
-                            onValueChange = {
-                                onIntent(DownloadCacheConfigIntent.SetPreDownloadNumPrev(it.toInt()))
-                            }
-                        )
-                    }
                 }
 
                 SplicedColumnGroup(title = stringResource(R.string.image_cache)) {
@@ -186,21 +140,6 @@ fun DownloadCacheConfigScreen(
                         )
                     }
 
-                    SearchableSetting("download.image_retain_number") {
-                        SliderSettingItem(
-                            title = stringResource(R.string.image_retain_number),
-                            description = stringResource(
-                                R.string.image_retain_number_summary,
-                                settings.imageRetainNum
-                            ),
-                            value = settings.imageRetainNum.toFloat(),
-                            defaultValue = 10f,
-                            valueRange = 0f..100f,
-                            onValueChange = {
-                                onIntent(DownloadCacheConfigIntent.SetImageRetainNum(it.toInt()))
-                            }
-                        )
-                    }
                 }
 
                 SplicedColumnGroup(title = stringResource(R.string.network)) {
@@ -237,26 +176,6 @@ fun DownloadCacheConfigScreen(
                         )
                     }
 
-                    SearchableSetting("download.shrink_database") {
-                        ClickableSettingItem(
-                            title = stringResource(R.string.shrink_database),
-                            description = stringResource(R.string.shrink_database_summary),
-                            onClick = {
-                                onIntent(
-                                    DownloadCacheConfigIntent.ShowDialog(
-                                        DownloadCacheConfigDialog.ShrinkDatabase
-                                    )
-                                )
-                            }
-                        )
-                    }
-                    SearchableSetting("download.cache_maintenance_title") {
-                        ClickableSettingItem(
-                            title = stringResource(R.string.cache_maintenance_title),
-                            description = stringResource(R.string.cache_maintenance_summary),
-                            onClick = onNavigateToMaintenance,
-                        )
-                    }
                 }
             }
         }

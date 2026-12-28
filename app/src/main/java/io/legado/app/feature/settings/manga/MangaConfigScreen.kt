@@ -115,19 +115,7 @@ fun MangaConfigScreen(
                                 onIntent(MangaConfigIntent.ChangeSettings { it.copy(pageScaleType = value) })
                             }
                         }
-                        SearchableSetting("manga.manga_reader_wide_page") {
-                            MangaConfigDropdown(R.string.manga_reader_wide_page, settings.widePageMode,
-                                arrayOf(R.string.manga_reader_wide_normal, R.string.manga_reader_wide_fit_width, R.string.manga_reader_wide_rotate, R.string.manga_reader_wide_split)) { value ->
-                                onIntent(MangaConfigIntent.ChangeSettings { it.copy(widePageMode = value) })
-                            }
-                        }
                         if (horizontal) {
-                            SearchableSetting("manga.manga_reader_zoom_start") {
-                                MangaConfigDropdown(R.string.manga_reader_zoom_start, settings.zoomStartPosition,
-                                    arrayOf(R.string.manga_reader_position_automatic, R.string.manga_reader_position_left, R.string.manga_reader_position_right, R.string.manga_reader_position_center)) { value ->
-                                    onIntent(MangaConfigIntent.ChangeSettings { it.copy(zoomStartPosition = value) })
-                                }
-                            }
                             SearchableSetting("manga.manga_reader_double_page") {
                                 MangaConfigDropdown(R.string.manga_reader_double_page, settings.doublePageMode,
                                     arrayOf(R.string.manga_reader_mode_off, R.string.manga_reader_mode_landscape, R.string.manga_reader_mode_always)) { value ->
@@ -135,19 +123,9 @@ fun MangaConfigScreen(
                                 }
                             }
                             if (settings.doublePageMode != MangaDoublePageMode.OFF) {
-                                SearchableSetting("manga.manga_reader_double_page_cover_single") {
-                                    SwitchSettingItem(stringResource(R.string.manga_reader_double_page_cover_single), checked = settings.doublePageCoverSingle) { enabled ->
-                                        onIntent(MangaConfigIntent.ChangeSettings { it.copy(doublePageCoverSingle = enabled) })
-                                    }
-                                }
                                 SearchableSetting("manga.manga_reader_double_page_invert") {
                                     SwitchSettingItem(stringResource(R.string.manga_reader_double_page_invert), checked = settings.doublePageInvert) { enabled ->
                                         onIntent(MangaConfigIntent.ChangeSettings { it.copy(doublePageInvert = enabled) })
-                                    }
-                                }
-                                SearchableSetting("manga.manga_reader_double_page_shift") {
-                                    SwitchSettingItem(stringResource(R.string.manga_reader_double_page_shift), checked = settings.doublePageShift) { enabled ->
-                                        onIntent(MangaConfigIntent.ChangeSettings { it.copy(doublePageShift = enabled) })
                                     }
                                 }
                             }
@@ -172,11 +150,6 @@ fun MangaConfigScreen(
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(disableClickScroll = !enabled) })
                         }
                     }
-                    SearchableSetting("manga.manga_reader_long_press_save") {
-                        SwitchSettingItem(stringResource(R.string.manga_reader_long_press_save), checked = settings.longClick) { enabled ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(longClick = enabled) })
-                        }
-                    }
                     SearchableSetting("manga.manga_reader_volume_page") {
                         SwitchSettingItem(stringResource(R.string.manga_reader_volume_page), checked = settings.volumeKeyPage) { enabled ->
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(volumeKeyPage = enabled) })
@@ -187,25 +160,10 @@ fun MangaConfigScreen(
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(reverseVolumeKeyPage = enabled) })
                         }
                                                 }
-                    SearchableSetting("manga.manga_reader_auto_speed") {
-                        MangaConfigSlider(R.string.manga_reader_auto_speed, settings.autoPageSpeed, 1..15, default = 3) { value ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(autoPageSpeed = value) })
-                        }
-                    }
                 }
             }
             item("images") {
                 SplicedColumnGroup(title = stringResource(R.string.manga_config_images)) {
-                    SearchableSetting("manga.manga_reader_scroll_animation") {
-                        SwitchSettingItem(stringResource(R.string.manga_reader_scroll_animation), checked = !settings.disableMangaScrollAnimation) { enabled ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(disableMangaScrollAnimation = !enabled) })
-                        }
-                    }
-                    SearchableSetting("manga.manga_reader_image_fade") {
-                        SwitchSettingItem(stringResource(R.string.manga_reader_image_fade), checked = !settings.disableMangaCrossFade) { enabled ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(disableMangaCrossFade = !enabled) })
-                        }
-                    }
                     SearchableSetting("manga.manga_reader_auto_background") {
                         SwitchSettingItem(stringResource(R.string.manga_reader_auto_background), checked = settings.autoBackground) { enabled ->
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(autoBackground = enabled) })
@@ -219,11 +177,6 @@ fun MangaConfigScreen(
                     SearchableSetting("manga.manga_reader_grayscale") {
                         SwitchSettingItem(stringResource(R.string.manga_reader_grayscale), checked = settings.enableGray) { enabled ->
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(enableGray = enabled, enableEInk = if (enabled) false else it.enableEInk) })
-                        }
-                    }
-                    SearchableSetting("manga.manga_reader_eink") {
-                        SwitchSettingItem(stringResource(R.string.manga_reader_eink), checked = settings.enableEInk) { enabled ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(enableEInk = enabled, enableGray = if (enabled) false else it.enableGray) })
                         }
                     }
                     if (settings.enableEInk) SearchableSetting("manga.manga_reader_eink_threshold") {
@@ -240,37 +193,14 @@ fun MangaConfigScreen(
                             onIntent(MangaConfigIntent.ChangeSettings { it.copy(preDownloadNum = if (enabled) 10 else 0) })
                         }
                     }
-                    SearchableSetting("manga.manga_reader_auto_offline_cache") {
-                        SwitchSettingItem(stringResource(R.string.manga_reader_auto_offline_cache), checked = settings.autoOfflineCache) { enabled ->
-                            onIntent(MangaConfigIntent.ChangeSettings { it.copy(autoOfflineCache = enabled) })
-                        }
-                    }
                     if (settings.autoOfflineCache) {
                         AppText(stringResource(R.string.manga_config_cache_shared), style = LegadoTheme.typography.bodySmall, modifier = Modifier.padding(16.dp))
-                        SearchableSetting("manga.pre_download") {
-                            MangaConfigSlider(R.string.pre_download, state.nextChapters, 0..100) { onIntent(MangaConfigIntent.SetNextChapters(it)) }
-                        }
-                        SearchableSetting("manga.pre_download_prev") {
-                            MangaConfigSlider(R.string.pre_download_prev, state.previousChapters, 0..100) { onIntent(MangaConfigIntent.SetPreviousChapters(it)) }
-                        }
-                    }
-                    SearchableSetting("manga.download_cache_config") {
-                        ClickableSettingItem(stringResource(R.string.download_cache_config), onClick = onOpenCacheSettings)
                     }
                 }
             }
             item("translation") {
                 Column {
                     SplicedColumnGroup(title = stringResource(R.string.manga_translation_title)) {
-                        SearchableSetting("manga.manga_translation_automatic_global") {
-                            SwitchSettingItem(stringResource(R.string.manga_translation_automatic_global), checked = state.automaticTranslation,
-                                description = stringResource(R.string.manga_config_translation_hint), enabled = state.translationLoaded) {
-                                onIntent(MangaConfigIntent.SetAutomaticTranslation(it))
-                            }
-                        }
-                        SearchableSetting("manga.ai_config") {
-                            ClickableSettingItem(stringResource(R.string.ai_config), onClick = onOpenAiSettings)
-                        }
                     }
                     translationContent()
                 }
