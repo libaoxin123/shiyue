@@ -50,7 +50,6 @@ import io.legado.app.ui.widget.components.GlassDefaults
 import io.legado.app.ui.widget.components.text.AnimatedText
 import top.yukonga.miuix.kmp.basic.NavigationBarDisplayMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.basic.NavigationBarItem as MiuixNavigationBarItem
 
 @Composable
 fun AppNavigationBar(
@@ -212,16 +211,7 @@ fun RowScope.AppNavigationBarItem(
             icon = m3Icon,
         )
     } else when (LegadoTheme.composeEngine) {
-        ComposeEngine.Miuix -> {
-            MiuixNavigationBarItem(
-                selected = selected,
-                onClick = onClick,
-                icon = iconVector,
-                label = labelString,
-                modifier = modifier
-            )
-        }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+        ComposeEngine.Material -> {
             ShortNavigationBarItem(
                 selected = selected,
                 onClick = onClick,

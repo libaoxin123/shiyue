@@ -41,8 +41,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.itos.coui.layout.CouiPageDefaults
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.coui.AppCouiTextField
 import io.legado.app.ui.widget.components.text.AppText
@@ -579,8 +577,6 @@ private fun Modifier.oxygenInputSemantics(isError: Boolean): Modifier {
 
 @Composable
 private fun appTextFieldShape(): Shape = when (LegadoTheme.composeEngine) {
-    ComposeEngine.Coui -> CouiPageDefaults.shape
-    ComposeEngine.Oxygen -> io.oxygenx.ui.basic.TextFieldDefaults.shape
     else -> TextFieldDefaults.shape
 }
 

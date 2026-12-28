@@ -27,10 +27,7 @@ fun ConfirmDismissButtonsRow(
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = when (LegadoTheme.composeEngine) {
-            ComposeEngine.Miuix -> {
-                Arrangement.spacedBy(12.dp)
-            }
-            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+            ComposeEngine.Material -> {
                 Arrangement.spacedBy(12.dp, Alignment.End)
             }
         }
@@ -38,10 +35,7 @@ fun ConfirmDismissButtonsRow(
         SecondaryButton(
             onClick = onDismiss,
             modifier = when (LegadoTheme.composeEngine) {
-                ComposeEngine.Miuix -> {
-                    Modifier.weight(1f)
-                }
-                ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+                ComposeEngine.Material -> {
                     Modifier.widthIn(min = 88.dp)
                 }
             },
@@ -51,10 +45,7 @@ fun ConfirmDismissButtonsRow(
         PrimaryButton(
             onClick = onConfirm,
             modifier = when (LegadoTheme.composeEngine) {
-                ComposeEngine.Miuix -> {
-                    Modifier.weight(1f)
-                }
-                ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+                ComposeEngine.Material -> {
                     Modifier.widthIn(min = 88.dp)
                 }
             },

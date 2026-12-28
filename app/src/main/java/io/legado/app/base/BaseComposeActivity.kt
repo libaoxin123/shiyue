@@ -54,7 +54,6 @@ import io.legado.app.utils.themeColor
 import io.legado.app.utils.windowSize
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 abstract class BaseComposeActivity(
     private val toolBarTheme: Theme = Theme.Auto,
@@ -348,8 +347,7 @@ internal fun resolveWindowBackgroundMode(
 @Composable
 internal fun windowBackgroundColor(): Color {
     val background = when (LegadoTheme.composeEngine) {
-        ComposeEngine.Miuix -> MiuixTheme.colorScheme.surface
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui ->
+        ComposeEngine.Material ->
             LegadoTheme.colorScheme.background
     }
     // 透明主题只让内容透出背景图，普通窗口需有不透明底色，避免滚动时残留上一帧。

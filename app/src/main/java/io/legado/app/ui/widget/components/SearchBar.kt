@@ -41,8 +41,6 @@ import io.legado.app.ui.widget.components.coui.isCouiSearchMaterialAvailable
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
 import io.legado.app.ui.widget.components.text.AppText
-import io.oxygenx.theme.OxygenTheme
-import io.oxygenx.ui.basic.SearchBar as OxygenSearchBar
 import kotlinx.coroutines.CoroutineScope
 
 private val DefaultSearchLeadingIcon: @Composable () -> Unit = {
@@ -156,55 +154,7 @@ fun SearchBar(
         )
     } else null
     when (engine) {
-        ComposeEngine.Oxygen -> {
-            val colors = OxygenTheme.colorScheme
-            OxygenTheme(
-                colorScheme = if (backgroundColor == Color.Unspecified) null
-                else colors.copy(surfaceContainerLow = backgroundColor),
-            ) {
-                OxygenSearchBar(
-                    modifier = modifier
-                        .padding(bottom = 4.dp)
-                        .then(
-                            if (eInkBorder != null) Modifier.border(eInkBorder, eInkShape) else Modifier
-                        )
-                        .focusRequester(focusRequester),
-                    value = textFieldState.text.toString(),
-                    onValueChange = { value -> textFieldState.edit { replace(0, length, value) } },
-                    placeholder = resolvedPlaceholder,
-                    onSearch = { submitSearch(textFieldState.text.toString()) },
-                    leadingIcon = if (leadingIcon === DefaultSearchLeadingIcon) null else leadingIcon ?: {},
-                    trailingIcon = resolvedTrailingIcon,
-                )
-            }
-        }
-        ComposeEngine.Miuix -> {
-            AppDenseTextField(
-                state = textFieldState,
-                modifier = modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-                    .then(
-                        if (eInkBorder != null) Modifier.border(eInkBorder, eInkShape) else Modifier
-                    )
-                    .focusRequester(focusRequester),
-                placeholder = { AppText(resolvedPlaceholder) },
-                leadingIcon = leadingIcon,
-                trailingIcon = resolvedTrailingIcon,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                onKeyboardAction = {
-                    submitSearch(textFieldState.text.toString())
-                },
-                lineLimits = TextFieldLineLimits.SingleLine,
-                backgroundColor = if (backgroundColor == Color.Unspecified) {
-                    MaterialTheme.colorScheme.surfaceContainerLow
-                } else backgroundColor,
-                miuixUseSearchBarInputField = true,
-                miuixSearchBarLabel = resolvedPlaceholder,
-                miuixOnSearch = submitSearch,
-            )
-        }
-        ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+        ComposeEngine.Material -> {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -92,7 +92,6 @@ import io.legado.app.ui.widget.components.settingItem.CompactClickableSettingIte
 import io.legado.app.ui.widget.components.settingItem.CompactDropdownSettingItem
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
-import io.legado.app.ui.widget.components.topbar.GlassTopAppBarDefaults
 import io.legado.app.ui.widget.components.topbar.M3GlassScrollBehavior
 import io.legado.app.ui.widget.components.topbar.TopBarAnimatedActionButton
 import io.legado.app.ui.widget.components.topbar.TopBarNavigationButton
@@ -167,10 +166,7 @@ fun SearchScreen(
     val showSuggestionPanel = state.showSuggestions
     val latestQuery by rememberUpdatedState(state.query)
     val scrollBehavior = when (LegadoTheme.composeEngine) {
-        ComposeEngine.Oxygen, ComposeEngine.Miuix, ComposeEngine.Coui -> {
-            GlassTopAppBarDefaults.defaultScrollBehavior()
-        }
-        ComposeEngine.Material, ComposeEngine.Mochi -> {
+        ComposeEngine.Material -> {
             M3GlassScrollBehavior(TopAppBarDefaults.enterAlwaysScrollBehavior())
         }
     }

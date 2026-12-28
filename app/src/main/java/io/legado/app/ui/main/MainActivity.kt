@@ -109,7 +109,6 @@ import io.legado.app.ui.book.readaloud.morph.rememberReadAloudMorphState
 import io.legado.app.ui.book.readaloud.player.ReadAloudPlayerViewModel
 import io.legado.app.ui.main.bookshelf.BookshelfCoverPreloader
 import io.legado.app.ui.rss.read.MainRouteRssRead
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.ThemeResolver
@@ -845,9 +844,8 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
             LegadoTheme.composeEngine, configuration.appShell.useFloatingBottomBar,
         )
         // 横划顶栏接管主页导航后底栏隐藏，胶囊锚点必须回到全局胶囊。
-        val pagerTopBarActive =
-            ThemeResolver.resolveComposeEngine(configuration.appShell.composeEngine) ==
-                ComposeEngine.Oxygen && configuration.appShell.usePagerTopBar
+        // 横划顶栏是 Oxygen 引擎专属外观，单引擎后恒关闭。
+        val pagerTopBarActive = false
         val useHomeCapsule = shouldUseHomePlaybackCapsule(
             onMainRoute && !homeFullScreenOverlayVisible,
             configuration.appShell.showBottomView && !pagerTopBarActive,

@@ -6,8 +6,6 @@ import io.legado.app.domain.model.settings.customColors
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LocalAppUiConfiguration
-import io.legado.app.ui.theme.LocalMiuixBarBackdrop
-import io.legado.app.ui.theme.LocalMochiScrollBlurProgress
 
 object GlassDefaults {
 
@@ -21,10 +19,6 @@ object GlassDefaults {
         val enableBlur = LocalAppUiConfiguration.current.theme.enableBlur
         val active = when (LegadoTheme.composeEngine) {
             ComposeEngine.Material -> enableBlur
-            // Miuix 的顶/底栏模糊常开，enableBlur 不影响它。
-            ComposeEngine.Miuix -> LocalMiuixBarBackdrop.current != null
-            ComposeEngine.Mochi -> LocalMochiScrollBlurProgress.current != null
-            ComposeEngine.Oxygen, ComposeEngine.Coui -> false
         }
         return if (active) {
             noBlurColor.copy(alpha = blurAlpha)
