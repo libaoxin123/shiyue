@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-knowledge-3
+      SHIYUE_REV: prune-ai-1
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -67,6 +67,11 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/prune-batch3.py 2>&1 | tee -a /tmp/prune.log
+
+      - name: 裁剪批次 4：移除 AI 聊天页
+        run: |
+          set -o pipefail
+          python3 scripts/prune-batch4.py 2>&1 | tee -a /tmp/prune.log
 
       - name: 清理空 Koin 注册块
         run: |
