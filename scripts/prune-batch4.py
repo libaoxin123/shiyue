@@ -3,14 +3,15 @@
 
 保留（阅读页还在用）：
   - ui/ai/chat/AiChatContract.kt（AiChatMessageUi 数据模型）
+  - ui/ai/chat/AiChatMessageParts.kt（AiThinkingStep / AiMessagePartBlock / groupMessageParts）
   - ui/ai/chat/AiGeneratedMessageContent.kt
   - ui/ai/chat/AiThinkingCard.kt
   - ui/ai/AiReasoningLevelControl.kt
-  这四个被章节摘要sheet / AI润色sheet / AI清洗sheet / 有声书AI配音sheet 复用，
+  它们被章节摘要sheet / AI润色sheet / AI清洗sheet / 有声书AI配音sheet / 漫画翻译诊断sheet 复用，
   以及全部 data/domain 层（AiChatRepository、AiChatRunManager 等）。
 
 删除：
-  - AI 聊天页 5 文件（AiChatScreen/ViewModel/MessageParts/ReasoningCard/ThinkingStepsCard）
+  - AI 聊天页 4 文件（AiChatScreen/ViewModel/ReasoningCard/ThinkingStepsCard）
   - AiTaskResultSheet.kt
   AI 设置页（ui/config/ai/**）留到下一批，需连 SettingsSearchPage 分支一起改。
 
@@ -176,7 +177,6 @@ DEL = [
     "app/src/main/java/io/legado/app/ui/ai/AiTaskResultSheet.kt",
     "app/src/main/java/io/legado/app/ui/ai/chat/AiChatScreen.kt",
     "app/src/main/java/io/legado/app/ui/ai/chat/AiChatViewModel.kt",
-    "app/src/main/java/io/legado/app/ui/ai/chat/AiChatMessageParts.kt",
     "app/src/main/java/io/legado/app/ui/ai/chat/AiReasoningCard.kt",
     "app/src/main/java/io/legado/app/ui/ai/chat/AiThinkingStepsCard.kt",
 ]
