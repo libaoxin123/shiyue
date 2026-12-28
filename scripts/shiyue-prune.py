@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
-"""拾阅裁剪补丁：幂等、可反复执行。
+"""拾阅裁剪补丁：确定性、可反复执行。
 
-每条操作用「调用块」定位：从 start_token 处的调用开始，括号配对找到调用尾；
-如果后面紧跟 `{ ... }` 尾随 lambda，则一并吃掉。块内容包含 must_contain 才算命中，
-命中则整块删除（含缩进与行尾换行）。找不到命中视为已裁剪。
+流程：
+1. 把「受管文件」从上游基线 commit 重新拉取（/tmp 缓存），保证每次从干净状态重放；
+2. 按 OPS 逐条删除调用块：从 start_token 起的调用（含尾随 lambda）区块，
+   块内容必须包含 must_contain 才算命中；start_token 前不能紧贴字母/数字/下划线；
+3. 有 diff 则在 CI 内提交回 main。
 
-用法：仓库根目录 `python3 scripts/shiyue-prune.py`（CI 内自动提交）。
+用法：仓库根目录 `python3 scripts/shiyue-prune.py`
 """
 import pathlib
 import subprocess
 import sys
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+UPSTREAM = "HapeLee/legado-with-MD3"
+UPSTREAM_SHA = "0fa3bcb6c3cdbf63093fe3776b52d5140bb2cab1"
+CACHE = pathlib.Path("/tmp/shiyue-baseline")
+
+SETTINGS = "app/src/main/java/io/legado/app/ui/config/ConfigNavScreen.kt"
+MY = "app/src/main/java/io/legado/app/ui/main/my/MyScreen.kt"
+THEME = "app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt"
+READ = "app/src/main/java/io/legado/app/ui/config/readConfig/ReadConfigScreen.kt"
 
 
 def _skip_string(text: str, i: int) -> int:
-    """i 指向开引号，返回闭合引号后一位。"""
     i += 1
     while i < len(text):
         if text[i] == "\\":
@@ -28,7 +38,6 @@ def _skip_string(text: str, i: int) -> int:
 
 
 def _match_pair(text: str, i: int) -> int:
-    """i 指向 ( 或 {，返回配对的右括号后一位。"""
     opener = text[i]
     closer = ")" if opener == "(" else "}"
     depth = 0
@@ -53,13 +62,19 @@ def block_span(text: str, start_token: str, must_contain: str):
         idx = text.find(start_token, search_from)
         if idx == -1:
             return None
-        open_idx = text.find("(", idx)
-        if open_idx == -1:
-            return None
+        before = text[idx - 1] if idx > 0 else ""
+        if before and (before.isalnum() or before == "_" or before == "."):
+            search_from = idx + 1
+            continue
+        open_idx = idx + len(start_token)
+        while open_idx < len(text) and text[open_idx] in " \t":
+            open_idx += 1
+        if open_idx >= len(text) or text[open_idx] != "(":
+            search_from = idx + 1
+            continue
         end = _match_pair(text, open_idx)
         if end == -1:
             return None
-        # 尾随 lambda：`Foo(...) { ... }`
         probe = end
         while probe < len(text) and text[probe] in " \t\r\n":
             probe += 1
@@ -70,6 +85,19 @@ def block_span(text: str, start_token: str, must_contain: str):
         if must_contain in text[idx:end]:
             return idx, end
         search_from = idx + 1
+
+
+def restore(relpath: str) -> str:
+    dest = ROOT / relpath
+    cached = CACHE / relpath
+    if not cached.is_file():
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        url = f"https://raw.githubusercontent.com/{UPSTREAM}/{UPSTREAM_SHA}/{relpath}"
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            cached.write_bytes(resp.read())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(cached.read_bytes())
+    return f"BASE  restored       {relpath}"
 
 
 def drop_block(relpath: str, start_token: str, must_contain: str) -> str:
@@ -90,31 +118,28 @@ def drop_block(relpath: str, start_token: str, must_contain: str) -> str:
     return f"DONE  pruned         {relpath} :: {must_contain}"
 
 
-SETTINGS = "app/src/main/java/io/legado/app/ui/config/ConfigNavScreen.kt"
-MY = "app/src/main/java/io/legado/app/ui/main/my/MyScreen.kt"
-THEME = "app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt"
-READ = "app/src/main/java/io/legado/app/ui/config/readConfig/ReadConfigScreen.kt"
-
 OPS = [
     # === 第 1 轮：入口精简（设置首页 / 我的页面）===
-    (SETTINGS, "ClickableSettingItem(", "onNavigateToReadAloud"),
-    (SETTINGS, "ClickableSettingItem(", "onNavigateToAi"),
-    (SETTINGS, "ClickableSettingItem(", "onNavigateToTranslation"),
-    (SETTINGS, "ClickableSettingItem(", "onNavigateToLab"),
-    (SETTINGS, "ClickableSettingItem(", "onNavigateToBubble"),
-    (MY, "ClickableSettingItem(", "onNavigateToChat"),
-    (MY, "SplicedColumnGroup(", "WebServiceSettingBlock"),
+    (SETTINGS, "ClickableSettingItem", "onNavigateToReadAloud"),
+    (SETTINGS, "ClickableSettingItem", "onNavigateToAi"),
+    (SETTINGS, "ClickableSettingItem", "onNavigateToTranslation"),
+    (SETTINGS, "ClickableSettingItem", "onNavigateToLab"),
+    (SETTINGS, "ClickableSettingItem", "onNavigateToBubble"),
+    (MY, "ClickableSettingItem", "onNavigateToChat"),
+    (MY, "SplicedColumnGroup", "WebServiceSettingBlock"),
 ]
 
-# === 第 2 轮：主题设置压成一套 Material 3，去掉多引擎与卡片细调 ===
-THEME_ITEMS = [
+# === 第 2 轮：主题拆成单一 Material 3，去掉多引擎与卡片细调 ===
+for key in [
     "theme-top-bar",
     "theme-home-navigation",
     "theme-layout-motion",
     "theme-cards-lists",
     "theme-book-details",
-]
-THEME_KEYS = [
+]:
+    OPS.append((THEME, 'item("', key + '"'))
+
+for key in [
     "theme.compose_engine",
     "theme.eink_global_mode",
     "theme.hyper_os4_components",
@@ -123,23 +148,25 @@ THEME_KEYS = [
     "theme.change_icon",
     "theme.background_image",
     "theme.text_animation_level",
-]
-OPS += [(THEME, 'item("', k + '"') for k in THEME_ITEMS]
-OPS += [(THEME, "SearchableSetting(", '"' + k + '"') for k in THEME_KEYS]
+]:
+    OPS.append((THEME, "SearchableSetting", '"' + key + '"'))
 
 # === 第 2 轮：阅读设置只留排版与翻页主干 ===
-READ_DROP = [
+for key in [
     "KeepLight", "HideNavigationBar", "DisplayCutouts", "ChangeAllSources",
     "BottomJustify", "SpecialStyle", "BrightnessPosition", "MouseWheel",
     "VolumeKeysWhilePlaying", "LongPressKeys", "TouchSlop", "SliderVibration",
     "TocSplitLength", "AutoChangeSource", "ThemeReminder", "ReadingAnchor",
     "AloudDetachReminder", "SelectText", "ScrollAnimation", "ImageClick",
     "DisableBack", "TitleAddition",
-]
-OPS += [(READ, "Setting(", f"ReadSetting.{k}") for k in READ_DROP]
+]:
+    OPS.append((READ, "Setting", "ReadSetting." + key))
 
 
 def main() -> int:
+    managed = sorted({relpath for relpath, _, _ in OPS})
+    for relpath in managed:
+        print(restore(relpath))
     for relpath, token, must in OPS:
         print(drop_block(relpath, token, must))
 
@@ -157,7 +184,7 @@ def main() -> int:
         check=True,
     )
     subprocess.run(["git", "add", "-A"], cwd=ROOT, check=True)
-    subprocess.run(["git", "commit", "-m", "prune: 设置项收敛（主题/阅读）"], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", "prune: 设置项收敛（入口/主题/阅读）"], cwd=ROOT, check=True)
     subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT, check=False)
     subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=False)
     print("-- 已提交并推送")
