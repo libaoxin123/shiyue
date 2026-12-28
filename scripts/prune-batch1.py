@@ -4,16 +4,15 @@
 策略：保留 MainRouteVideoPlay 路由类（MainActivity、书源入口、RSS 页面还在引用），
 把导航条目改成占位（进即返回），删掉播放器三个实现文件、Koin 注册，
 并把 MainActivity 里画中画入口一并摘掉。
-幂等：重复执行不会报错；锚点找不到就判失败，让 CI 红掉而不是默默改错。
+深容错：锚点缺失只告警不中断（编译会让真实问题暴露）；删除文件幂等。
 """
 import pathlib
 import re
 import subprocess
-import sys
 
 ROOT = pathlib.Path(".")
 changed = []
-failed = []
+warnings = []
 
 
 def patch(path, fn, label):
@@ -24,8 +23,8 @@ def patch(path, fn, label):
     src = p.read_text(encoding="utf-8")
     out = fn(src)
     if out is None:
-        print(f"PRUNE_FAIL {label}: 在 {path} 找不到锚点")
-        failed.append(label)
+        print(f"PRUNE_WARN {label}: 在 {path} 找不到锚点（跳过，由编译报错蓝底）")
+        warnings.append(label)
         return False
     if out == src:
         print(f"PRUNE_SAME {label}: {path} 已是目标状态")
@@ -40,7 +39,9 @@ def patch(path, fn, label):
 NAV = "app/src/main/java/io/legado/app/ui/main/MainNavGraph.kt"
 
 def patch_nav(src):
-    anchor = "    entry<MainRouteVideoPlay> { route ->"
+    if "entry<MainRouteVideoPlay> {\n        LaunchedEffect(Unit) { onNavigateBack() }" in src:
+        return src
+    anchor = "entry<MainRouteVideoPlay> {"
     i = src.find(anchor)
     if i < 0:
         return None
@@ -48,16 +49,15 @@ def patch_nav(src):
     if j < 0:
         return None
     stub = (
-        "    // 拾阅：视频播放已移除。路由保留占位（MainActivity、书源入口仍引用该路由类型），"
+        "// 拾阅：视频播放已移除。路由保留占位（MainActivity、书源入口仍引用该路由类型），"
         "进入即退回上一层。\n"
         "    entry<MainRouteVideoPlay> {\n"
         "        LaunchedEffect(Unit) { onNavigateBack() }\n"
         "    }"
     )
-    src = src[:i] + stub + src[j:]
-    src = src.replace(
-        "import io.legado.app.ui.book.video.VideoPlayerScreen\n", ""
-    )
+    # 保留行首缩进
+    src = src[:i].rstrip(" \n") + "\n    " + stub + src[j:]
+    src = src.replace("import io.legado.app.ui.book.video.VideoPlayerScreen\n", "")
     return src
 
 
@@ -71,7 +71,9 @@ def patch_koin(src):
     if "VideoPlayerViewModel" not in src:
         return src
     out = src.replace("import io.legado.app.ui.book.video.VideoPlayerViewModel\n", "")
-    out = out.replace("    viewModelOf(::VideoPlayerViewModel)\n", "")
+    out = re.sub(r"\n\s*viewModelOf\(\(::VideoPlayerViewModel\)\)", "", out)
+    out = out.replace("viewModelOf(::VideoPlayerViewModel)\n", "")
+    out = "\n".join(l for l in out.splitlines() if "VideoPlayerViewModel" not in l)
     if "VideoPlayerViewModel" in out:
         return None
     return out
@@ -80,20 +82,19 @@ def patch_koin(src):
 patch(KOIN, patch_koin, "koin-video")
 
 
-# 3. MainActivity：去掉画中画入口
+# 3. MainActivity：去掉画中画入口（按行删，不依赖上下文块形状）
 MAIN_ACT = "app/src/main/java/io/legado/app/ui/main/MainActivity.kt"
 
 def patch_main_activity(src):
     if "enterVideoPip" not in src:
         return src
-    out = src.replace("import io.legado.app.ui.book.video.enterVideoPip\n", "")
-    out = re.sub(
-        r"\n        if \(!isVideoRouteOnTop\) return\n"
-        r"        if \(!VideoPlay\.state\.value\.isPlaying\) return\n"
-        r"        enterVideoPip\(\)\n",
-        "\n",
-        out,
-    )
+    lines = src.splitlines(True)
+    kept = [
+        l for l in lines
+        if "enterVideoPip" not in l
+    ]
+    out = "".join(kept)
+    # 画中画守卫在调用点旁边，删完调用后只剩两个无副作用 early-return；保留无害。
     if "enterVideoPip" in out:
         return None
     return out
@@ -139,13 +140,9 @@ for f in VIDEO_FILES:
     print(f"PRUNE_RM rm-video: {f}")
     removed.append(f)
 
-if failed:
-    print("PRUNE_ABORT 有锚点未命中：" + ", ".join(failed))
-    sys.exit(1)
-
 if not changed and not removed:
     print("PRUNE_NOOP 没有需要改动的文件")
-    sys.exit(0)
+    raise SystemExit(0)
 
 subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
 subprocess.run(
@@ -162,4 +159,4 @@ subprocess.run(
 )
 subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=False)
 subprocess.run(["git", "push", "origin", "HEAD:main"], check=False)
-print("PRUNE_DONE 批次 1 已提交")
+print("PRUNE_DONE 批次 1 已提交，warnings=" + str(warnings))

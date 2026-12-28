@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-video-2
+      SHIYUE_REV: prune-video-3
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -51,10 +51,12 @@ jobs:
           ref: main
 
       - name: 品牌化：拾阅
-        run: bash scripts/brand-shiyue.sh
+        run: bash scripts/brand-shiyue.sh 2>&1 | tee /tmp/brand.log
 
       - name: 裁剪批次 1：移除视频
-        run: python3 scripts/prune-batch1.py
+        run: |
+          set -o pipefail
+          python3 scripts/prune-batch1.py 2>&1 | tee /tmp/prune.log
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -138,11 +140,15 @@ jobs:
             echo
             echo '## error excerpt'
             echo '```'
-            grep -m1 -A 30 -E "PRUNE_FAIL|PRUNE_ABORT|What went wrong|FAILURE:|^e: " /tmp/build.log 2>/dev/null | head -40 || echo "no error line"
+            grep -m1 -A 30 -E "PRUNE_|Traceback|What went wrong|FAILURE:|^e: " /tmp/prune.log /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            echo '```'
+            echo '## prune log'
+            echo '```'
+            tail -20 /tmp/prune.log 2>/dev/null || echo "no prune log"
             echo '```'
             echo '## tail'
             echo '```'
-            tail -25 /tmp/build.log 2>/dev/null || echo "no build log"
+            tail -20 /tmp/build.log 2>/dev/null || echo "no build log"
             echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
