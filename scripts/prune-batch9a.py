@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""拾阅批次 9a：UI 引擎归一（主题层）。
+"""拾阅批次 9a：UI 引擎归一（主题壳层）。
 
 运行时早已硬编码 Material（ThemeResolver.resolveComposeEngine 恒返回 Material），
-但 AppTheme / ThemeColorSchemeOverride / ThemeEngine 里仍留着 5 套引擎的分派分支。
-本批把三处分派收敛成单一 Material 路径，并删除 Miuix 控制器的构造。
+本批把 AppTheme / ThemeEngine 里残留的 5 套引擎分派收敛为单一 Material 路径。
+
+注意：ThemeColorSchemeOverride.kt 不动。它的 when 分派在文件末尾，
+按行截断会误删同文件里的 animateColorSchemeAsState / toMiuixMonetMode，
+这些函数被书籍详情页等复用，留到 9c 逐函数搬迁后再删。
 """
 import pathlib
 import subprocess
@@ -13,7 +16,7 @@ BASE = "app/src/main/java/io/legado/app/ui/theme/"
 changed, warnings = [], []
 
 
-def cut(path, start_anchor, end_anchor, repl, label, tail=False):
+def cut(path, start_anchor, end_anchor, repl, label):
     p = ROOT / path
     if not p.is_file():
         print(f"PRUNE_WARN {label}: 文件不存在")
@@ -24,8 +27,8 @@ def cut(path, start_anchor, end_anchor, repl, label, tail=False):
     if i < 0:
         print(f"PRUNE_SAME {label}: 找不到起始锚点（可能已收敛）")
         return
-    j = src.rfind(end_anchor) if tail else src.find(end_anchor, i)
-    if j < 0 or j < i:
+    j = src.find(end_anchor, i)
+    if j < 0:
         print(f"PRUNE_WARN {label}: 找不到结束锚点")
         warnings.append(label)
         return
@@ -54,50 +57,6 @@ cut(
     "app-theme",
 )
 
-# ---- ThemeColorSchemeOverride：按行裁剪（该文件里 when 出现两次，必须定位到渲染处）
-p = ROOT / BASE / "ThemeColorSchemeOverride.kt"
-if not p.is_file():
-    print("PRUNE_WARN theme-override: 文件不存在")
-    warnings.append("theme-override")
-else:
-    lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
-
-    def find_line(pred, reverse=False):
-        it = range(len(lines) - 1, -1, -1) if reverse else range(len(lines))
-        for idx in it:
-            if pred(lines[idx]):
-                return idx
-        return -1
-
-    ctrl_start = find_line(lambda s: s.startswith("    val miuixController = remember("))
-    comment_idx = find_line(lambda s: s.startswith("    // 记录本次覆盖"))
-    provider_start = find_line(
-        lambda s: s.startswith("        when (composeEngine) {"), reverse=True
-    )
-    if ctrl_start < 0 or comment_idx < 0 or provider_start < 0 or provider_start < comment_idx:
-        print("PRUNE_WARN theme-override: 锚点缺失")
-        warnings.append("theme-override")
-    else:
-        provider_block = (
-            "        MaterialTheme(\n"
-            "            colorScheme = colorScheme,\n"
-            "            typography = MaterialTheme.typography,\n"
-            "            shapes = MaterialTheme.shapes\n"
-            "        ) {\n"
-            "            content()\n"
-            "        }\n"
-            "    }\n"
-            "}\n"
-        )
-        new_lines = (
-            lines[:ctrl_start]
-            + lines[comment_idx:provider_start]
-            + [provider_block]
-        )
-        p.write_text("".join(new_lines), encoding="utf-8")
-        print("PRUNE_EDIT theme-override")
-        changed.append("theme-override")
-
 ENGINE_BLOCK = '''        val baseColorScheme = resolveBaseColorScheme(
             context = context,
             mode = resolvedMode,
@@ -122,22 +81,6 @@ cut(
 )
 
 print(f"PRUNE_SUMMARY 改动 {len(changed)} 处，warnings={warnings}")
-
-# ---- 三个引擎专属主题文件在收敛后已无任何引用，直接删除
-DEL = [
-    BASE + "CouiTheme.kt",
-    BASE + "MochiTheme.kt",
-    BASE + "OxygenTheme.kt",
-]
-for rel in DEL:
-    p = ROOT / rel
-    if not p.is_file():
-        print(f"PRUNE_SAME del {rel}: 已不存在")
-        continue
-    p.unlink()
-    print(f"PRUNE_DEL {rel}")
-    changed.append("del:" + rel)
-
 if not changed:
     raise SystemExit(0)
 
@@ -148,7 +91,7 @@ subprocess.run(
     check=True,
 )
 subprocess.run(["git", "add", "-A"], check=True)
-subprocess.run(["git", "commit", "-m", "prune(batch9a): 主题层收敛为单一 Material 引擎"], check=True)
+subprocess.run(["git", "commit", "-m", "prune(batch9a): 主题壳层收敛为单一 Material 引擎"], check=True)
 subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=False)
 subprocess.run(["git", "push", "origin", "HEAD:main"], check=False)
 print("PRUNE_DONE 批次 9a 已提交")
