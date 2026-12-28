@@ -2,7 +2,7 @@
 # 拾阅裁剪链：按固定顺序执行全部 prune 脚本，日志写入 /tmp/prune.log。
 # 后续批次只需在 CHAIN 里追加脚本名（本文件改动也会触发构建），workflow 不用再改。
 # 容错：某脚本因「改动已全部落地、无东西可提交」而退出非 0 时，视为跳过而非失败。
-# rev: prune-chain-10（接入 9j：消除折叠后的常量死分支）
+# rev: prune-chain-11（9j 跳过裸 null/无类型空集合，保 Kotlin 类型推导）
 set -euo pipefail
 
 LOG=/tmp/prune.log
