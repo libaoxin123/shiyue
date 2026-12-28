@@ -1,25 +1,25 @@
-run: 52234229361
+run: 52236340579
 result: success
-time: 2026-12-28T05:58:11Z
+time: 2026-12-28T06:07:43Z
 
 ## error excerpt
 ```
 ```
 ## tail
 ```
-w: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/web/KtorServer.kt:46:21 'fun setLenient(): GsonBuilder!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/web/KtorServer.kt:91:34 'val dispose: () -> Unit' is deprecated. Use release instead.
+> Task :app:mergeAppCoreDebugJniLibFolders
+> Task :app:mergeAppCoreDebugNativeLibs
+> Task :app:validateSigningAppCoreDebug
+> Task :app:writeAppCoreDebugAppMetadata
+> Task :app:writeAppCoreDebugSigningConfigVersions
 
-> Task :app:compileAppCoreDebugJavaWithJavac
-> Task :app:copyRoomSchemas NO-SOURCE
-> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
+> Task :app:stripAppCoreDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libarchive-jni.so, libdatastore_shared_counter.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798437016568.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798438000799.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -29,7 +29,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 31s
-171 actionable tasks: 95 executed, 76 from cache
+BUILD SUCCESSFUL in 54s
+171 actionable tasks: 90 executed, 81 from cache
 ::endgroup::
 ```
