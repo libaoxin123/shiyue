@@ -11,7 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.legado.app.ui.theme.ComposeEngine
+import io.legado.app.ui.theme.LegadoTheme.composeEngine
 import androidx.compose.material3.Slider as M3Slider
+import top.yukonga.miuix.kmp.basic.Slider as MiuixSlider
 
 /**
  * Vertical slider component that supports both Miuix and M3 engines.
@@ -46,14 +49,29 @@ fun AppVerticalSlider(
             .height(height),
         contentAlignment = Alignment.Center,
     ) {
-        M3Slider(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = sliderModifier,
-            enabled = enabled,
-            valueRange = valueRange,
-            steps = steps,
-            onValueChangeFinished = onValueChangeFinished,
-        )
+        when (composeEngine) {
+            ComposeEngine.Miuix -> {
+                MiuixSlider(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = sliderModifier,
+                    enabled = enabled,
+                    valueRange = valueRange,
+                    steps = steps,
+                    onValueChangeFinished = onValueChangeFinished,
+                )
+            }
+            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+                M3Slider(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = sliderModifier,
+                    enabled = enabled,
+                    valueRange = valueRange,
+                    steps = steps,
+                    onValueChangeFinished = onValueChangeFinished,
+                )
+            }
+        }
     }
 }

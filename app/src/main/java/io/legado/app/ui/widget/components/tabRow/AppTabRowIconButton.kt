@@ -24,10 +24,22 @@ import com.itos.coui.effect.couiButtonFeedback
 import com.itos.coui.shape.CouiCapsuleShape
 import com.itos.coui.theme.CouiTheme
 import com.itos.coui.theme.LocalCouiContentColor
+import io.legado.app.ui.theme.ComposeEngine
+import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.theme.LocalMiuixBarBackdrop
+import io.legado.app.ui.theme.ThemeResolver
+import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
 import io.legado.app.ui.widget.components.button.series.SmallToggleButton
 import io.legado.app.ui.widget.components.coui.rememberCouiCapsuleRenderer
 import io.legado.app.ui.widget.components.icon.AppIcon
+import io.legado.app.ui.widget.components.mochi.keyboardClick
+import top.yukonga.miuix.kmp.basic.IconButton as MiuixIconButton
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import ui.feice.mochi.basic.MochiButtonStyle
+import ui.feice.mochi.basic.MochiIconButton
+import ui.feice.mochi.theme.LocalContentColor as MochiContentColor
 
 @Composable
 fun AppTabRowIconButton(
@@ -40,7 +52,56 @@ fun AppTabRowIconButton(
     val buttonModifier = modifier.semantics {
         if (checked != null) selected = checked
     }
-Unit
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Coui -> if (ThemeResolver.isCouiSupported()) {
+            CouiTabIconButton(icon, contentDescription, onClick, buttonModifier, checked == true)
+            return
+        }
+        ComposeEngine.Miuix -> {
+            val colors = MiuixTheme.colorScheme
+            val content: @Composable () -> Unit = {
+                AppIcon(
+                    icon, contentDescription, Modifier.size(20.dp),
+                    tint = if (checked == true) colors.primary else colors.onSurface,
+                )
+            }
+            if (isMiuixHyperOs4Enabled()) {
+                GlassIconButton(
+                    onClick = onClick,
+                    modifier = buttonModifier.semantics { role = Role.Button },
+                    backdrop = LocalMiuixBarBackdrop.current,
+                    size = 36.dp,
+                    content = content,
+                )
+            } else {
+                MiuixIconButton(
+                    onClick = onClick,
+                    modifier = buttonModifier,
+                    holdDownState = checked == true,
+                    backgroundColor = colors.surfaceContainer,
+                    minWidth = 36.dp,
+                    minHeight = 36.dp,
+                    content = content,
+                )
+            }
+            return
+        }
+        ComposeEngine.Mochi -> {
+            MochiIconButton(
+                onClick = onClick,
+                size = 36.dp,
+                style = if (checked == true) MochiButtonStyle.Filled else MochiButtonStyle.Outlined,
+                modifier = buttonModifier.keyboardClick(true, onClick).semantics(mergeDescendants = true) {
+                    this.contentDescription = contentDescription
+                    role = Role.Button
+                },
+            ) {
+                AppIcon(icon, null, Modifier.size(20.dp), MochiContentColor.current)
+            }
+            return
+        }
+        ComposeEngine.Oxygen, ComposeEngine.Material -> Unit
+    }
     if (checked == null) {
         SmallOutlinedButton(onClick, buttonModifier, icon = icon, contentDescription = contentDescription)
     } else {

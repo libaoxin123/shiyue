@@ -128,14 +128,25 @@ fun SelectionBottomBar(
             return
         }
     }
-MaterialSelectionBottomBar(
-    modifier = safeModifier,
-    onSelectAll = onSelectAll,
-    onSelectInvert = onSelectInvert,
-    primaryAction = primaryAction,
-    secondaryActions = secondaryActions,
-    leadingAction = leadingAction,
-)
+
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Miuix -> MiuixSelectionBottomBar(
+            modifier = safeModifier,
+            onSelectAll = onSelectAll,
+            onSelectInvert = onSelectInvert,
+            primaryAction = primaryAction,
+            secondaryActions = secondaryActions,
+            leadingAction = leadingAction,
+        )
+        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> MaterialSelectionBottomBar(
+            modifier = safeModifier,
+            onSelectAll = onSelectAll,
+            onSelectInvert = onSelectInvert,
+            primaryAction = primaryAction,
+            secondaryActions = secondaryActions,
+            leadingAction = leadingAction,
+        )
+    }
 }
 
 /** Miuix 栏的胶囊圆角：组件库 catalog 示例（`AppContent` 里的 FloatingToolbar）用 20dp。 */

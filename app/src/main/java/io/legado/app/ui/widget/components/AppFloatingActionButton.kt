@@ -1,7 +1,19 @@
 package io.legado.app.ui.widget.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -25,6 +37,7 @@ import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,13 +47,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.itos.coui.theme.CouiTheme
 import io.legado.app.R
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.ProvideAppDensity
+import io.legado.app.ui.theme.ThemeResolver
+import io.legado.app.ui.widget.components.coui.AppCouiFloatingActionButton
 import io.legado.app.ui.widget.components.text.AppText
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.basic.FloatingActionButton as MiuixFloatingActionButton
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
+import top.yukonga.miuix.kmp.basic.Text as MiuixText
 
 /**
  * 跨引擎浮动操作按钮。
@@ -158,16 +178,88 @@ private fun FloatingActionButtonByEngine(
     } else {
         modifier
     }
-    MaterialFloatingActionButton(
-        modifier = roundedEInkModifier,
-        onClick = onClick,
-        containerColor = containerColor
-            ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else LegadoTheme.colorScheme.primaryContainer,
-        contentColor = contentColor
-            ?: if (isEInkTheme) eInkOutlineColor else LegadoTheme.colorScheme.primary,
-        isEInkTheme = isEInkTheme,
-        content = fabContent,
-    )
+
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Oxygen -> {
+            io.oxygenx.material3.ProvideMaterial3Content {
+                if (icon != null) {
+                    val defaults = io.oxygenx.ui.basic.FabDefaults.colors()
+                    io.oxygenx.ui.basic.FloatingActionButton(
+                        onClick,
+                        icon,
+                        tooltipText,
+                        roundedEInkModifier,
+                        colors = defaults.copy(
+                            containerColor = containerColor
+                                ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else defaults.containerColor,
+                            contentColor = contentColor
+                                ?: if (isEInkTheme) eInkOutlineColor else defaults.contentColor,
+                        ),
+                    )
+                } else {
+                    // The library's FAB is vector-based; retain arbitrary custom content.
+                    MaterialFloatingActionButton(
+                        modifier = roundedEInkModifier,
+                        onClick = onClick,
+                        containerColor = containerColor
+                            ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else LegadoTheme.colorScheme.primaryContainer,
+                        contentColor = contentColor
+                            ?: if (isEInkTheme) eInkOutlineColor else LegadoTheme.colorScheme.onPrimaryContainer,
+                        isEInkTheme = isEInkTheme,
+                        content = fabContent,
+                    )
+                }
+            }
+        }
+        ComposeEngine.Miuix -> {
+            MiuixFloatingActionButton(
+                onClick = onClick,
+                modifier = circleEInkModifier,
+                content = fabContent,
+                containerColor = containerColor ?: if (isEInkTheme) {
+                    LegadoTheme.colorScheme.surface
+                } else {
+                    LegadoTheme.colorScheme.surfaceContainer
+                }
+            )
+        }
+        ComposeEngine.Coui -> {
+            if (ThemeResolver.isCouiSupported()) {
+                AppCouiFloatingActionButton(
+                    onClick = onClick,
+                    modifier = circleEInkModifier,
+                    containerColor = containerColor
+                        ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else CouiTheme.colorScheme.accent,
+                    contentColor = contentColor
+                        ?: if (isEInkTheme) eInkOutlineColor else Color.White,
+                    content = fabContent,
+                )
+            } else {
+                MaterialFloatingActionButton(
+                    modifier = roundedEInkModifier,
+                    onClick = onClick,
+                    containerColor = containerColor
+                        ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else LegadoTheme.colorScheme.primaryContainer,
+                    contentColor = contentColor
+                        ?: if (isEInkTheme) eInkOutlineColor else Color.White,
+                    isEInkTheme = isEInkTheme,
+                    content = fabContent,
+                )
+            }
+        }
+        ComposeEngine.Material, ComposeEngine.Mochi -> {
+            MaterialFloatingActionButton(
+                modifier = roundedEInkModifier,
+                onClick = onClick,
+                containerColor = containerColor
+                    ?: if (isEInkTheme) LegadoTheme.colorScheme.surface else LegadoTheme.colorScheme.primaryContainer,
+                contentColor = contentColor
+                    ?: if (isEInkTheme) eInkOutlineColor else LegadoTheme.colorScheme.primary,
+                isEInkTheme = isEInkTheme,
+                content = fabContent,
+            )
+        }
+    }
 }
 
 @Composable
@@ -214,43 +306,111 @@ fun AppFloatingActionButtonMenu(
     visible: Boolean = true,
     focusRequester: FocusRequester = remember { FocusRequester() }
 ) {
-    FloatingActionButtonMenu(
-        modifier = modifier,
-        expanded = expanded,
-        button = {
-            ToggleFloatingActionButton(
-                modifier = Modifier
-                    .animateFloatingActionButton(
-                        visible = visible,
-                        alignment = Alignment.BottomEnd,
-                    )
-                    .focusRequester(focusRequester),
-                checked = expanded,
-                onCheckedChange = { onExpandedChange(!expanded) },
+
+    when (LegadoTheme.composeEngine) {
+        ComposeEngine.Miuix -> {
+            Column(
+                modifier = modifier.padding(horizontal = 16.dp, vertical = 24.dp),
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                val imageVector by remember {
-                    derivedStateOf {
-                        if (checkedProgress > 0.5f) Icons.Filled.Close
-                        else Icons.AutoMirrored.Filled.MenuOpen
+                items.forEachIndexed { index, (icon, label, action) ->
+                    AnimatedVisibility(
+                        visible = expanded,
+                        enter = fadeIn(tween(delayMillis = index * 40)) +
+                                scaleIn(tween(delayMillis = index * 40), initialScale = 0.8f),
+                        exit = fadeOut(tween(80)) + scaleOut(tween(80), targetScale = 0.8f)
+                    ) {
+                        Button(
+                            onClick = {
+                                action()
+                                onExpandedChange(false)
+                            }
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                MiuixIcon(
+                                    imageVector = icon,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                MiuixText(
+                                    text = label,
+                                    style = MiuixTheme.textStyles.subtitle
+                                )
+                            }
+                        }
                     }
                 }
-                Icon(
-                    imageVector = imageVector,
-                    contentDescription = stringResource(R.string.menu),
-                    modifier = Modifier.animateIcon({ checkedProgress }),
-                )
+
+                AnimatedVisibility(
+                    visible = visible,
+                    enter = fadeIn() + scaleIn(initialScale = 0.8f),
+                    exit = fadeOut() + scaleOut(targetScale = 0.8f)
+                ) {
+                    MiuixFloatingActionButton(
+                        onClick = { onExpandedChange(!expanded) }
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        ) {
+                            MiuixIcon(
+                                imageVector = if (expanded) Icons.Filled.Close
+                                else Icons.AutoMirrored.Filled.MenuOpen,
+                                contentDescription = stringResource(R.string.menu),
+                                tint = Color.White
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.menu), color = Color.White)
+                        }
+                    }
+                }
             }
         }
-    ) {
-        items.forEach { (icon, label, action) ->
-            FloatingActionButtonMenuItem(
-                onClick = {
-                    action()
-                    onExpandedChange(false)
-                },
-                icon = { Icon(icon, contentDescription = null) },
-                text = { Text(text = label) }
-            )
+        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
+            FloatingActionButtonMenu(
+                modifier = modifier,
+                expanded = expanded,
+                button = {
+                    ToggleFloatingActionButton(
+                        modifier = Modifier
+                            .animateFloatingActionButton(
+                                visible = visible,
+                                alignment = Alignment.BottomEnd,
+                            )
+                            .focusRequester(focusRequester),
+                        checked = expanded,
+                        onCheckedChange = { onExpandedChange(!expanded) },
+                    ) {
+                        val imageVector by remember {
+                            derivedStateOf {
+                                if (checkedProgress > 0.5f) Icons.Filled.Close
+                                else Icons.AutoMirrored.Filled.MenuOpen
+                            }
+                        }
+                        Icon(
+                            imageVector = imageVector,
+                            contentDescription = stringResource(R.string.menu),
+                            modifier = Modifier.animateIcon({ checkedProgress }),
+                        )
+                    }
+                }
+            ) {
+                items.forEach { (icon, label, action) ->
+                    FloatingActionButtonMenuItem(
+                        onClick = {
+                            action()
+                            onExpandedChange(false)
+                        },
+                        icon = { Icon(icon, contentDescription = null) },
+                        text = { Text(text = label) }
+                    )
+                }
+            }
         }
     }
 }
