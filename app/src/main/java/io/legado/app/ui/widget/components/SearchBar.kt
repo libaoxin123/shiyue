@@ -36,8 +36,6 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
-import io.legado.app.ui.widget.components.coui.AppCouiSearchBar
-import io.legado.app.ui.widget.components.coui.isCouiSearchMaterialAvailable
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
 import io.legado.app.ui.widget.components.text.AppText
@@ -80,24 +78,6 @@ fun SearchBar(
         }
     } else null
     val engine = LegadoTheme.composeEngine
-    if (false && isCouiSearchMaterialAvailable) {
-        AppCouiSearchBar(
-            modifier = modifier,
-            query = query,
-            onQueryChange = onQueryChange,
-            onSearch = onSearch,
-            placeholder = resolvedPlaceholder,
-            autoFocus = autoFocus,
-            backgroundColor = backgroundColor,
-            leadingIcon = leadingIcon?.takeUnless { it === DefaultSearchLeadingIcon },
-            trailingIcon = trailingIcon,
-            clearIcon = clearIcon,
-            onClear = onClear,
-            clearDescription = clearDescription,
-        )
-        return
-    }
-
     val textFieldState = rememberTextFieldState(initialText = query)
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current

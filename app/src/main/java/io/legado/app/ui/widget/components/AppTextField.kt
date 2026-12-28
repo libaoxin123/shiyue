@@ -42,7 +42,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.widget.components.coui.AppCouiTextField
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.coroutines.flow.distinctUntilChanged
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -115,32 +114,6 @@ fun AppTextField(
         return
     }
 
-    if (false) {
-        AppCouiTextField(
-            state = state,
-            modifier = modifier,
-            enabled = enabled,
-            readOnly = readOnly,
-            backgroundColor = backgroundColor,
-            label = label,
-            placeholderText = placeholderText,
-            leadingIcon = leadingIcon,
-            trailingIcon = trailingIcon,
-            prefix = prefix,
-            suffix = suffix,
-            inputTransformation = inputTransformation,
-            outputTransformation = outputTransformation,
-            keyboardOptions = keyboardOptions,
-            onKeyboardAction = onKeyboardAction,
-            lineLimits = lineLimits,
-            onTextLayout = onTextLayout,
-            scrollState = scrollState,
-            shape = shape,
-            contentPadding = contentPadding,
-            interactionSource = interactionSource,
-        )
-        return
-    }
     val resolvedContentPadding =
         contentPadding ?: if (label == null || labelPosition is TextFieldLabelPosition.Above) {
             TextFieldDefaults.contentPaddingWithoutLabel()
@@ -249,31 +222,6 @@ fun AppTextField(
         return
     }
 
-    if (false) {
-        AppCouiTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = modifier,
-            enabled = enabled,
-            readOnly = readOnly,
-            backgroundColor = backgroundColor,
-            label = label,
-            placeholderText = placeholderText,
-            leadingIcon = leadingIcon,
-            trailingIcon = trailingIcon,
-            prefix = prefix,
-            suffix = suffix,
-            visualTransformation = visualTransformation,
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            singleLine = singleLine,
-            minLines = minLines,
-            maxLines = maxLines,
-            shape = shape,
-            interactionSource = interactionSource,
-        )
-        return
-    }
     val resolvedColors = if (backgroundColor != Color.Unspecified) {
         TextFieldDefaults.colors(
             focusedContainerColor = backgroundColor,
