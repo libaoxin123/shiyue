@@ -1,6 +1,6 @@
-run: 52327959518
+run: 52330519741
 result: success
-time: 2026-12-28T15:45:16Z
+time: 2026-12-28T16:03:41Z
 
 ## error excerpt
 ```
@@ -27,14 +27,14 @@ time: 2026-12-28T15:45:16Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
-/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
-/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SplicedColumnGroup.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SelectionItemCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
-/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/modalBottomSheet/AppModalBottomSheet.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/navigation/AppNavigationBar.kt
 ```
 ## prune warn
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- * [new tag]         v0.1.39    -> v0.1.39
- * [new tag]         v0.1.40    -> v0.1.40
- * [new tag]         v0.1.42    -> v0.1.42
- * [new tag]         v0.1.43    -> v0.1.43
- * [new tag]         v0.1.44    -> v0.1.44
- * [new tag]         v0.1.45    -> v0.1.45
- * [new tag]         v0.1.48    -> v0.1.48
- * [new tag]         v0.1.49    -> v0.1.49
-Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   536032a..e1315af  main -> main
-PRUNE_REVERT 9j: 还原 38 个文件到 9i 基线
+   6c330b6..3ed678a  main -> main
+PRUNE_9K: 9 个文件
+  ui/theme/ComposeEngine.kt
+  base/BaseComposeActivity.kt
+  ui/book/search/SearchScreen.kt
+  ui/widget/components/AppTextField.kt
+  ui/widget/components/GlassDefaults.kt
+  ui/widget/components/SearchBar.kt
+  ui/widget/components/button/ConfirmDismissButtonsRow.kt
+  ui/main/MainActivity.kt
+  ui/widget/components/navigation/AppNavigationBar.kt
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -76,12 +76,12 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 > Task :app:compressAppCoreDebugJavaRes FROM-CACHE
 > Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug FROM-CACHE
-> Task :app:mergeProjectDexAppCoreDebug FROM-CACHE
+> Task :app:dexBuilderAppCoreDebug
+> Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798472492092.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798473352010.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 36s
-171 actionable tasks: 92 executed, 79 from cache
+BUILD SUCCESSFUL in 7m 42s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
