@@ -1,6 +1,6 @@
-run: 52330519741
-result: success
-time: 2026-12-28T16:03:41Z
+run: 52336193361
+result: failure
+time: 2026-12-28T16:28:52Z
 
 ## error excerpt
 ```
@@ -35,6 +35,20 @@ time: 2026-12-28T16:03:41Z
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/modalBottomSheet/AppModalBottomSheet.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/navigation/AppNavigationBar.kt
+--
+/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:51:48 Unresolved reference 'LocalCouiPageBackdrop'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:241:46 Unresolved reference 'LocalCouiPageBackdrop'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:242:25 @Composable invocations can only happen from the context of a @Composable function
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:292:46 Unresolved reference 'LocalCouiPageBackdrop'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:293:25 @Composable invocations can only happen from the context of a @Composable function
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt:50:48 Unresolved reference 'LocalCouiPageBackdrop'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt:116:24 Unresolved reference 'LocalCouiPageBackdrop'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt:120:28 Argument type mismatch: actual type is 'Any', but 'CouiBackdrop' was expected.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/ValueStepper.kt:25:49 Unresolved reference 'keyboardClick'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/ValueStepper.kt:100:18 Unresolved reference 'keyboardClick'.
+/tmp/build.log-
+/tmp/build.log-> Task :app:compileAppCoreDebugKotlin FAILED
+/tmp/build.log-> Task :app:copyRoomSchemas NO-SOURCE
 ```
 ## prune warn
 ```
@@ -46,18 +60,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-To https://github.com/libaoxin123/shiyue
-   6c330b6..3ed678a  main -> main
-PRUNE_9K: 9 个文件
-  ui/theme/ComposeEngine.kt
-  base/BaseComposeActivity.kt
-  ui/book/search/SearchScreen.kt
-  ui/widget/components/AppTextField.kt
-  ui/widget/components/GlassDefaults.kt
-  ui/widget/components/SearchBar.kt
-  ui/widget/components/button/ConfirmDismissButtonsRow.kt
-  ui/main/MainActivity.kt
-  ui/widget/components/navigation/AppNavigationBar.kt
+hint: run "git revert --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+PRUNE_WARN repair: 回滚冲突，跳过
+PRUNE_SAME repair: 9h 内容已收敛
+=== prune-batch9h-repair2.py ===
+PRUNE_SAME repair2: 无重复局部声明
+=== prune-batch9i.py ===
+PRUNE_SAME 9i: 无引擎等值比较可折叠
+=== prune-batch9k.py ===
+PRUNE_SAME 9k: 已是 Material 单实现
+=== prune-batch9l1.py ===
+PRUNE_SAME 9l1: 引擎专属零引用文件已删除
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,16 +88,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
-> Task :app:packageAppCoreDebug
-> Task :app:createAppCoreDebugApkListingFileRedirect
-> Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798473352010.json
+   > Kotlin compiler: UNRESOLVED_IMPORT
+       Kotlin compiler error
+         Unresolved reference 'LocalCouiPageBackdrop'.
+         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:51
 
-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -91,7 +105,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 42s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD FAILED in 1m 45s
+164 actionable tasks: 89 executed, 75 from cache
 ::endgroup::
 ```
