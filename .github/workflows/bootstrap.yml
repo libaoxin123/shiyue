@@ -20,16 +20,21 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Vendor upstream（不动 .github/workflows）
+      - name: Vendor upstream（保留子模块 gitlink）
         run: |
           set -euo pipefail
           if [ -d app/src/main ]; then echo "已镜像，跳过"; exit 0; fi
           git clone --depth 1 https://github.com/HapeLee/legado-with-MD3.git /tmp/up
           rm -rf /tmp/up/.git
           rsync -a --exclude='.git' --exclude='.github/workflows' /tmp/up/ ./
+          rm -rf modules/miuix modules/coui modules/mochi
+          git update-index --add --cacheinfo 160000,3c31e236eb9205d10c5c71ef3cfc69abd84ba075,modules/miuix
+          git update-index --add --cacheinfo 160000,25b4e6cc326a69237bca4d562cf0eb0ad762785a,modules/coui
+          git update-index --add --cacheinfo 160000,6e76e36ebac607ec692a37eccc9a2e8a9bf0335e,modules/mochi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git ls-files --stage modules | grep 160000
           git commit -m "vendor: 镜像 HapeLee/legado-with-MD3 @ 0fa3bcb" || true
           git push origin HEAD:main
 
@@ -60,16 +65,14 @@ jobs:
           coui https://github.com/HapeLee/COUI-Kit.git 25b4e6cc326a69237bca4d562cf0eb0ad762785a
           mochi https://github.com/HapeLee/mochi-compose.git 6e76e36ebac607ec692a37eccc9a2e8a9bf0335e
           EOF
-          ls modules/miuix | head
 
           echo "=== android sdk ==="
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
-          echo "sdk: $ANDROID_HOME"; ls "$ANDROID_HOME" | head
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
             "platform-tools" "platforms;android-36" "platforms;android-37.0" "platforms;android-37.1" \
-            "build-tools;36.0.0" "build-tools;37.0.0"
+            "build-tools;36.0.0" "build-tools;37.0.0" > /tmp/sdk.log 2>&1 || { tail -20 /tmp/sdk.log; exit 1; }
 
           echo "=== ui forks ==="
           python3 scripts/prepare-ui-forks.py
