@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: m3-only-settings8
+      SHIYUE_REV: prune-video
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -52,6 +52,9 @@ jobs:
 
       - name: 品牌化：拾阅
         run: bash scripts/brand-shiyue.sh
+
+      - name: 裁剪批次 1：移除视频
+        run: python3 scripts/prune-batch1.py
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -135,7 +138,7 @@ jobs:
             echo
             echo '## error excerpt'
             echo '```'
-            grep -m1 -A 25 -E "What went wrong|FAILURE:|error:" /tmp/build.log 2>/dev/null | head -35 || echo "no error line"
+            grep -m1 -A 30 -E "PRUNE_FAIL|PRUNE_ABORT|What went wrong|FAILURE:|^e: " /tmp/build.log 2>/dev/null | head -40 || echo "no error line"
             echo '```'
             echo '## tail'
             echo '```'
