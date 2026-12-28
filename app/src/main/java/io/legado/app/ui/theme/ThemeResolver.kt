@@ -98,14 +98,18 @@ object ThemeResolver {
         }
     }
 
+    /**
+     * 拾阅：UI 引擎只剩 Material 3 Expressive 一套。
+     *
+     * 上游允许 material/miuix/mochi/coui/oxygen 五套组件实现运行时切换，同一界面要按引擎分支
+     * 写三到五套布局。这里把解析固定为 Material，历史配置（含主题包导入）里的引擎字段一律失效，
+     * 各界面自然走 M3 分支——外观统一、也没有“切引擎换脸”的路径了。
+     * 参数保留是为了不动 ThemeImportExport / 设置搜索等调用点的签名。
+     */
     fun resolveComposeEngine(value: String): ComposeEngine {
-        return when {
-            value.equals("oxygen", ignoreCase = true) -> ComposeEngine.Oxygen
-            value.equals(COMPOSE_ENGINE_MIUIX, ignoreCase = true) -> ComposeEngine.Miuix
-            value.equals("mochi", ignoreCase = true) -> ComposeEngine.Mochi
-            value.equals(COMPOSE_ENGINE_COUI, ignoreCase = true) && isCouiSupported() -> ComposeEngine.Coui
-            else -> ComposeEngine.Material
-        }
+        @Suppress("UNUSED_PARAMETER")
+        val ignored = value
+        return ComposeEngine.Material
     }
 
     internal fun useFloatingBottomBar(engine: ComposeEngine, preference: Boolean): Boolean =

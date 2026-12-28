@@ -41,6 +41,9 @@ fun ConfigNavScreen(
 ) {
     val scrollBehavior = GlassTopAppBarDefaults.defaultScrollBehavior()
 
+    // 拾阅：设置入口只留纯阅读所需的 8 项。
+    // 朗读（多角色配音）、气泡（漫画翻译气泡）、AI、翻译、实验室都不再给入口；
+    // 对应页面仍是可编译代码，留待后续批次物理删除。
     AppScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {

@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/bootstrap.yml'
-      - '.ci/trigger'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +42,8 @@ jobs:
     needs: mirror
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    env:
+      SHIYUE_REV: m3-only-settings8
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -51,12 +52,6 @@ jobs:
 
       - name: 品牌化：拾阅
         run: bash scripts/brand-shiyue.sh
-
-      - name: 裁剪补丁
-        run: python3 scripts/shiyue-prune.py
-
-      - name: 删除漫画本地引擎（comic flavor）
-        run: python3 scripts/shiyue-strip-comic.py
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
