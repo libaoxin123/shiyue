@@ -51,7 +51,6 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.basic.InputField as MiuixSearchBarInputField
 import top.yukonga.miuix.kmp.basic.TextField as MiuixTextField
 import top.yukonga.miuix.kmp.basic.TextFieldColors as MiuixTextFieldColors
-import top.yukonga.miuix.kmp.basic.TextFieldDefaults as MiuixTextFieldDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,87 +143,53 @@ fun AppTextField(
         )
         return
     }
-
-    when (LegadoTheme.composeEngine) {
-        ComposeEngine.Miuix -> {
-            MiuixTextField(
-                state = state,
-                modifier = modifier,
-                enabled = enabled,
-                readOnly = readOnly,
-                colors = MiuixTextFieldDefaults.textFieldColors(
-                    backgroundColor = if (backgroundColor != Color.Unspecified) {
-                        backgroundColor
-                    } else {
-                        MiuixTheme.colorScheme.surfaceContainerHigh
-                    },
-                ),
-                // Miuix 也没有占位提示槽：只有 label 时把 label 当占位（不浮动），
-                // 标签与占位同时存在时 label 正常浮动。
-                label = label ?: placeholderText.orEmpty(),
-                useLabelAsPlaceholder = label == null && placeholderText != null,
-                leadingIcon = mergeFieldSlots(leadingIcon, prefix),
-                trailingIcon = mergeFieldSlots(suffix, trailingIcon),
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                keyboardOptions = keyboardOptions,
-                onKeyboardAction = onKeyboardAction,
-                lineLimits = lineLimits,
-                onTextLayout = onTextLayout,
-                scrollState = scrollState,
-                interactionSource = interactionSource
-            )
+    val resolvedContentPadding =
+        contentPadding ?: if (label == null || labelPosition is TextFieldLabelPosition.Above) {
+            TextFieldDefaults.contentPaddingWithoutLabel()
+        } else {
+            TextFieldDefaults.contentPaddingWithLabel()
         }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            val resolvedContentPadding =
-                contentPadding ?: if (label == null || labelPosition is TextFieldLabelPosition.Above) {
-                    TextFieldDefaults.contentPaddingWithoutLabel()
-                } else {
-                    TextFieldDefaults.contentPaddingWithLabel()
-                }
 
-            val resolvedColors = if (backgroundColor != Color.Unspecified) {
-                TextFieldDefaults.colors(
-                    focusedContainerColor = backgroundColor,
-                    unfocusedContainerColor = backgroundColor,
-                    disabledContainerColor = backgroundColor,
-                    errorContainerColor = backgroundColor,
-                    focusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().focusedIndicatorColor,
-                    unfocusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().unfocusedIndicatorColor,
-                    disabledIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().disabledIndicatorColor,
-                )
-            } else {
-                TextFieldDefaults.colors()
-            }
-
-            TextField(
-                state = state,
-                modifier = modifier,
-                enabled = enabled,
-                readOnly = readOnly,
-                labelPosition = labelPosition,
-                label = label?.let { { AppText(it) } },
-                placeholder = placeholder,
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                prefix = prefix,
-                suffix = suffix,
-                supportingText = supportingText,
-                isError = isError,
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                keyboardOptions = keyboardOptions,
-                onKeyboardAction = onKeyboardAction,
-                lineLimits = lineLimits,
-                onTextLayout = onTextLayout,
-                scrollState = scrollState,
-                shape = shape,
-                colors = resolvedColors,
-                contentPadding = resolvedContentPadding,
-                interactionSource = interactionSource
-            )
-        }
+    val resolvedColors = if (backgroundColor != Color.Unspecified) {
+        TextFieldDefaults.colors(
+            focusedContainerColor = backgroundColor,
+            unfocusedContainerColor = backgroundColor,
+            disabledContainerColor = backgroundColor,
+            errorContainerColor = backgroundColor,
+            focusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().focusedIndicatorColor,
+            unfocusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().unfocusedIndicatorColor,
+            disabledIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().disabledIndicatorColor,
+        )
+    } else {
+        TextFieldDefaults.colors()
     }
+
+    TextField(
+        state = state,
+        modifier = modifier,
+        enabled = enabled,
+        readOnly = readOnly,
+        labelPosition = labelPosition,
+        label = label?.let { { AppText(it) } },
+        placeholder = placeholder,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        prefix = prefix,
+        suffix = suffix,
+        supportingText = supportingText,
+        isError = isError,
+        inputTransformation = inputTransformation,
+        outputTransformation = outputTransformation,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        lineLimits = lineLimits,
+        onTextLayout = onTextLayout,
+        scrollState = scrollState,
+        shape = shape,
+        colors = resolvedColors,
+        contentPadding = resolvedContentPadding,
+        interactionSource = interactionSource
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -311,81 +276,44 @@ fun AppTextField(
         )
         return
     }
-
-    when (LegadoTheme.composeEngine) {
-        ComposeEngine.Miuix -> {
-            MiuixStateTextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = modifier,
-                enabled = enabled,
-                readOnly = readOnly,
-                colors = MiuixTextFieldDefaults.textFieldColors(
-                    backgroundColor = if (backgroundColor != Color.Unspecified) {
-                        backgroundColor
-                    } else {
-                        MiuixTheme.colorScheme.surfaceContainerHigh
-                    },
-                ),
-                label = label ?: placeholderText.orEmpty(),
-                useLabelAsPlaceholder = label == null && placeholderText != null,
-                leadingIcon = mergeFieldSlots(leadingIcon, prefix),
-                trailingIcon = mergeFieldSlots(suffix, trailingIcon),
-                outputTransformation = visualTransformation.toMiuixOutputTransformation(),
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                lineLimits = if (singleLine) {
-                    TextFieldLineLimits.SingleLine
-                } else {
-                    TextFieldLineLimits.MultiLine(
-                        minHeightInLines = minLines,
-                        maxHeightInLines = maxLines,
-                    )
-                },
-                interactionSource = interactionSource,
-            )
-        }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            val resolvedColors = if (backgroundColor != Color.Unspecified) {
-                TextFieldDefaults.colors(
-                    focusedContainerColor = backgroundColor,
-                    unfocusedContainerColor = backgroundColor,
-                    disabledContainerColor = backgroundColor,
-                    errorContainerColor = backgroundColor,
-                    focusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().focusedIndicatorColor,
-                    unfocusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().unfocusedIndicatorColor,
-                    disabledIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().disabledIndicatorColor,
-                )
-            } else {
-                TextFieldDefaults.colors()
-            }
-
-            TextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = modifier,
-                enabled = enabled,
-                readOnly = readOnly,
-                label = label?.let { { AppText(it) } },
-                placeholder = placeholder,
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                prefix = prefix,
-                suffix = suffix,
-                supportingText = supportingText,
-                isError = isError,
-                visualTransformation = visualTransformation,
-                keyboardOptions = keyboardOptions,
-                keyboardActions = keyboardActions,
-                singleLine = singleLine,
-                maxLines = maxLines,
-                minLines = minLines,
-                shape = shape,
-                colors = resolvedColors,
-                interactionSource = interactionSource
-            )
-        }
+    val resolvedColors = if (backgroundColor != Color.Unspecified) {
+        TextFieldDefaults.colors(
+            focusedContainerColor = backgroundColor,
+            unfocusedContainerColor = backgroundColor,
+            disabledContainerColor = backgroundColor,
+            errorContainerColor = backgroundColor,
+            focusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().focusedIndicatorColor,
+            unfocusedIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().unfocusedIndicatorColor,
+            disabledIndicatorColor = if (backgroundColor == Color.Transparent) Color.Transparent else TextFieldDefaults.colors().disabledIndicatorColor,
+        )
+    } else {
+        TextFieldDefaults.colors()
     }
+
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        enabled = enabled,
+        readOnly = readOnly,
+        label = label?.let { { AppText(it) } },
+        placeholder = placeholder,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        prefix = prefix,
+        suffix = suffix,
+        supportingText = supportingText,
+        isError = isError,
+        visualTransformation = visualTransformation,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        singleLine = singleLine,
+        maxLines = maxLines,
+        minLines = minLines,
+        shape = shape,
+        colors = resolvedColors,
+        interactionSource = interactionSource
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

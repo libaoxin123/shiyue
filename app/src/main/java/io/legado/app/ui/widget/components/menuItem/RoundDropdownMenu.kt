@@ -260,66 +260,29 @@ fun RoundDropdownMenuLazy(
             .coerceAtLeast(0).toDp().minus(48.dp).coerceAtLeast(48.dp)
     }
     val popupContainerColor = LegadoTheme.colorScheme.surfaceContainer
+    val colorScheme = rememberOpaqueColorScheme()
+    val popupContainerColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+        CouiMenuDefaults.style().colors.container
+    } else LegadoTheme.colorScheme.surfaceContainerLow
 
-    when (LegadoTheme.composeEngine) {
-        ComposeEngine.Miuix -> {
-            val popupContentColor = LegadoTheme.colorScheme.onSurface
-            WindowListPopup(
-                show = expanded,
-                onDismissRequest = onDismissRequest,
-                popupModifier = modifier
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        shape = shape,
+        shadowElevation = shadowElevation,
+        containerColor = popupContainerColor
+    ) {
+        ProvideAppDensity {
+            MaterialExpressiveTheme(
+                colorScheme = colorScheme,
+                typography = Typography(),
+                motionScheme = MotionScheme.expressive(),
+                shapes = Shapes()
             ) {
-                ProvideAppDensity {
-                    ProvideAppContentColor(popupContentColor) {
-                        ListPopupColumn {
-                            LazyMenuViewport(menuWidth, viewportHeight) {
-                                LazyColumn(
-                                    modifier = Modifier.background(popupContainerColor),
-                                    verticalArrangement = Arrangement.spacedBy(verticalSpacing)
-                                ) {
-                                    item { Spacer(Modifier.height(12.dp)) }
-                                    content(onDismissRequest)
-                                    item { Spacer(Modifier.height(12.dp)) }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        ComposeEngine.Mochi -> AppMochiPopover(expanded, onDismissRequest, modifier, menuWidth) {
-            LazyMenuViewport(menuWidth, viewportHeight) {
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(verticalSpacing)) {
-                    content(onDismissRequest)
-                }
-            }
-        }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Coui -> {
-            val colorScheme = rememberOpaqueColorScheme()
-            val popupContainerColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
-                CouiMenuDefaults.style().colors.container
-            } else LegadoTheme.colorScheme.surfaceContainerLow
-
-            DropdownMenu(
-                expanded = expanded,
-                onDismissRequest = onDismissRequest,
-                modifier = modifier,
-                shape = shape,
-                shadowElevation = shadowElevation,
-                containerColor = popupContainerColor
-            ) {
-                ProvideAppDensity {
-                    MaterialExpressiveTheme(
-                        colorScheme = colorScheme,
-                        typography = Typography(),
-                        motionScheme = MotionScheme.expressive(),
-                        shapes = Shapes()
-                    ) {
-                        LazyMenuViewport(menuWidth, viewportHeight) {
-                            LazyColumn(verticalArrangement = Arrangement.spacedBy(verticalSpacing)) {
-                                content(onDismissRequest)
-                            }
-                        }
+                LazyMenuViewport(menuWidth, viewportHeight) {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(verticalSpacing)) {
+                        content(onDismissRequest)
                     }
                 }
             }
