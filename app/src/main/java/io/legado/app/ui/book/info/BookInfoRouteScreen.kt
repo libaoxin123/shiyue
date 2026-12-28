@@ -70,7 +70,6 @@ fun BookInfoRouteScreen(
     onOpenReader: (bookUrl: String, inBookshelf: Boolean, chapterChanged: Boolean) -> Unit = { _, _, _ -> },
     onOpenRecoveredChapter: (RecoveryReaderRequest) -> Unit = {},
     onOpenMangaReader: (bookUrl: String, inBookshelf: Boolean, chapterChanged: Boolean) -> Unit = { _, _, _ -> },
-    onOpenAudioPlay: (bookUrl: String, inBookshelf: Boolean) -> Unit = { _, _ -> },
     onOpenVideoPlayer: (bookUrl: String, inBookshelf: Boolean) -> Unit = { _, _ -> },
     onNavigateToBookInfo: (name: String?, author: String?, bookUrl: String, origin: String?, coverPath: String?) -> Unit = { _, _, _, _, _ -> },
     onNavigateToExploreShow: (title: String?, sourceUrl: String, exploreUrl: String?, usePageParamFallback: Boolean) -> Unit = { _, _, _, _ -> },
@@ -149,11 +148,6 @@ fun BookInfoRouteScreen(
                 is BookInfoEffect.OpenReader -> {
                     when {
                         effect.book.isVideo -> onOpenVideoPlayer(
-                            effect.book.bookUrl,
-                            effect.inBookshelf
-                        )
-
-                        effect.book.isAudio -> onOpenAudioPlay(
                             effect.book.bookUrl,
                             effect.inBookshelf
                         )

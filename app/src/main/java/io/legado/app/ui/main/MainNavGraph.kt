@@ -511,13 +511,6 @@ fun MainActivity.mainEntryProvider(
                         // 播放页是全屏画面，没有可共享的封面元素
                         MainRouteVideoPlay(bookUrl = book.bookUrl)
                     )
-                } else if (book.isAudio) {
-                    onNavigateToRoute(
-                        MainRouteAudioPlay(
-                            bookUrl = book.bookUrl,
-                            sharedCoverKey = sharedCoverKey
-                        )
-                    )
                 } else if (book.shouldOpenMangaReader(showMangaUi)) {
                     onNavigateToRoute(
                         MainRouteReadManga(
@@ -1348,18 +1341,6 @@ fun MainActivity.mainEntryProvider(
                         chapterChanged = chapterChanged,
                         openRequestId = System.nanoTime(),
                         sharedCoverKey = route.sharedCoverKey ?: bookCoverSharedElementKey(bookUrl),
-                    )
-                )
-            },
-            onOpenAudioPlay = { bookUrl, inBookshelf ->
-                onNavigateToRoute(
-                    MainRouteAudioPlay(
-                        bookUrl = bookUrl,
-                        inBookshelf = inBookshelf,
-                        sharedCoverKey = bookInfoCoverSharedElementKey(
-                            bookUrl,
-                            route.openRequestId
-                        ),
                     )
                 )
             },
