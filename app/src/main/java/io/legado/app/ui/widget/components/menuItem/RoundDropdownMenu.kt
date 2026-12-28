@@ -259,7 +259,6 @@ fun RoundDropdownMenuLazy(
         (windowHeight - safeInsets.getTop(this) - safeInsets.getBottom(this))
             .coerceAtLeast(0).toDp().minus(48.dp).coerceAtLeast(48.dp)
     }
-    val popupContainerColor = LegadoTheme.colorScheme.surfaceContainer
     val colorScheme = rememberOpaqueColorScheme()
     val popupContainerColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
         CouiMenuDefaults.style().colors.container
