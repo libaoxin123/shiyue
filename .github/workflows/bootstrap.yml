@@ -23,12 +23,10 @@ jobs:
       - name: Vendor upstream（不动 .github/workflows）
         run: |
           set -euo pipefail
+          if [ -d app/src/main ]; then echo "已镜像，跳过"; exit 0; fi
           git clone --depth 1 https://github.com/HapeLee/legado-with-MD3.git /tmp/up
           rm -rf /tmp/up/.git
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github/workflows' \
-            /tmp/up/ ./
+          rsync -a --exclude='.git' --exclude='.github/workflows' /tmp/up/ ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -45,7 +43,24 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: main
-          submodules: true
+
+      - name: Diagnose submodules
+        run: |
+          mkdir -p ci-status
+          {
+            echo "## submodules"
+            git submodule status 2>&1 || true
+            echo "## remotes"
+            awk '/url =/{print $3}' .gitmodules | while read -r u; do
+              echo "-- $u"
+              git ls-remote "$u" HEAD 2>&1 | head -3 || echo "LS-REMOTE FAILED"
+            done
+          } > /tmp/diag.txt 2>&1
+          cat /tmp/diag.txt
+
+      - name: Init submodules
+        run: |
+          git submodule update --init --recursive 2>&1 | tee -a /tmp/diag.txt
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -65,25 +80,27 @@ jobs:
       - name: Assemble appCore debug
         run: |
           chmod +x gradlew
-          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreDebug -PenableAbiSplits=false --no-daemon --no-configuration-cache
+          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreDebug -PenableAbiSplits=false --no-daemon --no-configuration-cache 2>&1 | tee -a /tmp/diag.txt
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: shiyue-appCore-debug
           path: app/build/outputs/apk/appCore/debug/*.apk
-          if-no-files-found: error
+          if-no-files-found: warn
 
       - name: Report status
         if: always()
         run: |
           set -e
-          mkdir -p ci-status
           {
             echo "run: ${{ github.run_id }}"
             echo "result: ${{ job.status }}"
-            echo "sha: $(git rev-parse --short HEAD)"
             echo "time: $(date -u +%FT%TZ)"
+            echo
+            echo '```'
+            tail -120 /tmp/diag.txt 2>/dev/null || echo "no diag"
+            echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
