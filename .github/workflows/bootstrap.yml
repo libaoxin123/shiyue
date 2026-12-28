@@ -59,14 +59,12 @@ jobs:
             rm -rf "modules/$name"
             git clone -q "$url" "modules/$name"
             git -C "modules/$name" checkout -q "$sha"
-            git rm -q --cached -r --ignore-unmatch "modules/$name" >/dev/null 2>&1 || true
             git update-index --add --cacheinfo "160000,$sha,modules/$name"
           done <<'EOF'
           miuix https://github.com/HapeLee/miuix.git 3c31e236eb9205d10c5c71ef3cfc69abd84ba075
           coui https://github.com/HapeLee/COUI-Kit.git 25b4e6cc326a69237bca4d562cf0eb0ad762785a
           mochi https://github.com/HapeLee/mochi-compose.git 6e76e36ebac607ec692a37eccc9a2e8a9bf0335e
           EOF
-          git ls-files --stage modules | grep 160000
 
           echo "=== android sdk ==="
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
@@ -101,8 +99,13 @@ jobs:
             echo "result: ${{ job.status }}"
             echo "time: $(date -u +%FT%TZ)"
             echo
+            echo '## error excerpt'
             echo '```'
-            tail -120 /tmp/build.log 2>/dev/null || echo "no build log"
+            grep -m1 -A 30 -E "What went wrong|FAILURE:|error:" /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            echo '```'
+            echo '## tail'
+            echo '```'
+            tail -30 /tmp/build.log 2>/dev/null || echo "no build log"
             echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
