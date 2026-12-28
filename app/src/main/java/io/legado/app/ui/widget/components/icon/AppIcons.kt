@@ -46,29 +46,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
-import com.itos.coui.icons.CouiIcons
 import io.legado.app.ui.main.MainDestination
-import io.oxygenx.icons.material.MaterialSymbols
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Add
-import top.yukonga.miuix.kmp.icon.extended.Album
-import top.yukonga.miuix.kmp.icon.extended.ChevronBackward
-import top.yukonga.miuix.kmp.icon.extended.Close
-import top.yukonga.miuix.kmp.icon.extended.ContactsBook
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.Edit
-import top.yukonga.miuix.kmp.icon.extended.Favorites
-import top.yukonga.miuix.kmp.icon.extended.Filter
-import top.yukonga.miuix.kmp.icon.extended.Info
-import top.yukonga.miuix.kmp.icon.extended.More
-import top.yukonga.miuix.kmp.icon.extended.MoreCircle
-import top.yukonga.miuix.kmp.icon.extended.Notes
-import top.yukonga.miuix.kmp.icon.extended.Pin
-import top.yukonga.miuix.kmp.icon.extended.Refresh
-import top.yukonga.miuix.kmp.icon.extended.Search
-import top.yukonga.miuix.kmp.icon.extended.Settings
-import top.yukonga.miuix.kmp.icon.extended.Unpin
-import top.yukonga.miuix.kmp.icon.extended.WorldClock
 
 /**
  * Material / Miuix / COUI / Oxygen 的图标出口，Mochi 复用 Material 图标。
@@ -272,18 +250,19 @@ object AppIcons {
     }
 
     @Composable
-    fun mainDestination(destination: MainDestination, selected: Boolean): ImageVector {
-        return when (destination) {
-                MainDestination.Home -> if (selected) Icons.Default.Home else Icons.Outlined.Home
-                MainDestination.Bookshelf -> if (selected) {
-                    Icons.AutoMirrored.Filled.LibraryBooks
-                } else {
-                    Icons.AutoMirrored.Outlined.LibraryBooks
-                }
-
-                MainDestination.Explore -> if (selected) Icons.Default.Explore else Icons.Outlined.Explore
-                MainDestination.Rss -> if (selected) Icons.Default.RssFeed else Icons.Outlined.RssFeed
-                MainDestination.My -> if (selected) Icons.Default.Person else Icons.Outlined.Person
+    fun mainDestination(destination: MainDestination, selected: Boolean): ImageVector =
+        when (destination) {
+            MainDestination.Home -> if (selected) Icons.Default.Home else Icons.Outlined.Home
+            MainDestination.Bookshelf -> if (selected) {
+                Icons.AutoMirrored.Filled.LibraryBooks
+            } else {
+                Icons.AutoMirrored.Outlined.LibraryBooks
             }
-    }
+
+            MainDestination.Explore -> if (selected) Icons.Default.Explore else Icons.Outlined.Explore
+            MainDestination.Rss -> if (selected) Icons.Default.RssFeed else Icons.Outlined.RssFeed
+            MainDestination.My -> if (selected) Icons.Default.Person else Icons.Outlined.Person
+        }
+
 }
+
