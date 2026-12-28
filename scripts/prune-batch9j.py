@@ -7,6 +7,7 @@
   3. `!false`、`!true`、`false && ...`、`true || ...` 等常量短路。
 
 变换后括号增量必须与原文件一致，否则整文件跳过并告警（保守，宁可少改）。
+折叠为裸 null / 无类型实参的空集合会破坏 Kotlin 类型推导，直接跳过。
 """
 import os
 import re
@@ -18,6 +19,8 @@ ROOT = "app/src/main/java"
 KEYWORD_IF = re.compile(r"\bif\s*\(")
 VALID_DECL = re.compile(r"^([ \t]*)val\s+(\w+)\s*(?::\s*Boolean\s*)?=\s*(true|false)\s*$")
 VALID_DECL_EXPR = re.compile(r"^([ \t]*)val\s+(\w+)\s*(?::\s*Boolean\s*)?=\s*(\S.*?)\s*$")
+BARE_GENERIC = re.compile(
+    r"^(?:persistentListOf|emptyList|emptySet|emptyMap|mutableStateListOf|listOf|arrayListOf)\(\)$")
 
 
 def skip_string(text, i):
@@ -291,6 +294,15 @@ def strip_if_chain(text, log):
         if prefix.strip() != "":
             # 非行首（如 `val x = if (...)`)：内容首行不加 indent
             repl = repl[len(indent):] if repl.startswith(indent) else repl
+        r = repl.strip()
+        if r in ("null", "") and prefix.strip() != "":
+            # 折叠为裸 null 会让 Kotlin 推导成 Nothing?，下游成员访问全部编译失败，跳过
+            pos = i + 3
+            continue
+        if BARE_GENERIC.match(r):
+            # 泛型空集合缺类型实参，无法推导 E，跳过
+            pos = i + 3
+            continue
         text = text[:i] + repl + text[end:]
         count += 1
         pos = max(0, line_start - 1)
@@ -351,7 +363,7 @@ def strip_bool_decls(text, log):
             for mm in re.finditer(r"\b" + re.escape(name) + r"\b", scope):
                 before = scope[mm.start() - 1] if mm.start() > 0 else ""
                 after = scope[mm.end():mm.end() + 4]
-                if before in "::":
+                if before in ".:":
                     ok = False
                     break
                 if re.match(r"\s*=(?!=)", after):
