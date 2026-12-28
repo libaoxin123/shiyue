@@ -1,6 +1,6 @@
-run: 52299628589
-result: failure
-time: 2026-12-28T12:57:28Z
+run: 52302247760
+result: success
+time: 2026-12-28T13:22:14Z
 
 ## error excerpt
 ```
@@ -12,6 +12,29 @@ time: 2026-12-28T12:57:28Z
 /tmp/prune.log-    raise CalledProcessError(retcode, process.args,
 /tmp/prune.log-                             output=stdout, stderr=stderr)
 /tmp/prune.log-subprocess.CalledProcessError: Command '['git', 'commit', '-m', 'prune(batch9d): 顶栏族收敛为单一 Material 实现']' returned non-zero exit status 1.
+/tmp/prune.log-PRUNE_INFO prune-batch9d.py: 无新改动（幂等重跑），继续
+/tmp/prune.log-=== prune-batch9e.py ===
+/tmp/prune.log-[main 3889417] prune(batch9e): 图标与自适应间距收敛为 Material 单实现
+/tmp/prune.log- 1 file changed, 14 insertions(+), 35 deletions(-)
+/tmp/prune.log-From https://github.com/libaoxin123/shiyue
+/tmp/prune.log- * branch            main       -> FETCH_HEAD
+/tmp/prune.log-Current branch main is up to date.
+/tmp/prune.log-To https://github.com/libaoxin123/shiyue
+/tmp/prune.log-   39222af..3889417  HEAD -> main
+/tmp/prune.log-PRUNE_EDIT app-icons（属性 0 处）
+/tmp/prune.log-PRUNE_SAME adaptive-padding: 已无引擎分支
+/tmp/prune.log-PRUNE_SUMMARY 改动 1 处，warnings=[]
+/tmp/prune.log-PRUNE_DONE 批次 9e 已提交
+/tmp/prune.log-=== prune-empty-koin.py ===
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String, entryId: String?) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+/tmp/prune.log-PRUNE_EMPTY koin: viewModel { (bookUrl: String, eventId: String?) ->
+/tmp/prune.log-PRUNE_DONE empty-koin: 清理 7 个空块
+/tmp/prune.log-=== prune-guard-baseline.py ===
 ```
 ## prune warn
 ```
@@ -23,33 +46,52 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-PRUNE_SAME miuix-wrapper: 找不到锚点（可能已收敛）
-PRUNE_SAME mochi-scroll-local: 已存在
-PRUNE_DEL CouiTheme.kt
-PRUNE_DEL MochiTheme.kt
-PRUNE_DEL OxygenTheme.kt
-PRUNE_SUMMARY 改动 5 处，warnings=[]
-PRUNE_DONE 批次 9c 已提交
-=== prune-batch9d.py ===
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-PRUNE_SAME glass-top-app-bar: 已无引擎分支
-PRUNE_SAME glass-small-top-app-bar: 已是目标状态
-PRUNE_SAME glass-medium-top-app-bar: 已无引擎分支
-PRUNE_EDIT medium-scroll-behavior
+=== prune-batch9e.py ===
+[main 3889417] prune(batch9e): 图标与自适应间距收敛为 Material 单实现
+ 1 file changed, 14 insertions(+), 35 deletions(-)
+From https://github.com/libaoxin123/shiyue
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/libaoxin123/shiyue
+   39222af..3889417  HEAD -> main
+PRUNE_EDIT app-icons（属性 0 处）
+PRUNE_SAME adaptive-padding: 已无引擎分支
 PRUNE_SUMMARY 改动 1 处，warnings=[]
-Traceback (most recent call last):
-  File "/home/runner/work/shiyue/shiyue/scripts/prune-batch9d.py", line 172, in <module>
-    subprocess.run(["git", "commit", "-m", "prune(batch9d): 顶栏族收敛为单一 Material 实现"], check=True)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['git', 'commit', '-m', 'prune(batch9d): 顶栏族收敛为单一 Material 实现']' returned non-zero exit status 1.
+PRUNE_DONE 批次 9e 已提交
+=== prune-empty-koin.py ===
+PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String, entryId: String?) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
+PRUNE_EMPTY koin: viewModel { (bookUrl: String, eventId: String?) ->
+PRUNE_DONE empty-koin: 清理 7 个空块
+=== prune-guard-baseline.py ===
+PRUNE_BASELINE guard: 移除已删文件基线 io/legado/app/ui/config/CheckSourceConfig.kt
+PRUNE_BASELINE guard: 移除已删文件基线 io/legado/app/ui/rss/article/RssArticlesCompose.kt
+PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-no build log
+> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
+> Task :app:mergeAppCoreDebugJavaResource
+> Task :app:dexBuilderAppCoreDebug
+> Task :app:mergeProjectDexAppCoreDebug
+> Task :app:packageAppCoreDebug
+> Task :app:createAppCoreDebugApkListingFileRedirect
+> Task :app:assembleAppCoreDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798463738249.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 29s
+171 actionable tasks: 96 executed, 75 from cache
+::endgroup::
 ```
