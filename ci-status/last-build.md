@@ -1,6 +1,6 @@
-run: 52268908037
+run: 52272184620
 result: success
-time: 2026-12-28T09:56:40Z
+time: 2026-12-28T10:13:51Z
 
 ## error excerpt
 ```
@@ -38,20 +38,20 @@ time: 2026-12-28T09:56:40Z
 ```
 ## prune log
 ```
-PRUNE_SAME rm-manga: MangaTranslationSheet.kt
-PRUNE_SAME rm-manga: MangaTranslationStatus.kt
-PRUNE_SAME rm-manga: MangaTranslationViewModel.kt
-PRUNE_SUMMARY 改动 0 处，删除 0 文件，warnings=['mr-translation-state', 'mr-page-callbacks', 'mr-footer', 'mr-translate-sheet', 'manga-screen', 'ov-translate-action', 'manga-sheets', 'cfg-translation-focus', 'cfg-translation-item', 'nav-translation-vm']
-PRUNE_NOOP 没有需要改动的文件
-[main 1eeafbd] fix(batch6): 清掉页面操作面板残留括号
- 1 file changed, 1 deletion(-)
+ 2 files changed, 25 deletions(-)
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   6a50768..1eeafbd  HEAD -> main
-PRUNE_BLOCK repair-sh: 删除残留的 `} })` 行
-PRUNE_DONE 残留已清理
+   f462544..c7a4803  HEAD -> main
+PRUNE_BLOCK nav-bookshelf-audio-branch: 音频书改走普通阅读
+PRUNE_BLOCK nav-onopen-audioplay: 去掉听书回调
+PRUNE_EDIT nav-audio
+PRUNE_EDIT bir-param: 去掉 onOpenAudioPlay 参数
+PRUNE_BLOCK bir-audio-branch: 去掉详情页听书跳转
+PRUNE_EDIT book-info-audio
+PRUNE_SUMMARY 改动 2 处，删除 0 文件，warnings=[]
+PRUNE_DONE 批次 7 已提交
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -66,14 +66,14 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
+> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
 > Task :app:mergeAppCoreDebugJavaResource
 > Task :app:dexBuilderAppCoreDebug
 > Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_12-1798451268901.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_13-1798452490822.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -83,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 8m 2s
+BUILD SUCCESSFUL in 5m 29s
 171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
