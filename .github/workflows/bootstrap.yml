@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/bootstrap.yml'
+      - 'scripts/run-prune-chain.sh'
   workflow_dispatch:
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-chain-1
+      SHIYUE_REV: prune-chain-2
     steps:
       - name: Checkout
         uses: actions/checkout@v5
