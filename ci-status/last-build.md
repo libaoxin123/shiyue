@@ -1,6 +1,6 @@
-run: 52267091402
-result: failure
-time: 2026-12-28T09:37:48Z
+run: 52268908037
+result: success
+time: 2026-12-28T09:56:40Z
 
 ## error excerpt
 ```
@@ -35,37 +35,23 @@ time: 2026-12-28T09:37:48Z
 /tmp/prune.log-PRUNE_SAME more-ai_chat: app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt 已是目标状态
 /tmp/prune.log-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/AiTaskResultSheet.kt 已不存在
 /tmp/prune.log-PRUNE_SAME rm-ai: app/src/main/java/io/legado/app/ui/ai/chat/AiChatScreen.kt 已不存在
---
-/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:367:16 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:368:5 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:5 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:8 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:9 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:14 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:15 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:27 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:30 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:46 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:47 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:59 Syntax error: Expecting a top level declaration.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:369:61 Syntax error: Expecting a top level declaration.
 ```
 ## prune log
 ```
-PRUNE_SAME rm-manga: MangaInpaintModelControls.kt
-PRUNE_SAME rm-manga: MangaLocalCapabilities.kt
-PRUNE_SAME rm-manga: MangaModelSection.kt
-PRUNE_SAME rm-manga: MangaOcrOptionsControls.kt
-PRUNE_SAME rm-manga: MangaOptionItems.kt
-PRUNE_SAME rm-manga: MangaTranslationContract.kt
-PRUNE_SAME rm-manga: MangaTranslationDiagnosticsSheet.kt
-PRUNE_SAME rm-manga: MangaTranslationGlobalSettingsContent.kt
-PRUNE_SAME rm-manga: MangaTranslationOptions.kt
 PRUNE_SAME rm-manga: MangaTranslationSheet.kt
 PRUNE_SAME rm-manga: MangaTranslationStatus.kt
 PRUNE_SAME rm-manga: MangaTranslationViewModel.kt
 PRUNE_SUMMARY 改动 0 处，删除 0 文件，warnings=['mr-translation-state', 'mr-page-callbacks', 'mr-footer', 'mr-translate-sheet', 'manga-screen', 'ov-translate-action', 'manga-sheets', 'cfg-translation-focus', 'cfg-translation-item', 'nav-translation-vm']
 PRUNE_NOOP 没有需要改动的文件
+[main 1eeafbd] fix(batch6): 清掉页面操作面板残留括号
+ 1 file changed, 1 deletion(-)
+From https://github.com/libaoxin123/shiyue
+ * branch            main       -> FETCH_HEAD
+Current branch main is up to date.
+To https://github.com/libaoxin123/shiyue
+   6a50768..1eeafbd  HEAD -> main
+PRUNE_BLOCK repair-sh: 删除残留的 `} })` 行
+PRUNE_DONE 残留已清理
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -80,16 +66,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-   > Kotlin compiler: SYNTAX
-       Kotlin compiler error
-         Syntax error: Expecting a top level declaration.
-         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/manga/MangaReaderScreen.kt:367
+> Task :app:compressAppCoreDebugJavaRes
+> Task :app:mergeAppCoreDebugJavaResource
+> Task :app:dexBuilderAppCoreDebug
+> Task :app:mergeProjectDexAppCoreDebug
+> Task :app:packageAppCoreDebug
+> Task :app:createAppCoreDebugApkListingFileRedirect
+> Task :app:assembleAppCoreDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_12-1798451268901.json
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -97,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 38s
-164 actionable tasks: 88 executed, 76 from cache
+BUILD SUCCESSFUL in 8m 2s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
