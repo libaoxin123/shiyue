@@ -55,6 +55,9 @@ jobs:
       - name: 裁剪补丁
         run: python3 scripts/shiyue-prune.py
 
+      - name: 删除漫画本地引擎（comic flavor）
+        run: python3 scripts/shiyue-strip-comic.py
+
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
