@@ -85,43 +85,12 @@ fun MainNavigationSettingsSection(
     ).count { it.isNotEmpty() }
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        SearchableSetting("theme.default_home_page") {
-            DropdownListSettingItem(
-                title = stringResource(R.string.default_home_page),
-                selectedValue = selectedDefault,
-                displayEntries = visibleItems.map { stringResource(it.labelId) }.toTypedArray(),
-                entryValues = visibleItems.map { it.route }.toTypedArray(),
-                onValueChange = onSetDefault,
-            )
-        }
         SearchableSetting("theme.main_navigation_settings") {
             ClickableSettingItem(
                 title = stringResource(R.string.theme_main_navigation_order),
                 description = stringResource(R.string.a11y_long_press_reorder),
                 onClick = onOpenNavigationOrder,
             )
-        }
-        navigationLayout {
-            SearchableSetting("theme.nav_label_mode") {
-                DropdownListSettingItem(
-                    title = stringResource(R.string.nav_label_mode),
-                    selectedValue = settings.labelVisibilityMode,
-                    displayEntries = stringArrayResource(R.array.label_vis_mode),
-                    entryValues = stringArrayResource(R.array.label_vis_mode_value),
-                    onValueChange = onSetLabelVisibilityMode,
-                )
-            }
-            SearchableSetting("theme.theme_config_nav_icons") {
-                ClickableSettingItem(
-                    title = stringResource(R.string.theme_config_nav_icons),
-                    description = if (customIconCount > 0) {
-                        stringResource(R.string.theme_config_nav_icons_custom_count, customIconCount)
-                    } else {
-                        stringResource(R.string.theme_config_nav_icons_default)
-                    },
-                    onClick = onOpenNavIcons,
-                )
-            }
         }
     }
 }
