@@ -139,7 +139,7 @@ jobs:
             echo
             echo '## error excerpt'
             echo '```'
-            grep -m1 -A 30 -E "Traceback|What went wrong|FAILURE:|^e: " /tmp/prune.log /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            grep -m1 -A 30 -E "PRUNE_FAIL|Traceback|What went wrong|FAILURE:|^e: " /tmp/prune.log /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
             echo '```'
             echo '## prune warn'
             echo '```'
@@ -156,7 +156,8 @@ jobs:
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --soft origin/main
           git add ci-status/last-build.md
           git commit -m "ci: 记录构建状态 [${{ job.status }}]" || true
-          git pull --rebase origin main || true
           git push origin HEAD:main || true
