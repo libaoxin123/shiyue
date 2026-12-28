@@ -174,17 +174,6 @@ fun MyScreen(
                     )
                 )
         ) {
-            SplicedColumnGroup(
-                title = ""
-            ) {
-                WebServiceSettingBlock(
-                    uiState = state,
-                    onToggleWebService = {
-                        onIntent(MyIntent.ToggleWebService)
-                    },
-                    onNavigate = onNavigate
-                )
-            }
 
             SplicedColumnGroup(
                 title = stringResource(R.string.rule_segment),

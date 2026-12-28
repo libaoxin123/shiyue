@@ -69,27 +69,7 @@ fun ReadConfigScreen(
         }
     ) { paddingValues ->
         @Composable
-        fun Setting(setting: ReadSetting, content: @Composable () -> Unit) {
-            SettingSearchTarget(
-                settingId = setting.id,
-                locate = setting == target && groupReady && !focusHandled,
-                topInset = paddingValues.calculateTopPadding(),
-                onLocated = { focusHandled = true },
-            ) {
-                content()
-                if (setting == ReadSetting.BrightnessMode &&
-                    requestedSetting == ReadSetting.BrightnessPosition && target != requestedSetting
-                ) {
-                    AppText(
-                        stringResource(
-                            R.string.settings_search_brightness_guidance,
-                            stringResource(R.string.brightness_bar_vertical),
-                        )
-                    )
-                }
-            }
-        }
-        LazyColumn(
+        fun         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = adaptiveContentPadding(
@@ -111,17 +91,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.KeepLight) {
-                        DropdownListSettingItem(
-                            title = stringResource(ReadSetting.KeepLight.titleRes),
-                            selectedValue = settings.keepLight,
-                            displayEntries = stringArrayResource(R.array.screen_time_out),
-                            entryValues = stringArrayResource(R.array.screen_time_out_value),
-                            onValueChange = {
-                                onIntent(ReadConfigIntent.KeepLightChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.HideStatusBar) {
                         SwitchSettingItem(
@@ -133,25 +102,7 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.HideNavigationBar) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.HideNavigationBar.titleRes),
-                            checked = settings.hideNavigationBar,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.HideNavigationBarChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.DisplayCutouts) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.DisplayCutouts.titleRes),
-                            checked = settings.paddingDisplayCutouts,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.PaddingDisplayCutoutsChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.TitleBar) {
                         DropdownListSettingItem(
@@ -188,16 +139,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.ChangeAllSources) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.ChangeAllSources.titleRes),
-                            description = stringResource(R.string.read_change_all_s),
-                            checked = settings.defaultSourceChangeAll,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.DefaultSourceChangeAllChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.FullJustify) {
                         SwitchSettingItem(
@@ -209,25 +150,7 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.BottomJustify) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.BottomJustify.titleRes),
-                            checked = settings.textBottomJustify,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.TextBottomJustifyChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.SpecialStyle) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.SpecialStyle.titleRes),
-                            checked = settings.adaptSpecialStyle,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.AdaptSpecialStyleChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.ChineseLayout) {
                         SwitchSettingItem(
@@ -327,15 +250,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.MouseWheel) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.MouseWheel.titleRes),
-                            checked = settings.mouseWheelPage,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.MouseWheelPageChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.VolumeKeys) {
                         SwitchSettingItem(
@@ -347,55 +261,13 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.VolumeKeysWhilePlaying) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.VolumeKeysWhilePlaying.titleRes),
-                            checked = settings.volumeKeyPageOnPlay,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.VolumeKeyPageOnPlayChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.LongPressKeys) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.LongPressKeys.titleRes),
-                            checked = settings.keyPageOnLongPress,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.KeyPageOnLongPressChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.TouchSlop) {
-                        SliderSettingItem(
-                            title = stringResource(ReadSetting.TouchSlop.titleRes),
-                            description = stringResource(
-                                R.string.page_touch_slop_summary,
-                                settings.pageTouchSlop
-                            ),
-                            value = settings.pageTouchSlop.toFloat(),
-                            defaultValue = 0f,
-                            valueRange = 0f..1000f,
-                            onValueChange = {
-                                onIntent(ReadConfigIntent.PageTouchSlopChanged(it.toInt()))
-                            }
-                        )
-                    }
 
                 }
             }
             item(ReadSettingSection.Other.name) {
                 SplicedColumnGroup(title = stringResource(ReadSettingSection.Other.titleRes)) {
-                    Setting(ReadSetting.SliderVibration) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.SliderVibration.titleRes),
-                            checked = settings.sliderVibrator,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.SliderVibratorChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.TocSheet) {
                         SwitchSettingItem(
@@ -407,21 +279,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.TocSplitLength) {
-                        SliderSettingItem(
-                            title = stringResource(ReadSetting.TocSplitLength.titleRes),
-                            description = stringResource(
-                                R.string.no_toc_split_length_summary,
-                                settings.maxLengthWithNoToc
-                            ),
-                            value = settings.maxLengthWithNoToc.toFloat(),
-                            defaultValue = 3000f,
-                            valueRange = 3000f..100000f,
-                            onValueChange = {
-                                onIntent(ReadConfigIntent.MaxLengthWithNoTocChanged(it.toInt()))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.SelectionVibration) {
                         SwitchSettingItem(
@@ -433,80 +290,12 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.AutoChangeSource) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.AutoChangeSource.titleRes),
-                            checked = settings.autoChangeSource,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.AutoChangeSourceChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.ThemeReminder) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.ThemeReminder.titleRes),
-                            description = stringResource(R.string.auto_switch_theme_reminder_desc),
-                            checked = settings.autoSuggestDayNight,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.AutoSuggestDayNightChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.ReadingAnchor) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.ReadingAnchor.titleRes),
-                            description = stringResource(R.string.reading_anchor_summary),
-                            checked = settings.readingAnchorEnabled,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.ReadingAnchorChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.AloudDetachReminder) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.AloudDetachReminder.titleRes),
-                            description = stringResource(R.string.read_aloud_detach_reminder_summary),
-                            checked = settings.readAloudDetachReminderEnabled,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.ReadAloudDetachReminderChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.SelectText) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.SelectText.titleRes),
-                            checked = settings.selectText,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.SelectTextChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.ScrollAnimation) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.ScrollAnimation.titleRes),
-                            checked = settings.noAnimScrollPage,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.NoAnimScrollPageChanged(it))
-                            }
-                        )
-                    }
 
-                    Setting(ReadSetting.ImageClick) {
-                        DropdownListSettingItem(
-                            title = stringResource(ReadSetting.ImageClick.titleRes),
-                            selectedValue = settings.clickImgWay,
-                            displayEntries = stringArrayResource(R.array.click_image_way_title),
-                            entryValues = stringArrayResource(R.array.click_image_way_value),
-                            onValueChange = {
-                                onIntent(ReadConfigIntent.ClickImgWayChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.OptimizeRender) {
                         SwitchSettingItem(
@@ -525,15 +314,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.DisableBack) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.DisableBack.titleRes),
-                            checked = settings.disableReturnKey,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.DisableReturnKeyChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.PageKeys) {
                         ClickableSettingItem(
@@ -542,15 +322,6 @@ fun ReadConfigScreen(
                         )
                     }
 
-                    Setting(ReadSetting.TitleAddition) {
-                        SwitchSettingItem(
-                            title = stringResource(ReadSetting.TitleAddition.titleRes),
-                            checked = settings.showReadTitleAddition,
-                            onCheckedChange = {
-                                onIntent(ReadConfigIntent.ShowReadTitleAdditionChanged(it))
-                            }
-                        )
-                    }
 
                     Setting(ReadSetting.MenuIcons) {
                         SwitchSettingItem(
