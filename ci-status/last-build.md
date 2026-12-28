@@ -1,48 +1,72 @@
-run: 52242887821
-result: success
-time: 2026-12-28T07:01:34Z
+run: 52246753209
+result: failure
+time: 2026-12-28T07:22:24Z
 
 ## error excerpt
 ```
-/tmp/prune.log:PRUNE_SAME nav-video-stub: app/src/main/java/io/legado/app/ui/main/MainNavGraph.kt 已是目标状态
-/tmp/prune.log-PRUNE_SAME koin-video: app/src/main/java/io/legado/app/di/appModule.kt 已是目标状态
-/tmp/prune.log-PRUNE_EDIT main-activity-pip: app/src/main/java/io/legado/app/ui/main/MainActivity.kt
-/tmp/prune.log-PRUNE_SAME default-buttons: app/src/main/java/io/legado/app/ui/book/read/ReadButtonConfigDelegate.kt 已是目标状态
-/tmp/prune.log-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerContract.kt 已不存在
-/tmp/prune.log-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerScreen.kt 已不存在
-/tmp/prune.log-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerViewModel.kt 已不存在
-/tmp/prune.log-PRUNE_DONE 批次 1 已提交，warnings=[]
+/tmp/build.log:FAILURE: Build failed with an exception.
+/tmp/build.log-
+/tmp/build.log-* What went wrong:
+/tmp/build.log-Execution failed for task ':verifyConfigArchitecture' (registered in build file 'build.gradle.kts').
+/tmp/build.log-> 配置架构护栏失败:
+/tmp/build.log-  app/src/main/java/io/legado/app/ui/rss/article/RssArticlesCompose.kt: 文件已移除，请删除 UI DAO 直连基线
+/tmp/build.log-
+/tmp/build.log-* Try:
+/tmp/build.log-> Run with --stacktrace option to get the stack trace.
+/tmp/build.log-> Run with --info or --debug option to get more log output.
+/tmp/build.log-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+/tmp/build.log-> Get more help at https://help.gradle.org.
+/tmp/build.log-
+/tmp/build.log-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+/tmp/build.log-
+/tmp/build.log-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+/tmp/build.log-
+/tmp/build.log-For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+/tmp/build.log-
+/tmp/build.log-BUILD FAILED in 24s
+/tmp/build.log-106 actionable tasks: 62 executed, 44 from cache
+/tmp/build.log-::endgroup::
 ```
 ## prune log
 ```
-[main 1c9d47e] prune(batch1): 移除视频播放与阅读菜单默认朗读按钮
- 1 file changed, 2 deletions(-)
-From https://github.com/libaoxin123/shiyue
- * branch            main       -> FETCH_HEAD
-Current branch main is up to date.
-To https://github.com/libaoxin123/shiyue
-   bde58cf..1c9d47e  HEAD -> main
-PRUNE_SAME nav-video-stub: app/src/main/java/io/legado/app/ui/main/MainNavGraph.kt 已是目标状态
-PRUNE_SAME koin-video: app/src/main/java/io/legado/app/di/appModule.kt 已是目标状态
-PRUNE_EDIT main-activity-pip: app/src/main/java/io/legado/app/ui/main/MainActivity.kt
-PRUNE_SAME default-buttons: app/src/main/java/io/legado/app/ui/book/read/ReadButtonConfigDelegate.kt 已是目标状态
-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerContract.kt 已不存在
-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerScreen.kt 已不存在
-PRUNE_SAME rm-video: app/src/main/java/io/legado/app/ui/book/video/VideoPlayerViewModel.kt 已不存在
-PRUNE_DONE 批次 1 已提交，warnings=[]
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/article/RssSortViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/favorites/RssFavoritesScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/favorites/RssFavoritesViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/read/ReadRssViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/read/RedirectPolicy.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/read/RssReadRouteScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/read/RssReadWebController.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/debug/RssSourceDebugContract.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/debug/RssSourceDebugRoute.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/debug/RssSourceDebugScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/debug/RssSourceDebugViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/edit/RssSourceEditContract.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/edit/RssSourceEditRoute.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/edit/RssSourceEditScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/edit/RssSourceEditViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/manage/RssSourceScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/source/manage/RssSourceViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/subscription/RuleSubScreen.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/ui/rss/subscription/RuleSubViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/feature/rss/source/RssSourceImportDialog.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/feature/rss/source/RssSourceImportViewModel.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/api/controller/RssSourceController.kt
+PRUNE_RM rm-rss: app/src/main/java/io/legado/app/web/socket/RssSourceDebugWebSocket.kt
+PRUNE_SUMMARY 改动 6 处，删除 28 文件，warnings=[]
+PRUNE_DONE 批次 2 已提交
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
-> Task :app:packageAppCoreDebug
-> Task :app:createAppCoreDebugApkListingFileRedirect
-> Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798440898443.json
+* What went wrong:
+Execution failed for task ':verifyConfigArchitecture' (registered in build file 'build.gradle.kts').
+> 配置架构护栏失败:
+  app/src/main/java/io/legado/app/ui/rss/article/RssArticlesCompose.kt: 文件已移除，请删除 UI DAO 直连基线
 
-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -50,7 +74,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 26s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD FAILED in 24s
+106 actionable tasks: 62 executed, 44 from cache
 ::endgroup::
 ```
