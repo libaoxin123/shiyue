@@ -251,11 +251,6 @@ internal fun readMenuButtonInfos(context: Context): List<ReadMenuButtonInfo> = l
         context.getString(R.string.bubble_config),
     ),
     ReadMenuButtonInfo(
-        "ai_chat",
-        Icons.AutoMirrored.Filled.Chat,
-        context.getString(R.string.ai_chat),
-    ),
-    ReadMenuButtonInfo(
         "ai_summary",
         Icons.Default.AutoAwesome,
         context.getString(R.string.ai_chapter_summary),
@@ -477,9 +472,6 @@ internal fun buildReadMenuActionDefs(
         },
         def("bubble_style") {
             onIntent(ReadBookIntent.ShowSheet(ReadBookSheet.BubbleStyle))
-        },
-        def("ai_chat") {
-            onIntent(ReadBookIntent.OpenAiChat)
         },
         def("ai_summary") {
             onIntent(ReadBookIntent.OpenChapterSummary)

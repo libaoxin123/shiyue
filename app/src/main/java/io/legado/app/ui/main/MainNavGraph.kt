@@ -42,7 +42,6 @@ import io.legado.app.core.ui.morph.BookCoverMorphAnchors
 import io.legado.app.core.ui.morph.isAnchorVisibleInScreen
 import io.legado.app.core.ui.player.PlayerMorphAppearance
 import io.legado.app.core.ui.player.PlayerMorphHost
-import io.legado.app.domain.model.AiChatReadingContext
 import io.legado.app.domain.model.BookSearchScope
 import io.legado.app.domain.model.PlaybackCapsuleSource
 import io.legado.app.domain.model.PlaybackCapsuleState
@@ -58,7 +57,6 @@ import io.legado.app.service.AudioPlayService
 import io.legado.app.ui.about.AboutEffect
 import io.legado.app.ui.about.AboutScreen
 import io.legado.app.ui.about.AboutViewModel
-import io.legado.app.ui.ai.chat.AiChatRouteScreen
 import io.legado.app.ui.book.audio.AudioPlayEffect
 import io.legado.app.ui.book.audio.AudioPlayIntent
 import io.legado.app.ui.book.audio.AudioPlayScreenContent
@@ -738,33 +736,9 @@ fun MainActivity.mainEntryProvider(
         )
     }
 
-    entry<MainRouteAiChat> { route ->
-        val readingContext = remember(route) {
-            route.bookUrl?.takeIf { it.isNotBlank() }?.let { bookUrl ->
-                AiChatReadingContext(
-                    bookUrl = bookUrl,
-                    bookName = route.bookName.orEmpty(),
-                    bookAuthor = route.bookAuthor.orEmpty(),
-                    chapterIndex = route.chapterIndex,
-                    chapterTitle = route.chapterTitle.orEmpty()
-                )
-            }
-        }
-        AiChatRouteScreen(
-            readingContext = readingContext,
-            onBackClick = { onNavigateBack() },
-            onOpenBookInfo = { book ->
-                onNavigateToRoute(
-                    MainRouteBookInfo(
-                        name = book.name,
-                        author = book.author,
-                        bookUrl = book.bookUrl,
-                        origin = book.origin,
-                        coverPath = book.coverPath
-                    )
-                )
-            }
-        )
+    // 拾阅：AI 聊天页已移除，保留路由键占位
+    entry<MainRouteAiChat> {
+        LaunchedEffect(Unit) { onNavigateBack() }
     }
 
     entry<MainRouteSettingsAiModelEdit> { route ->
