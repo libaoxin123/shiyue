@@ -1,6 +1,6 @@
-run: 52319546102
-result: success
-time: 2026-12-28T15:02:50Z
+run: 52322605295
+result: failure
+time: 2026-12-28T15:16:02Z
 
 ## error excerpt
 ```
@@ -23,18 +23,32 @@ time: 2026-12-28T15:02:50Z
 /tmp/prune.log-PRUNE_SAME 9g: ui/widget/components/button/AppButton.kt
 /tmp/prune.log-PRUNE_SAME 9g: 控件 when 已收敛
 /tmp/prune.log-=== prune-batch9h-repair.py ===
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppFloatingActionButton.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SplicedColumnGroup.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SelectionItemCard.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
-/tmp/prune.log-error: could not revert 098a6c9... prune(batch9h): 重做全仓 when 收敛（保留 Compose 委托 import）
-/tmp/prune.log-hint: After resolving the conflicts, mark them with
-/tmp/prune.log-hint: "git add/rm <pathspec>", then run
-/tmp/prune.log-hint: "git revert --continue".
-/tmp/prune.log-hint: You can instead skip this commit with "git revert --skip".
-/tmp/prune.log-hint: To abort and get back to the state before "git revert",
-/tmp/prune.log-hint: run "git revert --abort".
-/tmp/prune.log-hint: Disable this message with "git config set advice.mergeConflict false"
-/tmp/prune.log-PRUNE_WARN repair: 回滚冲突，跳过
-/tmp/prune.log-PRUNE_SAME repair: 9h 内容已收敛
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/modalBottomSheet/AppModalBottomSheet.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/navigation/AppNavigationBar.kt
+--
+/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt:766:64 Unresolved reference 'recordReaderWhileSelecting'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/main/MainScreen.kt:385:21 Cannot infer type for type parameter 'E'. Specify it explicitly.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/main/MainScreen.kt:672:92 Unresolved reference 'backdrop' on receiver of type 'Nothing'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:216:55 Unresolved reference 'scrollBehavior' on receiver of type 'Nothing'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/AppScaffold.kt:226:127 Unresolved reference 'value' on receiver of type 'Nothing'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:172:41 Unresolved reference 'summary' on receiver of type 'Nothing'.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:172:65 Function invocation 'disabled()' expected.
+/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/settingItem/SettingItem.kt:175:17 None of the following candidates is applicable:
+/tmp/build.log-
+/tmp/build.log-fun Icon(painter: Painter, contentDescription: String?, modifier: Modifier = ..., tint: Color = ...): Unit:
+/tmp/build.log-  Argument type mismatch: actual type is 'Any', but 'Color' was expected.
+/tmp/build.log-
+/tmp/build.log-fun Icon(painter: Painter, tint: ColorProducer?, contentDescription: String?, modifier: Modifier = ...): Unit:
 ```
 ## prune warn
 ```
@@ -46,18 +60,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-  - app/src/main/java/io/legado/app/ui/main/bookshelf/BookshelfScreen.kt(1处/1import)
-  - app/src/main/java/io/legado/app/ui/theme/AppTheme.kt(2处/2import)
-  - app/src/main/java/io/legado/app/ui/theme/MiuixBarEffects.kt(1处)
-  - app/src/main/java/io/legado/app/ui/theme/ThemeResolver.kt(1处)
-  - app/src/main/java/io/legado/app/ui/theme/hazeStyle/HazeLegado.kt(4处/2import)
-  - app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt(3处)
-  - app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt(1处/1import)
-  - app/src/main/java/io/legado/app/ui/book/read/ReaderSelectionMenuSurface.kt(1处/1import)
-  - app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt(1处/1import)
-  - app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt(1处/2import)
-  - app/src/main/java/io/legado/app/ui/book/readaloud/ReadAloudBarCapsule.kt(5处)
-  - app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt(3处/1import)
+  app/src/main/java/io/legado/app/ui/theme/hazeStyle/HazeLegado.kt: PRUNE_9J if: 消除常量分支 4 处
+  app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt: PRUNE_9J val: 常量布尔局部替换 2 处
+  app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt: PRUNE_9J if: 消除常量分支 2 处
+  app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt: PRUNE_9J if: 消除常量分支 1 处
+  app/src/main/java/io/legado/app/ui/book/read/ReaderSelectionMenuSurface.kt: PRUNE_9J if: 消除常量分支 1 处
+  app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt: PRUNE_9J if: 消除常量分支 1 处
+  app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt: PRUNE_9J val: 常量布尔局部替换 1 处
+  app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt: PRUNE_9J if: 消除常量分支 1 处
+  app/src/main/java/io/legado/app/ui/book/readaloud/ReadAloudBarCapsule.kt: PRUNE_9J if: 消除常量分支 4 处
+  app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt: PRUNE_9J val: 常量布尔局部替换 3 处
+  app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt: PRUNE_9J if: 消除常量分支 6 处
+PRUNE_9J: 39 个文件
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,16 +88,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
-> Task :app:packageAppCoreDebug
-> Task :app:createAppCoreDebugApkListingFileRedirect
-> Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798469733246.json
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'recordReaderWhileSelecting'.
+         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt:766
 
-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -91,7 +105,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 58s
-171 actionable tasks: 95 executed, 76 from cache
+BUILD FAILED in 3m 11s
+164 actionable tasks: 89 executed, 75 from cache
 ::endgroup::
 ```
