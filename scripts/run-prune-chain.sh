@@ -2,7 +2,7 @@
 # 拾阅裁剪链：按固定顺序执行全部 prune 脚本，日志写入 /tmp/prune.log。
 # 后续批次只需在 CHAIN 里追加脚本名（本文件改动也会触发构建），workflow 不用再改。
 # 容错：某脚本因「改动已全部落地、无东西可提交」而退出非 0 时，视为跳过而非失败。
-# rev: prune-chain-4（9f 顶栏按钮族已单独提交，此处仅触发重出包）
+# rev: prune-chain-5（接入 9g：控件 when 只留 Material）
 set -euo pipefail
 
 LOG=/tmp/prune.log
@@ -24,6 +24,7 @@ CHAIN=(
   prune-batch9c.py
   prune-batch9d.py
   prune-batch9e.py
+  prune-batch9g.py
   prune-empty-koin.py
   prune-guard-baseline.py
 )
