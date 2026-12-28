@@ -193,14 +193,7 @@ fun MangaReaderScreen(
     imageLoader: ImageLoader = koinInject(),
     hazeState: HazeState? = null,
     canHandleBack: Boolean = true,
-    onOpenTranslation: () -> Unit = {},
-    onTranslatePage: ((String, Boolean) -> Unit)? = null,
-    onClearTranslatedPage: ((String) -> Unit)? = null,
-    onRecomposePage: ((String) -> Unit)? = null,
-    canRecomposePage: (String) -> Boolean = { false },
-    hasTranslatedPage: (String) -> Boolean = { false },
     onReselectBookDirectory: (() -> Unit)? = null,
-    footerStatus: @Composable () -> Unit = {},
 ) {
     val canMorphBack = state.inBookshelf &&
             state.activeDialog == null &&
@@ -344,11 +337,10 @@ fun MangaReaderScreen(
                 }
             }
 
-            MangaFooter(state) { if (!state.menuVisible) footerStatus() }
+            MangaFooter(state)
             MangaReaderMenu(
                 state = state,
                 onIntent = onIntent,
-                onOpenTranslation = onOpenTranslation,
                 backdrop = menuBackdrop,
                 hazeState = hazeState,
                 menuSeedColor = when (state.settings.menuColorSource) {
@@ -371,24 +363,7 @@ fun MangaReaderScreen(
         MangaReaderClickActionsSheet(state, onIntent)
     }
     (state.activeSheet as? MangaReaderSheet.PageActions)?.let { sheet ->
-        MangaReaderPageActionsSheet(sheet.companionPageKey != null, onIntent,
-            hasTranslation = hasTranslatedPage(sheet.pageKey),
-            onSaveTranslation = (state.pages.firstOrNull { it.key == sheet.pageKey } as? MangaReaderItemUi.Page)
-                ?.translatedImageUrl?.let { url -> {
-                    onIntent(MangaReaderIntent.DismissSheet)
-                    onIntent(MangaReaderIntent.SaveTranslatedImage(url))
-                } },
-            onClearTranslation = onClearTranslatedPage?.takeIf { hasTranslatedPage(sheet.pageKey) }?.let { action -> {
-                onIntent(MangaReaderIntent.DismissSheet)
-                action(sheet.pageKey)
-            } },
-            onTranslate = onTranslatePage?.let { action -> { force ->
-                onIntent(MangaReaderIntent.DismissSheet)
-                action(sheet.pageKey, force)
-            } },
-            onRecompose = onRecomposePage?.takeIf { canRecomposePage(sheet.pageKey) }?.let { action -> {
-                onIntent(MangaReaderIntent.DismissSheet)
-                action(sheet.pageKey)
+        MangaReaderPageActionsSheet(sheet.companionPageKey != null, onIntent)
             } })
     }
     if (state.activeSheet == MangaReaderSheet.ChangeSource) {

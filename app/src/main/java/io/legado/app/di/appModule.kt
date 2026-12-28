@@ -3,7 +3,6 @@ package io.legado.app.di
 import android.os.Build
 import io.legado.app.data.repository.manga.translation.MangaTranslationRepository
 import io.legado.app.domain.gateway.MangaTranslationGateway
-import io.legado.app.feature.manga.translation.MangaTranslationViewModel
 import io.legado.app.feature.settings.manga.MangaConfigViewModel
 import io.legado.app.feature.settings.search.SettingsSearchViewModel
 import io.legado.app.domain.gateway.AiImageGateway
@@ -415,7 +414,6 @@ val appModule = module {
         imageEditor = MangaImageEditor(get())::edit,
         cloudDetector = get<io.legado.app.data.repository.manga.translation.MangaCloudOcr>()::detect,
         cloudIdentity = get<io.legado.app.data.repository.manga.translation.MangaCloudOcr>()::identity) }
-    viewModelOf(::MangaTranslationViewModel)
     viewModelOf(::MangaConfigViewModel)
     viewModelOf(::SettingsSearchViewModel)
     single<ChangeSourceSettingsGateway> { ChangeSourceSettingsRepository() }

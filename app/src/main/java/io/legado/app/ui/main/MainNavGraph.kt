@@ -126,9 +126,6 @@ import io.legado.app.feature.settings.search.SettingsSearchPage
 import io.legado.app.feature.settings.search.SettingsSearchTargetScope
 import io.legado.app.feature.settings.reading.ReadSetting
 import io.legado.app.feature.settings.manga.MangaConfigRouteScreen
-import io.legado.app.feature.manga.translation.MangaTranslationGlobalSettingsContent
-import io.legado.app.feature.manga.translation.MangaTranslationIntent
-import io.legado.app.feature.manga.translation.MangaTranslationViewModel
 import io.legado.app.ui.config.backupConfig.BackupConfigRouteScreen
 import io.legado.app.ui.config.coverConfig.CoverAlbumManageRouteScreen
 import io.legado.app.ui.config.coverConfig.CoverConfigRouteScreen
@@ -691,7 +688,6 @@ fun MainActivity.mainEntryProvider(
         SettingsDestinationContent(
             SettingsSearchPage.Manga,
             onNavigateBack,
-            startAtMangaTranslation = route.openTranslation,
         )
     }
 
@@ -1088,7 +1084,6 @@ fun MainActivity.mainEntryProvider(
                 chapterChanged = route.chapterChanged,
                 openRequestId = route.openRequestId,
                 viewModel = mangaViewModel,
-                onOpenMangaTranslationSettings = { pushRoute(MainRouteSettingsManga(openTranslation = true)) },
                 onOpenToc = { bookUrl, page -> onNavigateToRoute(MainRouteToc(bookUrl, page)) },
                 restoreSystemBarsVisible = configuration.appShell.showStatusBar,
                 sharedTransitionScope = sharedTransitionScope.takeIf {
@@ -1831,7 +1826,6 @@ internal fun MainActivity.AudioPlayerMorphOverlay(
 private fun MainEntryNavigation.SettingsDestinationContent(
     page: SettingsSearchPage,
     onNavigateBack: () -> Unit,
-    startAtMangaTranslation: Boolean = false,
     useNavigationRail: Boolean = false,
 ) {
     when (page) {
@@ -1850,12 +1844,7 @@ private fun MainEntryNavigation.SettingsDestinationContent(
             OtherConfigRouteScreen(onBackClick = { onNavigateBack() })
         }
         SettingsSearchPage.Manga -> {
-            val translationViewModel: MangaTranslationViewModel = koinViewModel(key = "manga-settings-translation")
-            val translation by translationViewModel.uiState.collectAsStateWithLifecycle()
-            LaunchedEffect(translationViewModel) { translationViewModel.onIntent(MangaTranslationIntent.BindGlobal) }
             MangaConfigRouteScreen(onBackClick = { onNavigateBack() },
-                translationContent = { MangaTranslationGlobalSettingsContent(translation, translationViewModel::onIntent) },
-                startAtTranslation = startAtMangaTranslation, translationReady = translation.loaded,
                 onOpenCacheSettings = { pushRoute(MainRouteSettingsDownloadCache) })
         }
         SettingsSearchPage.ReadAloud -> {
