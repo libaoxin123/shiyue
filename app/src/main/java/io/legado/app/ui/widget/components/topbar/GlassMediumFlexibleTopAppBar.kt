@@ -22,23 +22,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.itos.coui.topappbar.CouiTopAppBarDefaults
-import io.legado.app.ui.theme.ComposeEngine
-import io.legado.app.ui.theme.ThemeResolver
+
+
+
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHazeState
-import io.legado.app.ui.theme.MiuixBlurredTopBar
+
 import io.legado.app.ui.theme.responsiveHazeEffect
 import io.legado.app.ui.widget.components.GlassDefaults
-import io.legado.app.ui.widget.components.coui.AppCouiTopBar
-import io.legado.app.ui.widget.components.coui.CouiGlassScrollBehavior
-import io.legado.app.ui.widget.components.mochi.AppMochiTitleBar
+
+
+
 import io.legado.app.ui.widget.components.text.AdaptiveAnimatedText
 import io.legado.app.ui.widget.components.text.AnimatedTextLine
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.basic.TopAppBar as MiuixTopAppBar
+
+
+
 
 @OptIn(
     ExperimentalMaterial3Api::class,
@@ -140,14 +140,6 @@ fun GlassMediumFlexibleTopAppBar(
 
 object GlassTopAppBarDefaults {
 
-    @Composable
-    fun getMiuixAppBarColor(): Color {
-        val baseColor = GlassDefaults.secondaryColorOr { MiuixTheme.colorScheme.surface }
-        return GlassDefaults.glassColor(
-            noBlurColor = baseColor,
-            blurAlpha = GlassDefaults.TransparentAlpha
-        )
-    }
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
