@@ -75,8 +75,9 @@ fun SettingsSearchRouteScreen(
             }
         }
         val fixed = (SettingsSearchCatalog.categories + availableItems).map { item ->
-            val titleRes = item.titleRes
-            val descriptionRes = item.descriptionRes
+            val isMochiBlur = false && item.id == "theme.is_blur_enable"
+            val titleRes = if (isMochiBlur) R.string.theme_top_bar_background_blur else item.titleRes
+            val descriptionRes = if (isMochiBlur) R.string.theme_top_bar_background_blur_summary else item.descriptionRes
             val pageTitle = resources.getString(item.page.titleRes)
             val parent = item.parentId?.let(SettingsSearchCatalog::find)
             val description = listOfNotNull(
@@ -95,7 +96,10 @@ fun SettingsSearchRouteScreen(
                 description = description,
                 keywords = when (item.page) {
                     SettingsSearchPage.Theme, SettingsSearchPage.CustomTheme, SettingsSearchPage.ThemeManage, SettingsSearchPage.My ->
-                        resources.getString(R.string.settings_search_theme_keywords)
+                        if (isMochiBlur) {
+                            resources.getString(R.string.settings_search_theme_keywords) + " " +
+                                resources.getString(item.titleRes)
+                        } else resources.getString(R.string.settings_search_theme_keywords)
                     SettingsSearchPage.Other -> resources.getString(R.string.settings_search_advanced_keywords)
                     else -> ""
                 },

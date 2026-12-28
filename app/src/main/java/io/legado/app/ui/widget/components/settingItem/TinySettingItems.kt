@@ -127,7 +127,13 @@ fun TinySettingItem(
         else -> onClick
     }
     val rowLongClick = onLongClick.takeIf { enabled }
-    val pressModifier = Modifier
+    val pressModifier = if (
+        false && (rowClick != null || rowLongClick != null)
+    ) {
+        Modifier.mochiPressDeform(scale = 0.98f, follow = 0.dp)
+    } else {
+        Modifier
+    }
 
     NormalCard(
         onClick = rowClick,
@@ -542,7 +548,11 @@ private fun ColorModePill(
     val modeLabel = stringResource(R.string.day_night_switch)
     val mode = stringResource(if (isNightMode) R.string.night else R.string.day)
     val colorLabel = stringResource(R.string.select_color)
-    val pillShape = RoundedCornerShape(pillHeight)
+    val pillShape = if (false) {
+        MochiCapsule
+    } else {
+        RoundedCornerShape(pillHeight)
+    }
 
     Box(
         modifier = Modifier
@@ -778,7 +788,11 @@ private fun BgImageCard(
     modifier: Modifier = Modifier,
 ) {
     val hasImage = !bgImage.isNullOrBlank()
-    val shape = RoundedCornerShape(8.dp)
+    val shape = if (false) {
+        MochiRoundedRectangle(8.dp)
+    } else {
+        RoundedCornerShape(8.dp)
+    }
 
     Box(
         modifier = modifier

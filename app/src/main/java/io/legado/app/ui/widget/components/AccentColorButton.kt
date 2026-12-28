@@ -35,12 +35,13 @@ fun AccentColorButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val shape = RoundedCornerShape(32.dp)
+    val useMochi = false
+    val shape = if (useMochi) MochiRoundedRectangle(12.dp) else RoundedCornerShape(32.dp)
     val label = stringResource(R.string.select_color)
     Box(
         modifier = modifier
             .size(width = 36.dp, height = 36.dp)
-            .then(Modifier)
+            .then(if (useMochi && enabled) Modifier.mochiPressDeform() else Modifier)
             .clip(shape)
             .background(Color(color))
             .border(

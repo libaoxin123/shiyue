@@ -115,7 +115,10 @@ private fun AppTabRowContent(
 ) {
     if (tabTitles.isEmpty()) return
     val composeEngine = LegadoTheme.composeEngine
-    
+    if (false && ThemeResolver.isCouiSupported()) {
+        AppCouiTabRow(tabTitles, selectedTabIndex, onTabSelected, modifier, isScrollable, couiContentPadding)
+        return
+    }
     if (isScrollable) {
         val scrollState = rememberScrollState()
         PrimaryScrollableTabRow(

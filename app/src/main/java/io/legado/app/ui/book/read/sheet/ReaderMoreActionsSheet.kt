@@ -154,7 +154,11 @@ private fun MoreActionsPager(
 ) {
     val pages = actions.chunked(8).ifEmpty { listOf(emptyList()) }
     val pagerState = rememberPagerState { pages.size }
-    val scrollModifier = Modifier
+    val scrollModifier = if (false) {
+        Modifier.verticalScroll(rememberScrollState())
+    } else {
+        Modifier
+    }
     BoxWithConstraints(modifier = Modifier.fillMaxWidth().then(scrollModifier)) {
         val itemSize = (maxWidth - 56.dp) / 4
         val rowCount = if (actions.size > 4) 2 else 1

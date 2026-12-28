@@ -45,13 +45,23 @@ fun SwitchSettingItem(
             }
         },
         trailingContent = {
-                        AdaptiveSwitch(
-                modifier = Modifier.clearAndSetSemantics { },
-                checked = checked,
-                onCheckedChange = onCheckedChange,
-                enabled = enabled,
-                includeStateSemantics = false
-            )
+            if (false) {
+                // 整行提供点击热区和语义，滑块只处理拖动。
+                CouiSwitch(
+                    checked = checked,
+                    onCheckedChange = null,
+                    enabled = enabled,
+                    onDragCheckedChange = onCheckedChange,
+                )
+            } else {
+                AdaptiveSwitch(
+                    modifier = Modifier.clearAndSetSemantics { },
+                    checked = checked,
+                    onCheckedChange = onCheckedChange,
+                    enabled = enabled,
+                    includeStateSemantics = false
+                )
+            }
         }
     )
 }

@@ -42,7 +42,11 @@ fun resolveBaseCardShape(cornerRadius: Dp = MiuixCardDefaults.CornerRadius): Sha
     } else {
         cornerRadius
     }
-    return RoundedCornerShape(resolvedCornerRadius)
+    return if (false) {
+        MochiRoundedRectangle(resolvedCornerRadius)
+    } else {
+        RoundedCornerShape(resolvedCornerRadius)
+    }
 }
 
 @Composable
@@ -137,7 +141,20 @@ private fun BaseCard(
     } else {
         modifier
     }
-    
+    if (false) {
+        io.oxygenx.material3.ProvideMaterial3Content {
+            io.oxygenx.ui.basic.Surface(
+                modifier = clickableModifier,
+                shape = resolvedShape,
+                color = if (isTransparent) Color.Transparent else resolvedContainerColor,
+                contentColor = contentColor ?: LegadoTheme.colorScheme.onSurface,
+                border = resolvedBorder,
+            ) {
+                BaseCardContent(shape = resolvedShape, useItemBackground = useItemBackground, content = content)
+            }
+        }
+        return
+    }
     Surface(
         modifier = clickableModifier,
         shape = resolvedShape,

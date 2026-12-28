@@ -107,7 +107,16 @@ fun RoundDropdownMenu(
 ) {
     val popupContainerColor = LegadoTheme.colorScheme.surfaceContainer
     val engine = LegadoTheme.composeEngine
-    
+    if (false) {
+        io.oxygenx.material3.ProvideMaterial3Content {
+            io.oxygenx.ui.overlay.DropdownMenu(expanded, onDismissRequest, modifier) {
+                io.oxygenx.material3.ProvideMaterial3Content {
+                    ProvideAppDensity { content(onDismissRequest) }
+                }
+            }
+        }
+        return
+    }
     val glassOverlay = LocalAppGlassOverlay.current
 
     if (isMiuixGlassMenuAvailable()) {
@@ -196,7 +205,9 @@ fun RoundDropdownMenu(
         }
         else -> {
             val colorScheme = rememberOpaqueColorScheme()
-            val popupContainerColor = LegadoTheme.colorScheme.surfaceContainerLow
+            val popupContainerColor = if (false) {
+                CouiMenuDefaults.style().colors.container
+            } else LegadoTheme.colorScheme.surfaceContainerLow
 
             DropdownMenu(
                 expanded = expanded,
@@ -248,7 +259,9 @@ fun RoundDropdownMenuLazy(
             .coerceAtLeast(0).toDp().minus(48.dp).coerceAtLeast(48.dp)
     }
     val colorScheme = rememberOpaqueColorScheme()
-    val popupContainerColor = LegadoTheme.colorScheme.surfaceContainerLow
+    val popupContainerColor = if (false) {
+        CouiMenuDefaults.style().colors.container
+    } else LegadoTheme.colorScheme.surfaceContainerLow
 
     DropdownMenu(
         expanded = expanded,
@@ -277,11 +290,12 @@ fun RoundDropdownMenuLazy(
 
 @Composable
 private fun defaultRoundDropdownShape(): Shape =
-    MaterialTheme.shapes.medium
+    if (false) CouiMenuDefaults.shape
+    else MaterialTheme.shapes.medium
 
 @Composable
 private fun defaultRoundDropdownSpacing(): Dp =
-    8.dp
+    if (false) 0.dp else 8.dp
 
 // Popup containers may query intrinsic sizes. Answer at the viewport boundary rather than
 // forwarding those queries to LazyColumn's SubcomposeLayout. Actual height can still shrink

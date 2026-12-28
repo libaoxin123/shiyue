@@ -661,7 +661,8 @@ private fun MarkdownCodeBlock(
         }
         Row(
             modifier = Modifier.then(
-                Modifier)
+                if (true) Modifier else Modifier.horizontalScroll(scrollState)
+            )
         ) {
             val displayCode = if (isExpanded) code else codeLines.take(collapsedLines).joinToString("\n")
             AppText(

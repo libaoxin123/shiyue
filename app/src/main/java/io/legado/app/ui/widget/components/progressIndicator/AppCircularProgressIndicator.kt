@@ -10,7 +10,8 @@ import androidx.compose.material3.CircularProgressIndicator
 fun AppCircularProgressIndicator(
     modifier: Modifier = Modifier,
     progress: Float? = null,
-    strokeWidth: Dp = 4.dp,) {
+    strokeWidth: Dp = if (false) io.oxygenx.ui.feedback.ProgressDefaults.CircularStroke else 4.dp,
+) {
     if (progress != null) {
         CircularProgressIndicator(
             progress = { progress },

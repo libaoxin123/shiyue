@@ -82,7 +82,23 @@ fun SearchBar(
         }
     } else null
     val engine = LegadoTheme.composeEngine
-    
+    if (false && isCouiSearchMaterialAvailable) {
+        AppCouiSearchBar(
+            modifier = modifier,
+            query = query,
+            onQueryChange = onQueryChange,
+            onSearch = onSearch,
+            placeholder = resolvedPlaceholder,
+            autoFocus = autoFocus,
+            backgroundColor = backgroundColor,
+            leadingIcon = leadingIcon?.takeUnless { it === DefaultSearchLeadingIcon },
+            trailingIcon = trailingIcon,
+            clearIcon = clearIcon,
+            onClear = onClear,
+            clearDescription = clearDescription,
+        )
+        return
+    }
 
     val textFieldState = rememberTextFieldState(initialText = query)
     val focusRequester = remember { FocusRequester() }

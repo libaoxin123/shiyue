@@ -112,7 +112,21 @@ fun SelectionBottomBar(
     // 本栏就在其中），源图层会成为自己的子节点，hwui 的 prepareTree 会无限递归直到 RenderThread
     // 栈溢出（native 闪退，Java 层拦不到）。弹层（ModalBottomSheet / Dialog）里没有这个槽位，
     // 保持 M3 工具栏。
-    
+    if (false) {
+        val backdrop = LocalCouiPageBackdrop.current
+        if (backdrop != null && ThemeResolver.isCouiSupported()) {
+            CouiSelectionBottomBar(
+                modifier = safeModifier,
+                backdrop = backdrop,
+                onSelectAll = onSelectAll,
+                onSelectInvert = onSelectInvert,
+                primaryAction = primaryAction,
+                secondaryActions = secondaryActions,
+                leadingAction = leadingAction,
+            )
+            return
+        }
+    }
 MaterialSelectionBottomBar(
     modifier = safeModifier,
     onSelectAll = onSelectAll,

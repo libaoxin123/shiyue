@@ -173,7 +173,7 @@ fun ReadAloudBarCapsule(
         )
     }
     val engine = LegadoTheme.composeEngine
-    val capsuleShape = ContinuousCapsule
+    val capsuleShape = if (false) CouiCapsuleShape else ContinuousCapsule
     val couiBackdrop = LocalCouiFloatingNavigation.current?.backdrop
     val couiSurface = if (false && isBlurEnabled && couiBackdrop != null &&
         ThemeResolver.isCouiSupported()
@@ -187,7 +187,9 @@ fun ReadAloudBarCapsule(
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     val miuixGlass = false && isBlurEnabled && LocalMiuixBarBackdrop.current != null
     val mochiBackdrop = if (false && isBlurEnabled) LocalMochiBackdrop.current else null
-    val containerColor = if (materialGlass || miuixGlass || mochiBackdrop != null) {
+    val containerColor = if (false) {
+        CouiTheme.colorScheme.surface
+    } else if (materialGlass || miuixGlass || mochiBackdrop != null) {
         LegadoTheme.colorScheme.surfaceContainer.copy(
             alpha = themeSettings.bottomBarBlurAlpha / 100f
         )

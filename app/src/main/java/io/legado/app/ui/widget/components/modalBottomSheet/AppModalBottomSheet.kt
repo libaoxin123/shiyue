@@ -186,6 +186,7 @@ fun AppModalBottomSheet(
     val sheetContentColor = LegadoTheme.colorScheme.onSurface
     val sheetDragHandleColor = LegadoTheme.colorScheme.onSurfaceVariant
     val composeEngine = LegadoTheme.composeEngine
+    val isMochi = false
     // 头部操作只有声明式一种形态：同一份数据由各引擎渲染成自己的按钮。
     val startActions = resolveSheetActions(startSheetAction, startSheetActions)
     val endActions = resolveSheetActions(endSheetAction, endSheetActions)
@@ -195,11 +196,101 @@ fun AppModalBottomSheet(
     // Mochi attaches a sibling ComposeView to the Activity decor. Other windows need their own
     // modal host to retain window insets and the local back dispatcher.
     val inActivityWindow = LocalView.current.rootView === LocalActivity.current?.window?.decorView
-    
+    if (isMochi && !windowPresentation && mochiLayout != MochiSheetLayout.Compatibility && sheetGesturesEnabled && inActivityWindow) {
+        MochiOverlayAccessibility(show)
+        val backdrop = rememberMochiOverlayBackdrop(show)
+        val registry = LocalMochiBackdropRegistry.current
+        // 与 M3 / Miuix 一致：先按内容高度停靠，内容超过可用高度时停在全屏并让正文滚动。
+        // Large 只作为可上拉的上限，初始停靠点始终是 FitContent。
+        val state = rememberMochiSheetState(
+            detents = listOf(MochiSheetDetent.FitContent, MochiSheetDetent.Large),
+        )
+        LaunchedEffect(state, show) {
+            if (show) state.show() else state.hide()
+        }
+        CompositionLocalProvider(LocalMochiBackdrop provides backdrop) {
+            MochiSheet(
+                state = state,
+                onDismiss = { if (show) onDismissRequest() },
+                color = sheetContainerColor,
+                hideNavigationBar = false,
+            ) {
+                if (registry != null) {
+                    DisposableEffect(registry, state) {
+                        registry.addSheet(state)
+                        onDispose { registry.removeSheet(state) }
+                    }
+                }
+                ProvideAppDensity {
+                    ProvideAppContentColor(sheetContentColor) {
+                        Column(mochiOverlayContentModifier(state::hide, title).fillMaxWidth()) {
+                            val hasHeader = !title.isNullOrEmpty() || startSlot != null || endSlot != null
+                            if (hasHeader) {
+                                MochiSheetHeader(
+                                    title = title.orEmpty(),
+                                    navigationIcon = startSlot,
+                                    actions = endSlot,
+                                )
+                            }
+                            val bodyModifier = Modifier
+                                .weight(1f, fill = false)
+                                // The native detent already places the panel below the top safe area.
+                                .consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+                                .windowInsetsPadding(contentWindowInsets())
+                                .imePadding()
+                                .let { if (animateContentSize) it.animateContentSize() else it }
+                                .then(modifier)
+                            val scrollable = mochiLayout == MochiSheetLayout.Compact ||
+                                mochiLayout == MochiSheetLayout.FitContent
+                            if (scrollable && contentPaddingEnabled) {
+                                MochiSheetContent(
+                                    modifier = bodyModifier,
+                                    verticalArrangement = Arrangement.Top,
+                                    content = content,
+                                )
+                            } else {
+                                Column(
+                                    modifier = bodyModifier
+                                        .fillMaxWidth()
+                                        .padding(top = if (hasHeader) 8.dp else 16.dp)
+                                        .let {
+                                            if (contentPaddingEnabled) {
+                                                it.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+                                            }
+                                            else it
+                                        },
+                                    content = content,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
 
     // COUI 有自己的面板：表面、材质、遮罩、拖拽与入退场都由库提供，不再套 M3 窗口。
     // 引擎解析已经要求 API 34，这里的守卫只是与其余 COUI 调用点同口径。
-    
+    if (false && ThemeResolver.isCouiSupported()) {
+        CouiAppModalBottomSheet(
+            show = show,
+            onDismissRequest = onDismissRequest,
+            modifier = modifier,
+            title = title,
+            startSlot = startSlot,
+            endSlot = endSlot,
+            startSheetAction = startActions.singleOrNull(),
+            endSheetAction = endActions.singleOrNull(),
+            // 库工具栏每侧只有一个按钮槽、按钮也挂不了菜单：多按钮或菜单按钮改由
+            // App 自绘头部，但按钮本体仍是库按钮，只有自定义 Composable 槽才退回 App 按钮。
+            useLibraryToolbar = declarativeSheetHeader(startActions, endActions),
+            contentPaddingEnabled = contentPaddingEnabled,
+            sheetGesturesEnabled = sheetGesturesEnabled,
+            content = content,
+        )
+        return
+    }
     if (show) {
         val sheetState = rememberBottomSheetState(
             initialValue = Hidden,
@@ -220,14 +311,24 @@ fun AppModalBottomSheet(
             ModalBottomSheet(
                 onDismissRequest = onDismissRequest,
                 sheetState = sheetState,
-                shape = BottomSheetDefaults.ExpandedShape,
+                shape = if (isMochi) MochiModalTopShape else BottomSheetDefaults.ExpandedShape,
                 containerColor = sheetContainerColor,
                 contentColor = sheetContentColor,
                 dragHandle = {
-                                        BottomSheetDefaults.DragHandle(color = sheetDragHandleColor)
+                    if (isMochi) {
+                        Box(
+                            Modifier
+                                .padding(top = 6.dp, bottom = 13.dp)
+                                .size(width = 36.dp, height = 5.dp)
+                                .background(sheetDragHandleColor.copy(alpha = 0.35f), MochiCapsule)
+                        )
+                    } else {
+                        BottomSheetDefaults.DragHandle(color = sheetDragHandleColor)
+                    }
                 },
                 contentWindowInsets = contentWindowInsets,
-                sheetGesturesEnabled = sheetGesturesEnabled,) {
+                sheetGesturesEnabled = sheetGesturesEnabled,
+            ) {
                 DisableEInkDialogWindowEffects()
                 val sheetBody: @Composable () -> Unit = {
                     ProvideAppDensity {
@@ -255,12 +356,14 @@ fun AppModalBottomSheet(
                             ) { text ->
                                 Text(
                                     text = text,
-                                    style = LegadoTheme.typography.titleMediumEmphasized,
+                                    style = if (isMochi) MochiTheme.textStyles.navTitle
+                                        else LegadoTheme.typography.titleMediumEmphasized,
                                     color = sheetContentColor,
                                     textAlign = TextAlign.Center,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 56.dp))
+                                    modifier = Modifier.padding(horizontal = 56.dp)
+                                )
                             }
 
                             content()
@@ -370,7 +473,10 @@ private fun SheetActionButton(action: SheetAction) {
         action.onClick ?: {}
     }
     Box(contentAlignment = Alignment.Center) {
-        if (action.compact) {
+        if (false && ThemeResolver.isCouiSupported()) {
+            // COUI 按钮沿用库的尺寸。
+            CouiSheetActionButton(action.toCouiSheetButton(onClick))
+        } else if (action.compact) {
             SmallTonalButton(
                 onClick = onClick,
                 modifier = action.modifier,

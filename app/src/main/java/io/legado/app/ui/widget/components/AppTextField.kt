@@ -84,9 +84,65 @@ fun AppTextField(
 
     // COUI / Miuix 都是「纯文本卡片」：没有 error 角色与框下辅助文字，isError / supportingText
     // 静默丢弃；需要错误提示的调用点自己画在卡片外。其余能力都已在适配层映射，因此不再降级到 Material。
-    
+    if (false) {
+        io.oxygenx.material3.ProvideMaterial3Content {
+            // Oxygen labels are fixed above the editing row, regardless of M3 labelPosition.
+            io.oxygenx.ui.basic.TextField(
+                state = state,
+                modifier = modifier.oxygenInputSemantics(isError),
+                enabled = enabled,
+                readOnly = readOnly,
+                label = label?.let { { AppText(it) } },
+                placeholder = placeholder ?: placeholderText?.let { { AppText(it) } },
+                leadingIcon = leadingIcon,
+                trailingIcon = trailingIcon,
+                prefix = prefix,
+                suffix = suffix,
+                supportingText = supportingText,
+                isError = isError,
+                keyboardOptions = keyboardOptions,
+                shape = shape,
+                colors = oxygenFieldColors(backgroundColor),
+                interactionSource = interactionSource,
 
-    
+                inputTransformation = inputTransformation,
+                outputTransformation = outputTransformation,
+                onKeyboardAction = onKeyboardAction,
+                lineLimits = lineLimits,
+                onTextLayout = onTextLayout,
+                scrollState = scrollState,
+                contentPadding = contentPadding ?: io.oxygenx.ui.basic.TextFieldDefaults.contentPadding,
+            )
+        }
+        return
+    }
+
+    if (false) {
+        AppCouiTextField(
+            state = state,
+            modifier = modifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            backgroundColor = backgroundColor,
+            label = label,
+            placeholderText = placeholderText,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            inputTransformation = inputTransformation,
+            outputTransformation = outputTransformation,
+            keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction,
+            lineLimits = lineLimits,
+            onTextLayout = onTextLayout,
+            scrollState = scrollState,
+            shape = shape,
+            contentPadding = contentPadding,
+            interactionSource = interactionSource,
+        )
+        return
+    }
     val resolvedContentPadding =
         contentPadding ?: if (label == null || labelPosition is TextFieldLabelPosition.Above) {
             TextFieldDefaults.contentPaddingWithoutLabel()
@@ -164,9 +220,62 @@ fun AppTextField(
     interactionSource: MutableInteractionSource? = null,
 ) {
 
-    
+    if (false) {
+        io.oxygenx.material3.ProvideMaterial3Content {
+            io.oxygenx.ui.basic.TextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = modifier.oxygenInputSemantics(isError),
+                enabled = enabled,
+                readOnly = readOnly,
+                label = label?.let { { AppText(it) } },
+                placeholder = placeholder ?: placeholderText?.let { { AppText(it) } },
+                leadingIcon = leadingIcon,
+                trailingIcon = trailingIcon,
+                prefix = prefix,
+                suffix = suffix,
+                supportingText = supportingText,
+                isError = isError,
+                keyboardOptions = keyboardOptions,
+                shape = shape,
+                colors = oxygenFieldColors(backgroundColor),
+                interactionSource = interactionSource,
 
-    
+                visualTransformation = visualTransformation,
+                keyboardActions = keyboardActions,
+                singleLine = singleLine,
+                maxLines = maxLines,
+                minLines = minLines,
+            )
+        }
+        return
+    }
+
+    if (false) {
+        AppCouiTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = modifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            backgroundColor = backgroundColor,
+            label = label,
+            placeholderText = placeholderText,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            prefix = prefix,
+            suffix = suffix,
+            visualTransformation = visualTransformation,
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            singleLine = singleLine,
+            minLines = minLines,
+            maxLines = maxLines,
+            shape = shape,
+            interactionSource = interactionSource,
+        )
+        return
+    }
     val resolvedColors = if (backgroundColor != Color.Unspecified) {
         TextFieldDefaults.colors(
             focusedContainerColor = backgroundColor,
@@ -241,7 +350,11 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = LegadoTheme.colorScheme.surface,
+        backgroundColor = if (false) {
+            Color.Unspecified
+        } else {
+            LegadoTheme.colorScheme.surface
+        },
         label = label,
         labelPosition = labelPosition,
         placeholder = placeholder,
@@ -296,14 +409,42 @@ fun AppDenseTextField(
     miuixSearchBarLabel: String = label ?: "",
     miuixOnSearch: (String) -> Unit = {},
 ) {
-    
+    val isMiuix = false
+    if (isMiuix && miuixUseSearchBarInputField) {
+        MiuixSearchBarInputField(
+            query = state.text.toString(),
+            onQueryChange = { newQuery ->
+                val current = state.text.toString()
+                if (newQuery != current) {
+                    state.edit {
+                        replace(0, length, newQuery)
+                    }
+                }
+            },
+            onSearch = miuixOnSearch,
+            expanded = false,
+            onExpandedChange = {},
+            modifier = modifier.heightIn(min = 45.dp),
+            label = miuixSearchBarLabel,
+            enabled = enabled,
+            leadingIcon = leadingIcon,
+            trailingIcon = trailingIcon,
+            interactionSource = interactionSource
+        )
+        return
+    }
 
-    val denseMinHeight = 48.dp
-    val denseBackgroundColor = backgroundColor
+    val isCoui = false
+    val denseMinHeight = if (isMiuix) 45.dp else 48.dp
+    val denseBackgroundColor = if (isMiuix && backgroundColor == Color.Unspecified) {
+        MiuixTheme.colorScheme.surfaceContainerHigh
+    } else {
+        backgroundColor
+    }
 
     AppTextField(
         state = state,
-        modifier = modifier.heightIn(min = denseMinHeight),
+        modifier = if (isCoui) modifier else modifier.heightIn(min = denseMinHeight),
         enabled = enabled,
         readOnly = readOnly,
         backgroundColor = denseBackgroundColor,
@@ -326,8 +467,9 @@ fun AppDenseTextField(
         scrollState = scrollState,
         shape = shape,
         // COUI 的紧凑稿是「52dp 最小高度 + 页面行留白」：M3 的 4/12dp 内留白会把原生卡片压扁。
-        contentPadding = PaddingValues(top = 4.dp, bottom = 4.dp, start = 12.dp, end = 12.dp),
-        interactionSource = interactionSource)
+        contentPadding = if (isCoui) null else PaddingValues(top = 4.dp, bottom = 4.dp, start = 12.dp, end = 12.dp),
+        interactionSource = interactionSource
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -363,7 +505,11 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = LegadoTheme.colorScheme.surface,
+        backgroundColor = if (false) {
+            Color.Unspecified
+        } else {
+            LegadoTheme.colorScheme.surface
+        },
         label = label,
         placeholder = placeholder,
         placeholderText = placeholderText,

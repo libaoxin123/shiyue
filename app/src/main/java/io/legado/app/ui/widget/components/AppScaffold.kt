@@ -71,7 +71,8 @@ fun AppScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = contentColorFor(MiuixTheme.colorScheme.surface),
+    contentColor: Color = if (false) io.oxygenx.theme.OxygenTheme.colorScheme.onSurface
+        else contentColorFor(MiuixTheme.colorScheme.surface),
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     alwaysDrawBehindBars: Boolean = false,
     /**
@@ -132,18 +133,25 @@ fun AppScaffold(
         // The scaffold surface sits outside this recording. Match its visible base color.
         rememberMiuixLayerBackdrop(backgroundColor = miuixSurfaceColor)
     } else null
+    val mochiTopBarGlassEnabled = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiTopBarLiquidGlass
+    val mochiScrollBlur = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiScrollEdgeBlurEnabled
-    val mochiScrollProgress = if (false) remember { mutableStateOf<() -> Float>({ 1f }) } else null
-    val mochiBackdrop = if (false) {
+    val mochiScrollProgress = if (mochiScrollBlur) remember { mutableStateOf<() -> Float>({ 1f }) } else null
+    val mochiBackdrop = if (mochiTopBarGlassEnabled) {
         rememberMochiBackdrop(backdropBaseColor)
     } else null
     val mochiRegistry = LocalMochiBackdropRegistry.current
     val mochiOwner = remember { Any() }
-    
+    if (false) {
+        DisposableEffect(mochiRegistry, mochiBackdrop) {
+            mochiRegistry?.register(mochiOwner, mochiBackdrop)
+            onDispose { mochiRegistry?.unregister(mochiOwner) }
+        }
+    }
     val contentDrawsBehindBars =
         alwaysDrawBehindBars || hazeState != null || miuixBarBlur || mochiBackdrop != null ||
-            false || couiBackdrop != null
+            mochiScrollBlur || couiBackdrop != null
 
     val containerColor = if (hasImageBg) {
         Color.Transparent
@@ -190,7 +198,7 @@ fun AppScaffold(
         },
     ) {
         Box(modifier = modifier.fillMaxSize()) {
-            if (mochiBackdrop == null && !false && couiBackdrop == null) {
+            if (mochiBackdrop == null && !mochiScrollBlur && couiBackdrop == null) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -209,7 +217,21 @@ fun AppScaffold(
                 modifier = Modifier.fillMaxSize(),
                 topBar = {
                     if (topBar != null) {
-                                                topBar()
+                        if (false) {
+                            val materials = MochiTheme.materials.let {
+                                if (mochiScrollBlur) it else it.copy(scrollEdge = null)
+                            }
+                            val barMaterials = if (mochiTopBarGlassEnabled) {
+                                materials.copy(control = MochiGlassDefaults.Regular)
+                            } else {
+                                materials.copy(bar = null, control = null)
+                            }
+                            MochiMaterialsScope(barMaterials) { topBar() }
+                        } else if (false) {
+                            CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
+                        } else {
+                            topBar()
+                        }
                     }
                 },
                 bottomBar = { bottomBar?.invoke() },
@@ -256,7 +278,7 @@ fun AppScaffold(
                                     .consumeWindowInsets(scaffoldPadding)
                             )
                     ) {
-                        if (mochiBackdrop != null || false || couiBackdrop != null) {
+                        if (mochiBackdrop != null || mochiScrollBlur || couiBackdrop != null) {
                             BackgroundImageContent(isDark = isDark, hazeState = hazeState)
                         }
                         content(
