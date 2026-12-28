@@ -1,6 +1,6 @@
-run: 52272184620
+run: 52279151741
 result: success
-time: 2026-12-28T10:13:51Z
+time: 2026-12-28T10:59:50Z
 
 ## error excerpt
 ```
@@ -38,20 +38,20 @@ time: 2026-12-28T10:13:51Z
 ```
 ## prune log
 ```
- 2 files changed, 25 deletions(-)
+PRUNE_NOOP 没有需要改动的文件
+[main d440a1e] prune(batch8a): 主题页顶栏底栏与导航区块收敛
+ 2 files changed, 17 insertions(+), 283 deletions(-)
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   f462544..c7a4803  HEAD -> main
-PRUNE_BLOCK nav-bookshelf-audio-branch: 音频书改走普通阅读
-PRUNE_BLOCK nav-onopen-audioplay: 去掉听书回调
-PRUNE_EDIT nav-audio
-PRUNE_EDIT bir-param: 去掉 onOpenAudioPlay 参数
-PRUNE_BLOCK bir-audio-branch: 去掉详情页听书跳转
-PRUNE_EDIT book-info-audio
-PRUNE_SUMMARY 改动 2 处，删除 0 文件，warnings=[]
-PRUNE_DONE 批次 7 已提交
+   625ac8f..d440a1e  HEAD -> main
+PRUNE_REWRITE top-bottom-bar: 16 行 → 2 行
+PRUNE_BLOCK nav-default-home: 删 9 行
+PRUNE_BLOCK nav-label-icons: 删 22 行
+PRUNE_EDIT nav-section: 导航 4 行 → 1 行
+PRUNE_SUMMARY 改动 2 处，warnings=[]
+PRUNE_DONE 批次 8a 已提交
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -73,7 +73,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_13-1798452490822.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_14-1798455115859.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -83,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 29s
+BUILD SUCCESSFUL in 7m 37s
 171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
