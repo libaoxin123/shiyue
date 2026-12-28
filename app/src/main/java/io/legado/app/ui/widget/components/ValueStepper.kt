@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.SmallButtonSize
 import io.legado.app.ui.widget.components.button.series.SmallOutlinedButton
@@ -91,7 +90,7 @@ private fun ValueStepButton(
     icon: ImageVector,
     contentDescription: String,
 ) {
-    if (LegadoTheme.composeEngine == ComposeEngine.Mochi) {
+    if (false) {
         MochiIconButton(
             onClick = onClick,
             enabled = enabled,

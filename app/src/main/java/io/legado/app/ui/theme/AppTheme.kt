@@ -22,12 +22,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.Density
-import com.itos.coui.menu.ProvideCouiMenuBackdrop
 import com.materialkolor.PaletteStyle
 import io.legado.app.domain.model.settings.AppUiConfiguration
 import io.legado.app.domain.model.settings.customColors
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
-import ui.feice.mochi.basic.mochiSheetBackdrop
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -101,8 +99,8 @@ private fun AppThemeActual(
     // 开启后首项
     // （AppThemeMode.Dynamic）恢复真正的系统动态取色，其余档位仍按 appTheme 正常解析。
     val useBuiltInPalette = !themeSettings.useMiuixMonet && !appShellSettings.eInkGlobalMode && (
-        composeEngine == ComposeEngine.Oxygen ||
-            composeEngine == ComposeEngine.Coui && appThemeMode == AppThemeMode.Dynamic
+        false ||
+            false && appThemeMode == AppThemeMode.Dynamic
         )
     val customPrimary = themeSettings.customPrimary
     val customNightPrimary = themeSettings.customNightPrimary

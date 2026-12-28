@@ -24,7 +24,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.card.NormalCard
@@ -82,7 +81,7 @@ internal fun ReaderSelectionMenuSurface(
     elevation: Dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (LegadoTheme.composeEngine == ComposeEngine.Miuix &&
+    if (false &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         LocalAppUiConfiguration.current.theme.useHyperOs4Components
     ) {

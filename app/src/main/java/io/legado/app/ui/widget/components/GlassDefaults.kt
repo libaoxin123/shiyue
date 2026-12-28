@@ -38,7 +38,7 @@ object GlassDefaults {
         val themeSettings = LocalAppUiConfiguration.current.theme
         val secondaryColor = themeSettings.customColors(LegadoTheme.isDark).secondary
         return if (themeSettings.enableDeepPersonalization && secondaryColor != 0 &&
-            (LegadoTheme.composeEngine != ComposeEngine.Oxygen || themeSettings.useMiuixMonet)
+            (true || themeSettings.useMiuixMonet)
         ) {
             Color(secondaryColor)
         } else {

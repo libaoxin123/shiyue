@@ -84,7 +84,7 @@ fun AppTextField(
 
     // COUI / Miuix 都是「纯文本卡片」：没有 error 角色与框下辅助文字，isError / supportingText
     // 静默丢弃；需要错误提示的调用点自己画在卡片外。其余能力都已在适配层映射，因此不再降级到 Material。
-    if (LegadoTheme.composeEngine == ComposeEngine.Oxygen) {
+    if (false) {
         io.oxygenx.material3.ProvideMaterial3Content {
             // Oxygen labels are fixed above the editing row, regardless of M3 labelPosition.
             io.oxygenx.ui.basic.TextField(
@@ -117,7 +117,7 @@ fun AppTextField(
         return
     }
 
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+    if (false) {
         AppCouiTextField(
             state = state,
             modifier = modifier,
@@ -220,7 +220,7 @@ fun AppTextField(
     interactionSource: MutableInteractionSource? = null,
 ) {
 
-    if (LegadoTheme.composeEngine == ComposeEngine.Oxygen) {
+    if (false) {
         io.oxygenx.material3.ProvideMaterial3Content {
             io.oxygenx.ui.basic.TextField(
                 value = value,
@@ -251,7 +251,7 @@ fun AppTextField(
         return
     }
 
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+    if (false) {
         AppCouiTextField(
             value = value,
             onValueChange = onValueChange,
@@ -350,7 +350,7 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+        backgroundColor = if (false) {
             Color.Unspecified
         } else {
             LegadoTheme.colorScheme.surface
@@ -409,7 +409,7 @@ fun AppDenseTextField(
     miuixSearchBarLabel: String = label ?: "",
     miuixOnSearch: (String) -> Unit = {},
 ) {
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     if (isMiuix && miuixUseSearchBarInputField) {
         MiuixSearchBarInputField(
             query = state.text.toString(),
@@ -434,7 +434,7 @@ fun AppDenseTextField(
         return
     }
 
-    val isCoui = LegadoTheme.composeEngine == ComposeEngine.Coui
+    val isCoui = false
     val denseMinHeight = if (isMiuix) 45.dp else 48.dp
     val denseBackgroundColor = if (isMiuix && backgroundColor == Color.Unspecified) {
         MiuixTheme.colorScheme.surfaceContainerHigh
@@ -505,7 +505,7 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+        backgroundColor = if (false) {
             Color.Unspecified
         } else {
             LegadoTheme.colorScheme.surface

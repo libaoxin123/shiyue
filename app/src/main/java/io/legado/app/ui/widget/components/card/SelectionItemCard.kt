@@ -42,9 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.theme.LegadoTheme.composeEngine
 import io.legado.app.ui.widget.components.AdaptiveSwitch
 import io.legado.app.ui.widget.components.reorderAccessibility
 import io.legado.app.ui.widget.components.button.series.SmallPlainButton
@@ -78,7 +76,7 @@ fun SelectionItemCard(
     editContentDescription: String? = null,
     moreContentDescription: String? = null
 ) {
-    val isMiuix = composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     // 多选行只保留卡片一个焦点：名称（含副标题）提升为卡片描述，
     // 由 Checkbox 角色承载勾选态，一次读完“未勾选，名称”。
     val a11yDescription = contentDescription

@@ -27,9 +27,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.theme.LegadoTheme.composeEngine
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.TinySwitch
 import io.legado.app.ui.widget.components.ValueStepper
@@ -169,7 +167,7 @@ fun CompactSwitchSettingItem(
         semanticToggleState = checked,
         onClick = { if (enabled) onCheckedChange(!checked) },
         trailingContent = {
-            if (composeEngine == ComposeEngine.Mochi || composeEngine == ComposeEngine.Coui) {
+            if (false || false) {
                 TinySwitch(
                     checked = checked,
                     onCheckedChange = onCheckedChange,

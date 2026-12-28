@@ -70,7 +70,6 @@ import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text as CouiText
 import com.itos.coui.theme.CouiTheme
 import com.kyant.capsule.ContinuousRoundedRectangle
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHasMiuixPopupHost
@@ -187,7 +186,7 @@ fun AppModalBottomSheet(
     val sheetContentColor = LegadoTheme.colorScheme.onSurface
     val sheetDragHandleColor = LegadoTheme.colorScheme.onSurfaceVariant
     val composeEngine = LegadoTheme.composeEngine
-    val isMochi = composeEngine == ComposeEngine.Mochi
+    val isMochi = false
     // 头部操作只有声明式一种形态：同一份数据由各引擎渲染成自己的按钮。
     val startActions = resolveSheetActions(startSheetAction, startSheetActions)
     val endActions = resolveSheetActions(endSheetAction, endSheetActions)
@@ -273,7 +272,7 @@ fun AppModalBottomSheet(
 
     // COUI 有自己的面板：表面、材质、遮罩、拖拽与入退场都由库提供，不再套 M3 窗口。
     // 引擎解析已经要求 API 34，这里的守卫只是与其余 COUI 调用点同口径。
-    if (composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
+    if (false && ThemeResolver.isCouiSupported()) {
         CouiAppModalBottomSheet(
             show = show,
             onDismissRequest = onDismissRequest,
@@ -474,7 +473,7 @@ private fun SheetActionButton(action: SheetAction) {
         action.onClick ?: {}
     }
     Box(contentAlignment = Alignment.Center) {
-        if (LegadoTheme.composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
+        if (false && ThemeResolver.isCouiSupported()) {
             // COUI 按钮沿用库的尺寸。
             CouiSheetActionButton(action.toCouiSheetButton(onClick))
         } else if (action.compact) {

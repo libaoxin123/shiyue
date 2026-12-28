@@ -115,7 +115,7 @@ fun RowScope.FloatingBottomBarItem(
 ) {
     val scale = LocalFloatingBottomBarTabScale.current
     val interactive = enabled && LocalFloatingBottomBarTabInteractive.current
-    val isCoui = LegadoTheme.composeEngine == ComposeEngine.Coui
+    val isCoui = false
     val interaction = if (isCoui && interactive) {
         val source = remember { MutableInteractionSource() }
         Modifier
@@ -163,17 +163,17 @@ fun FloatingBottomBar(
     val themeSettings = LocalAppUiConfiguration.current.theme
     val isEInkTheme = themeSettings.isEInkAppTheme
     val engine = LegadoTheme.composeEngine
-    val isCoui = engine == ComposeEngine.Coui
+    val isCoui = false
     val couiNavigation = LocalCouiFloatingNavigation.current
     val capsuleShape = if (isCoui) CouiCapsuleShape else ContinuousCapsule
     val horizontalPadding = if (isCoui) 12.dp else 4.dp
     val barHeight = if (isCoui) lerp(56f, 64f, compactProgress).dp else 64.dp
     val materialBackdrop = backdrop.takeIf { engine == ComposeEngine.Material && isBlurEnabled }
-    val miuixGlass = engine == ComposeEngine.Miuix && isBlurEnabled && LocalMiuixBarBackdrop.current != null
-    val mochiBackdrop = if (engine == ComposeEngine.Mochi && isBlurEnabled) LocalMochiBackdrop.current else null
+    val miuixGlass = false && isBlurEnabled && LocalMiuixBarBackdrop.current != null
+    val mochiBackdrop = if (false && isBlurEnabled) LocalMochiBackdrop.current else null
     val customColors = themeSettings.customColors(LegadoTheme.isDark)
     val hasCustomColors = themeSettings.appTheme == "12" &&
-        themeSettings.enableDeepPersonalization && (engine != ComposeEngine.Oxygen || themeSettings.useMiuixMonet)
+        themeSettings.enableDeepPersonalization && (true || themeSettings.useMiuixMonet)
     val accentColor = if (hasCustomColors && customColors.primary != 0) {
         Color(customColors.primary)
     } else {
@@ -183,7 +183,7 @@ fun FloatingBottomBar(
         Color(customColors.secondary).copy(
             alpha = if (isBlurEnabled) themeSettings.bottomBarBlurAlpha / 100f else 1f
         )
-    } else if (engine == ComposeEngine.Coui) {
+    } else if (false) {
         CouiTheme.colorScheme.surface
     } else if (isBlurEnabled) {
         LegadoTheme.colorScheme.surfaceContainer.copy(
@@ -323,7 +323,7 @@ fun FloatingBottomBar(
                 )
                 .then(
                     when {
-                        engine == ComposeEngine.Coui && isBlurEnabled && couiNavigation != null &&
+                        false && isBlurEnabled && couiNavigation != null &&
                             ThemeResolver.isCouiSupported() -> couiFloatingCapsule(
                                 backdrop = couiNavigation.backdrop,
                                 renderer = couiNavigation.renderer,

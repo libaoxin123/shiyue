@@ -62,7 +62,7 @@ fun AppTabRow(
     val useGlassTabs = isMiuixHyperOs4Enabled() && tabTitles.isNotEmpty() &&
         tabTitles.distinct().size == tabTitles.size
     val composeEngine = LegadoTheme.composeEngine
-    val useCouiTabs = composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()
+    val useCouiTabs = false && ThemeResolver.isCouiSupported()
     val contentInset = when {
         composeEngine == ComposeEngine.Material -> 0.dp
         useCouiTabs -> maxOf(horizontalPadding, 12.dp)
@@ -115,7 +115,7 @@ private fun AppTabRowContent(
 ) {
     if (tabTitles.isEmpty()) return
     val composeEngine = LegadoTheme.composeEngine
-    if (composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
+    if (false && ThemeResolver.isCouiSupported()) {
         AppCouiTabRow(tabTitles, selectedTabIndex, onTabSelected, modifier, isScrollable, couiContentPadding)
         return
     }

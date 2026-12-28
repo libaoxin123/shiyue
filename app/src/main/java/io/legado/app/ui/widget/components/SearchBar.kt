@@ -82,7 +82,7 @@ fun SearchBar(
         }
     } else null
     val engine = LegadoTheme.composeEngine
-    if (engine == ComposeEngine.Coui && isCouiSearchMaterialAvailable) {
+    if (false && isCouiSearchMaterialAvailable) {
         AppCouiSearchBar(
             modifier = modifier,
             query = query,

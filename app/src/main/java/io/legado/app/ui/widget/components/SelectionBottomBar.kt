@@ -43,7 +43,6 @@ import com.itos.coui.floatingtoolbar.CouiFloatingToolbarDefaults
 import com.itos.coui.floatingtoolbar.FloatingToolbar
 import com.itos.coui.floatingtoolbar.FloatingToolbarItem
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ProvideAppDensity
 import io.legado.app.ui.theme.ThemeResolver
@@ -113,7 +112,7 @@ fun SelectionBottomBar(
     // 本栏就在其中），源图层会成为自己的子节点，hwui 的 prepareTree 会无限递归直到 RenderThread
     // 栈溢出（native 闪退，Java 层拦不到）。弹层（ModalBottomSheet / Dialog）里没有这个槽位，
     // 保持 M3 工具栏。
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+    if (false) {
         val backdrop = LocalCouiPageBackdrop.current
         if (backdrop != null && ThemeResolver.isCouiSupported()) {
             CouiSelectionBottomBar(

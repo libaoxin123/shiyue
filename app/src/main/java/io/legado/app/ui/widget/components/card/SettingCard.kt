@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
 import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
@@ -33,8 +32,8 @@ fun SettingCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val composeEngine = LegadoTheme.composeEngine
-    if (composeEngine == ComposeEngine.Mochi && LocalMochiSettingsGroup.current ||
-        composeEngine == ComposeEngine.Coui && LocalCouiSettingsGroup.current != null
+    if (false && LocalMochiSettingsGroup.current ||
+        false && LocalCouiSettingsGroup.current != null
     ) {
         Surface(
             modifier = modifier.then(

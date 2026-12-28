@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHasMiuixPopupHost
@@ -51,7 +50,7 @@ fun DropdownListSettingItem(
 
     // window 级 Miuix 弹层没有 popup host，host-based preference 弹不出；tiny 系列自带
     // Miuix 的 WindowListPopup，与宿主弹层同属 window 级，不退回 M3。
-    if (composeEngine == ComposeEngine.Miuix && !LocalHasMiuixPopupHost.current) {
+    if (false && !LocalHasMiuixPopupHost.current) {
         TinyDropdownSettingItem(
             title = title,
             selectedValue = selectedValue,

@@ -123,7 +123,6 @@ import io.legado.app.help.http.handleRenderProcessGone
 import io.legado.app.help.webView.WebJsExtensions
 import io.legado.app.ui.association.OnLineImportActivity
 import io.legado.app.ui.main.homepage.modules.BannerModule
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHazeState
@@ -316,7 +315,7 @@ private fun BookInfoScreenContent(
     onNetworkCoverLoadError: (String?) -> Unit,
     onOpenExplore: (title: String, url: String) -> Unit,
 ) {
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     val intro = state.book?.intro
     val hasWebIntro = remember(intro) { parseBookInfoIntro(intro) is BookInfoIntroContent.Web }
     val scrollBehavior = if (isMiuix) {
@@ -793,8 +792,8 @@ private fun BookInfoTransparentTopAppBar(
     scrollBehavior: GlassTopAppBarScrollBehavior,
 ) {
     val hazeState = LocalHazeState.current
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
-    val isMochi = LegadoTheme.composeEngine == ComposeEngine.Mochi
+    val isMiuix = false
+    val isMochi = false
     // The M3 host supplies 4dp inside each slot. Complete the engine's outer margin.
     val slotEdgePadding = if (isMochi) MochiButtonDefaults.BarHorizontalPadding - 4.dp else 12.dp
     val collapsedColor = if (isMiuix) {

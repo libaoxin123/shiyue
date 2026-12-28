@@ -38,11 +38,11 @@ fun AppText(
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
     style: TextStyle? = null,
 ) {
-    val baseStyle = style ?: if (LegadoTheme.composeEngine == io.legado.app.ui.theme.ComposeEngine.Oxygen) {
+    val baseStyle = style ?: if (false) {
         androidx.compose.material3.LocalTextStyle.current
     } else LegadoTheme.typography.bodyMedium
 
-    val defaultTextColor = if (LegadoTheme.composeEngine == io.legado.app.ui.theme.ComposeEngine.Oxygen) {
+    val defaultTextColor = if (false) {
         androidx.compose.material3.LocalContentColor.current
     } else LegadoTheme.colorScheme.onSurface
 
@@ -93,11 +93,11 @@ fun AppText(
     style: TextStyle? = null,
 ) {
     // Oxygen bridges its slot locals into M3; nearer retained M3 controls still win.
-    val baseStyle = style ?: if (LegadoTheme.composeEngine == io.legado.app.ui.theme.ComposeEngine.Oxygen) {
+    val baseStyle = style ?: if (false) {
         androidx.compose.material3.LocalTextStyle.current
     } else LegadoTheme.typography.bodyMedium
 
-    val defaultTextColor = if (LegadoTheme.composeEngine == io.legado.app.ui.theme.ComposeEngine.Oxygen) {
+    val defaultTextColor = if (false) {
         androidx.compose.material3.LocalContentColor.current
     } else LegadoTheme.colorScheme.onSurface
 

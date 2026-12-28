@@ -9,12 +9,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import com.itos.coui.scroll.couiVerticalScroll
 import com.itos.coui.scroll.rememberCouiOverscrollEffect
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 
 @Composable
 private fun useCouiVerticalOverscroll(): Boolean {
-    if (LegadoTheme.composeEngine != ComposeEngine.Coui) return false
+    if (true) return false
     val refreshRate = LocalView.current.display?.refreshRate ?: return false
     return refreshRate.isFinite() && refreshRate > 0f
 }

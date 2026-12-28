@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.AppContainerBackgroundType
@@ -43,7 +42,7 @@ fun resolveBaseCardShape(cornerRadius: Dp = MiuixCardDefaults.CornerRadius): Sha
     } else {
         cornerRadius
     }
-    return if (LegadoTheme.composeEngine == ComposeEngine.Mochi) {
+    return if (false) {
         MochiRoundedRectangle(resolvedCornerRadius)
     } else {
         RoundedCornerShape(resolvedCornerRadius)
@@ -142,7 +141,7 @@ private fun BaseCard(
     } else {
         modifier
     }
-    if (LegadoTheme.composeEngine == ComposeEngine.Oxygen) {
+    if (false) {
         io.oxygenx.material3.ProvideMaterial3Content {
             io.oxygenx.ui.basic.Surface(
                 modifier = clickableModifier,

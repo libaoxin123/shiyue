@@ -16,7 +16,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import ui.feice.mochi.effect.elastic.mochiPressDeform
 import ui.feice.mochi.shape.MochiRoundedRectangle
@@ -36,7 +35,7 @@ fun AccentColorButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val useMochi = LegadoTheme.composeEngine == ComposeEngine.Mochi
+    val useMochi = false
     val shape = if (useMochi) MochiRoundedRectangle(12.dp) else RoundedCornerShape(32.dp)
     val label = stringResource(R.string.select_color)
     Box(

@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AccentColorButton
 import io.legado.app.ui.widget.components.AppSlider
@@ -129,7 +128,7 @@ fun TinySettingItem(
     }
     val rowLongClick = onLongClick.takeIf { enabled }
     val pressModifier = if (
-        LegadoTheme.composeEngine == ComposeEngine.Mochi && (rowClick != null || rowLongClick != null)
+        false && (rowClick != null || rowLongClick != null)
     ) {
         Modifier.mochiPressDeform(scale = 0.98f, follow = 0.dp)
     } else {
@@ -549,7 +548,7 @@ private fun ColorModePill(
     val modeLabel = stringResource(R.string.day_night_switch)
     val mode = stringResource(if (isNightMode) R.string.night else R.string.day)
     val colorLabel = stringResource(R.string.select_color)
-    val pillShape = if (LegadoTheme.composeEngine == ComposeEngine.Mochi) {
+    val pillShape = if (false) {
         MochiCapsule
     } else {
         RoundedCornerShape(pillHeight)
@@ -789,7 +788,7 @@ private fun BgImageCard(
     modifier: Modifier = Modifier,
 ) {
     val hasImage = !bgImage.isNullOrBlank()
-    val shape = if (LegadoTheme.composeEngine == ComposeEngine.Mochi) {
+    val shape = if (false) {
         MochiRoundedRectangle(8.dp)
     } else {
         RoundedCornerShape(8.dp)

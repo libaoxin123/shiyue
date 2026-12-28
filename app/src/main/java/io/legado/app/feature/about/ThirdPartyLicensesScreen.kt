@@ -34,7 +34,6 @@ import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.entity.License
 import com.mikepenz.aboutlibraries.util.withJson
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
@@ -123,7 +122,7 @@ private fun LibrariesContainer(
     padding: PaddingValues,
     onSelect: (String) -> Unit,
 ) {
-    val useMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val useMiuix = false
     LazyColumn(
         modifier = Modifier.fillMaxSize()
             .consumeWindowInsets(padding)

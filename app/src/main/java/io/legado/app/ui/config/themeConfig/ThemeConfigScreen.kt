@@ -133,11 +133,11 @@ fun ThemeConfigScreen(
             )
         ) {
             item("theme-palette") {
-                val isMiuixEngine = composeEngine == ComposeEngine.Miuix
-                val isCouiEngine = composeEngine == ComposeEngine.Coui
+                val isMiuixEngine = false
+                val isCouiEngine = false
                 // Miuix / COUI / Oxygen 未启用自定义主题色时配色由引擎内置方案决定，
                 // 不显示项目自绘色板预览卡，也不提供主题配色列表。
-                val useBuiltInPaletteEngine = isMiuixEngine || isCouiEngine || composeEngine == ComposeEngine.Oxygen
+                val useBuiltInPaletteEngine = isMiuixEngine || isCouiEngine || false
                 val isDarkTheme = LegadoTheme.isDark
 
                 val themeItems = stringArrayResource(R.array.themes_item)

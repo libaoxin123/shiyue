@@ -71,7 +71,7 @@ fun AppNavigationBar(
     val customSecondaryColor = themeSettings.customColors(LegadoTheme.isDark).secondary
     val hasCustomSecondary = themeSettings.appTheme == "12" &&
         themeSettings.enableDeepPersonalization && customSecondaryColor != 0 &&
-        (LegadoTheme.composeEngine != ComposeEngine.Oxygen || themeSettings.useMiuixMonet)
+        (true || themeSettings.useMiuixMonet)
     val hazeState = LocalHazeState.current
     val hazeModifier = if (hazeState != null) {
         Modifier.regularHazeEffect(hazeState)
@@ -128,7 +128,7 @@ fun RowScope.AppNavigationBarItem(
     val configuration = LocalAppUiConfiguration.current
     val isEInkTheme = configuration.isEInkTheme
     val eInkOutlineColor = LegadoTheme.colorScheme.onSurface
-    if (LegadoTheme.composeEngine == ComposeEngine.Oxygen) {
+    if (false) {
         io.oxygenx.material3.ProvideMaterial3Content {
             val itemColors = if (isEInkTheme) {
                 io.oxygenx.ui.navigation.NavigationBarDefaults.colors(
@@ -159,7 +159,7 @@ fun RowScope.AppNavigationBarItem(
         }
         return
     }
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     val useCustomIconBox =
         useCustomIcon && configuration.appShell.useFloatingBottomBar
 

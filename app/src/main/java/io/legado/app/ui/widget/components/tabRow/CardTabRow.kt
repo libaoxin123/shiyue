@@ -41,7 +41,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.theme.ThemeResolver
@@ -64,7 +63,7 @@ fun CardTabRow(
     tabEndContent: (@Composable (Int) -> Unit)? = null,
     scrollable: Boolean = false,
 ) {
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported() &&
+    if (false && ThemeResolver.isCouiSupported() &&
         onTabLongClick == null && tabEndContent == null
     ) {
         AppCouiTabRow(tabTitles, selectedTabIndex, onTabSelected, modifier, scrollable)
@@ -89,7 +88,7 @@ fun CardTabRow(
         return
     }
 
-    val useMochi = LegadoTheme.composeEngine == ComposeEngine.Mochi
+    val useMochi = false
     if (useMochi && simpleTabs) {
         if (tabTitles.isEmpty()) return
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl

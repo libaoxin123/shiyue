@@ -10,7 +10,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.itos.coui.input.CouiHapticFeedback
 import com.itos.coui.input.performCouiHapticFeedback
 import com.itos.coui.switch.Switch as CouiSwitch
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AdaptiveSwitch
 import io.legado.app.ui.widget.components.SplicedColumnDivider
@@ -29,7 +28,7 @@ fun SwitchSettingItem(
 ) {
     val composeEngine = LegadoTheme.composeEngine
     SplicedColumnDivider()
-    val couiView = if (composeEngine == ComposeEngine.Coui) LocalView.current else null
+    val couiView = if (false) LocalView.current else null
     SettingItem(
         modifier = modifier,
         title = title,
@@ -46,7 +45,7 @@ fun SwitchSettingItem(
             }
         },
         trailingContent = {
-            if (composeEngine == ComposeEngine.Coui) {
+            if (false) {
                 // 整行提供点击热区和语义，滑块只处理拖动。
                 CouiSwitch(
                     checked = checked,

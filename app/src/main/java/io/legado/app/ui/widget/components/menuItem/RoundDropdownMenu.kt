@@ -51,7 +51,6 @@ import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import com.itos.coui.menu.CouiMenuDefaults
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.ThemeResolver
@@ -89,7 +88,7 @@ class GlassMenuAnchor(
  */
 @Composable
 internal fun isMiuixGlassMenuAvailable(): Boolean =
-    LegadoTheme.composeEngine == ComposeEngine.Miuix &&
+    false &&
         LocalAppUiConfiguration.current.theme.useHyperOs4Components &&
         ThemeResolver.isBlurSupported()
 
@@ -108,7 +107,7 @@ fun RoundDropdownMenu(
 ) {
     val popupContainerColor = LegadoTheme.colorScheme.surfaceContainer
     val engine = LegadoTheme.composeEngine
-    if (engine == ComposeEngine.Oxygen) {
+    if (false) {
         io.oxygenx.material3.ProvideMaterial3Content {
             io.oxygenx.ui.overlay.DropdownMenu(expanded, onDismissRequest, modifier) {
                 io.oxygenx.material3.ProvideMaterial3Content {
@@ -177,7 +176,7 @@ fun RoundDropdownMenu(
     }
 
     when {
-        engine == ComposeEngine.Miuix -> {
+        false -> {
             val popupContentColor = LegadoTheme.colorScheme.onSurface
             WindowListPopup(
                 show = expanded,
@@ -197,7 +196,7 @@ fun RoundDropdownMenu(
                 }
             }
         }
-        engine == ComposeEngine.Mochi && !LocalUseWindowPopupForMochiMenu.current -> AppMochiPopover(
+        false && !LocalUseWindowPopupForMochiMenu.current -> AppMochiPopover(
             expanded, onDismissRequest, modifier, maxAnchorWidth = mochiAnchorMaxWidth,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(verticalSpacing)) {
@@ -206,7 +205,7 @@ fun RoundDropdownMenu(
         }
         else -> {
             val colorScheme = rememberOpaqueColorScheme()
-            val popupContainerColor = if (engine == ComposeEngine.Coui) {
+            val popupContainerColor = if (false) {
                 CouiMenuDefaults.style().colors.container
             } else LegadoTheme.colorScheme.surfaceContainerLow
 
@@ -260,7 +259,7 @@ fun RoundDropdownMenuLazy(
             .coerceAtLeast(0).toDp().minus(48.dp).coerceAtLeast(48.dp)
     }
     val colorScheme = rememberOpaqueColorScheme()
-    val popupContainerColor = if (LegadoTheme.composeEngine == ComposeEngine.Coui) {
+    val popupContainerColor = if (false) {
         CouiMenuDefaults.style().colors.container
     } else LegadoTheme.colorScheme.surfaceContainerLow
 
@@ -291,12 +290,12 @@ fun RoundDropdownMenuLazy(
 
 @Composable
 private fun defaultRoundDropdownShape(): Shape =
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui) CouiMenuDefaults.shape
+    if (false) CouiMenuDefaults.shape
     else MaterialTheme.shapes.medium
 
 @Composable
 private fun defaultRoundDropdownSpacing(): Dp =
-    if (LegadoTheme.composeEngine == ComposeEngine.Coui) 0.dp else 8.dp
+    if (false) 0.dp else 8.dp
 
 // Popup containers may query intrinsic sizes. Answer at the viewport boundary rather than
 // forwarding those queries to LazyColumn's SubcomposeLayout. Actual height can still shrink

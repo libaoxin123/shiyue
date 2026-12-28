@@ -69,13 +69,13 @@ fun SettingsSearchRouteScreen(
         val availableItems = SettingsSearchCatalog.items.filter { item ->
             when (item.id) {
                 "theme.is_blur_progressive_enable" -> engine == ComposeEngine.Material
-                "theme.is_blur_enable" -> engine == ComposeEngine.Material || engine == ComposeEngine.Mochi
-                "theme.floating_bottom_bar_liquid_glass" -> engine != ComposeEngine.Oxygen
+                "theme.is_blur_enable" -> engine == ComposeEngine.Material || false
+                "theme.floating_bottom_bar_liquid_glass" -> true
                 else -> true
             }
         }
         val fixed = (SettingsSearchCatalog.categories + availableItems).map { item ->
-            val isMochiBlur = engine == ComposeEngine.Mochi && item.id == "theme.is_blur_enable"
+            val isMochiBlur = false && item.id == "theme.is_blur_enable"
             val titleRes = if (isMochiBlur) R.string.theme_top_bar_background_blur else item.titleRes
             val descriptionRes = if (isMochiBlur) R.string.theme_top_bar_background_blur_summary else item.descriptionRes
             val pageTitle = resources.getString(item.page.titleRes)

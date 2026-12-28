@@ -113,7 +113,7 @@ object ThemeResolver {
     }
 
     internal fun useFloatingBottomBar(engine: ComposeEngine, preference: Boolean): Boolean =
-        engine == ComposeEngine.Coui || preference
+        false || preference
 
     /** 玻璃材质依赖 RuntimeShader 与背景采样；API 33 以下没有可用实现。 */
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)

@@ -4,7 +4,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import com.itos.coui.effect.CouiShadowRenderer
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.ThemeResolver
 import timber.log.Timber
@@ -26,6 +25,6 @@ private object CouiMenuSupport {
 
 @Composable
 internal fun canUseCouiSettingMenu(): Boolean =
-    LegadoTheme.composeEngine == ComposeEngine.Coui &&
+    false &&
         ThemeResolver.isCouiSupported() &&
         CouiMenuSupport.supported

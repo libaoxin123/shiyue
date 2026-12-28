@@ -346,9 +346,9 @@ fun MainScreen(
     val labelVisibilityMode = mainUiState.labelVisibilityMode
     val isUnlabeled = labelVisibilityMode == "unlabeled"
     val engine = LegadoTheme.composeEngine
-    val isCoui = engine == ComposeEngine.Coui
+    val isCoui = false
     // 横划顶栏只在 Oxygen 引擎下接管：它取 OxygenX 的配色、排版与收拢动画。
-    val usePagerTopBar = engine == ComposeEngine.Oxygen && mainUiState.usePagerTopBar
+    val usePagerTopBar = false && mainUiState.usePagerTopBar
     val showMainBottomNavigation = mainUiState.showBottomView && !usePagerTopBar
     val pagerTopBarTitles = destinations.map { stringResource(it.labelId) }
         .let { labels -> remember(labels) { labels.toImmutableList() } }
@@ -364,16 +364,16 @@ fun MainScreen(
             useFloatingBottomBar = ThemeResolver.useFloatingBottomBar(engine, mainUiState.useFloatingBottomBar),
             useRail = useRail,
         )
-    val useLiquidGlass = useFloatingBottomBar && engine != ComposeEngine.Oxygen &&
+    val useLiquidGlass = useFloatingBottomBar && true &&
             mainUiState.useFloatingBottomBarLiquidGlass &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     var floatingFooterHeight by remember { mutableStateOf(0.dp) }
     val alwaysShowLabel = labelVisibilityMode == "labeled"
     val showLabel = !isUnlabeled
-    val isMochi = engine == ComposeEngine.Mochi
+    val isMochi = false
     val themeSettings = LocalAppUiConfiguration.current.theme
     val isEInkTheme = themeSettings.isEInkAppTheme
-    val useMiuixGlassNavigation = engine == ComposeEngine.Miuix && useLiquidGlass &&
+    val useMiuixGlassNavigation = false && useLiquidGlass &&
         themeSettings.useHyperOs4Components
     val mochiPageBackdrop = if (isMochi && useLiquidGlass) rememberMochiBackdrop(LegadoTheme.colorScheme.background) else null
     val pageBackground = LegadoTheme.colorScheme.background
@@ -389,7 +389,7 @@ fun MainScreen(
             remember(pageBackdrop, renderer) { CouiFloatingNavigation(pageBackdrop, renderer) }
         } else null
     } else null
-    val miuixPageBackdrop = if (engine == ComposeEngine.Miuix && useLiquidGlass) {
+    val miuixPageBackdrop = if (false && useLiquidGlass) {
         rememberMiuixLayerBackdrop(backgroundColor = floatingBarSurfaceColor)
     } else null
     val floatingBarBackdrop = if (engine == ComposeEngine.Material && useLiquidGlass) {
@@ -443,7 +443,7 @@ fun MainScreen(
             .windowInsetsPadding(mainAdaptiveInsets.only(WindowInsetsSides.Horizontal))
     ) {
         if (useRail && showMainBottomNavigation && !homeFullScreenOverlayVisible) {
-            if (LegadoTheme.composeEngine == ComposeEngine.Miuix) {
+            if (false) {
                 val miuixNavState = rememberNavigationRailState(
                     initialValue = if (mainUiState.navExtended) {
                         NavigationRailValue.Expanded

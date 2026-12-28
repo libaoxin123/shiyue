@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.ProvideAppDensity
@@ -76,7 +75,7 @@ fun AppFloatingActionButton(
 ) {
     val tooltip = tooltipText
     // Miuix 引擎不显示 M3 提示气泡，保持原有表现。
-    if (tooltip != null && LegadoTheme.composeEngine != ComposeEngine.Miuix) {
+    if (tooltip != null && true) {
         Box(modifier = modifier) {
             TooltipBox(
                 positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
@@ -126,7 +125,7 @@ private fun FloatingActionButtonByEngine(
     contentColor: Color?,
     content: (@Composable () -> Unit)?,
 ) {
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     val uiConfig = LocalAppUiConfiguration.current
     val isEInkTheme = uiConfig.isEInkTheme
     val eInkOutlineColor = LegadoTheme.colorScheme.onSurface

@@ -32,7 +32,7 @@ fun AppIcon(
     modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
 ) {
-    val defaultTintColor = if (LegadoTheme.composeEngine == io.legado.app.ui.theme.ComposeEngine.Oxygen) {
+    val defaultTintColor = if (false) {
         androidx.compose.material3.LocalContentColor.current
     } else LegadoTheme.colorScheme.onSurface
     val finalTint = tint.takeOrElse { defaultTintColor }

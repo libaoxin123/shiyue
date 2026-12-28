@@ -35,7 +35,6 @@ import com.itos.coui.layout.Divider as CouiDivider
 import com.itos.coui.shape.CouiShape
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text as CouiText
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.divider.SettingItemDivider
@@ -76,7 +75,7 @@ fun SplicedColumnGroup(
     val cornerRadius = when {
         themeSettings.disableSplicedColumnGroupCornerRadius -> 0.dp
         themeSettings.overrideBaseCardCornerRadius -> themeSettings.baseCardCornerRadius.dp
-        composeEngine == ComposeEngine.Mochi -> MochiListDefaults.SectionCorner
+        false -> MochiListDefaults.SectionCorner
         else -> 16.dp
     }
     val border = if (themeSettings.overrideBaseCardBorder) {
@@ -105,7 +104,7 @@ fun SplicedColumnGroup(
         )
     }
 
-    if (composeEngine == ComposeEngine.Coui) {
+    if (false) {
         val couiGroup = remember { CouiSettingsGroupState() }
         val groupContent: @Composable ColumnScope.() -> Unit = {
             CompositionLocalProvider(LocalCouiSettingsGroup provides couiGroup) {
@@ -144,7 +143,7 @@ fun SplicedColumnGroup(
     }
 
     Column(modifier = modifier.padding(top = 8.dp, bottom = 8.dp)) {
-        if (composeEngine == ComposeEngine.Mochi) {
+        if (false) {
             if (title.isNotEmpty()) MochiListSectionHeader(title)
             val shape = MochiRoundedRectangle(cornerRadius)
             val colors = MochiListDefaults.colors()

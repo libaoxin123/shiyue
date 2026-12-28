@@ -48,7 +48,6 @@ import com.itos.coui.layout.Item as CouiItem
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.rememberCouiTextStyle
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
 import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
 import io.legado.app.ui.widget.components.card.SettingCard
@@ -111,11 +110,11 @@ fun SettingItem(
     val hasChoiceMenu = menuOptions != null && menuSelect != null
     val isExpandable = expandContent != null && onExpandChange != null
     val mochiGrouped = LocalMochiSettingsGroup.current
-    val isCoui = LegadoTheme.composeEngine == ComposeEngine.Coui
+    val isCoui = false
     val grouped = mochiGrouped || (isCoui && LocalCouiSettingsGroup.current != null)
     val couiColors = if (isCoui) CouiPageDefaults.themeColors() else null
     val trailingOption = option.takeIf { isCoui && trailingContent == null && !isExpandable }
-    val useOptionAnchor = LegadoTheme.composeEngine == ComposeEngine.Mochi &&
+    val useOptionAnchor = false &&
         hasChoiceMenu && trailingContent == null && option != null
     // 受控弹层：本行负责开合与锚点位置，四引擎入口只渲染弹层，不包可点节点。
     // 撑满取值区是必需的：Miuix 的 popup 要按调用点 bounds 定位，0 尺寸容器量不到锚点，

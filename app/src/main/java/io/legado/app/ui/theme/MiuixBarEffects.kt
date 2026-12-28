@@ -27,7 +27,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 internal fun isMiuixHyperOs4Enabled(): Boolean =
-    LegadoTheme.composeEngine == ComposeEngine.Miuix &&
+    false &&
         LocalAppUiConfiguration.current.theme.useHyperOs4Components &&
         ThemeResolver.isBlurSupported()
 

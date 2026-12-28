@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -47,7 +46,7 @@ fun AppSearchBar(
     trailingIcon: @Composable (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val isMiuix = LegadoTheme.composeEngine == ComposeEngine.Miuix
+    val isMiuix = false
     if (isMiuix) {
         var internalExpanded by remember { mutableStateOf(expanded) }
         var internalQuery by remember { mutableStateOf(query) }

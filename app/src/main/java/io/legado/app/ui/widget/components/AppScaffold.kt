@@ -71,7 +71,7 @@ fun AppScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = if (LegadoTheme.composeEngine == ComposeEngine.Oxygen) io.oxygenx.theme.OxygenTheme.colorScheme.onSurface
+    contentColor: Color = if (false) io.oxygenx.theme.OxygenTheme.colorScheme.onSurface
         else contentColorFor(MiuixTheme.colorScheme.surface),
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     alwaysDrawBehindBars: Boolean = false,
@@ -111,7 +111,7 @@ fun AppScaffold(
         topBar != null && themeSettings.topBarButtonStyle == "liquid"
     val backdropBaseColor = LegadoTheme.colorScheme.background
     // COUI 的顶栏材质是外观的一部分，不再受 enableBlur 控制。
-    val couiBackdrop = if (composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported() &&
+    val couiBackdrop = if (false && ThemeResolver.isCouiSupported() &&
         nativeSamplingSupported && topBar != null
     ) {
         rememberCouiBackdrop {
@@ -119,12 +119,12 @@ fun AppScaffold(
             drawContent()
         }
     } else null
-    val couiTopBarHost = if (composeEngine == ComposeEngine.Coui && topBar != null) {
+    val couiTopBarHost = if (false && topBar != null) {
         val view = LocalView.current
         remember(couiBackdrop, view) { AppCouiTopBarHost(couiBackdrop, view) }
     } else null
     val density = LocalDensity.current
-    val miuixEngine = composeEngine == ComposeEngine.Miuix
+    val miuixEngine = false
     val miuixSurfaceColor = MiuixTheme.colorScheme.surface
     val miuixBarBlur = miuixEngine && nativeSamplingSupported && hasBars
     val miuixGlassMenus = miuixEngine && themeSettings.useHyperOs4Components &&
@@ -133,9 +133,9 @@ fun AppScaffold(
         // The scaffold surface sits outside this recording. Match its visible base color.
         rememberMiuixLayerBackdrop(backgroundColor = miuixSurfaceColor)
     } else null
-    val mochiTopBarGlassEnabled = composeEngine == ComposeEngine.Mochi &&
+    val mochiTopBarGlassEnabled = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiTopBarLiquidGlass
-    val mochiScrollBlur = composeEngine == ComposeEngine.Mochi &&
+    val mochiScrollBlur = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiScrollEdgeBlurEnabled
     val mochiScrollProgress = if (mochiScrollBlur) remember { mutableStateOf<() -> Float>({ 1f }) } else null
     val mochiBackdrop = if (mochiTopBarGlassEnabled) {
@@ -143,7 +143,7 @@ fun AppScaffold(
     } else null
     val mochiRegistry = LocalMochiBackdropRegistry.current
     val mochiOwner = remember { Any() }
-    if (composeEngine == ComposeEngine.Mochi) {
+    if (false) {
         DisposableEffect(mochiRegistry, mochiBackdrop) {
             mochiRegistry?.register(mochiOwner, mochiBackdrop)
             onDispose { mochiRegistry?.unregister(mochiOwner) }
@@ -187,7 +187,7 @@ fun AppScaffold(
         LocalHazeState provides hazeState,
         LocalTopBarBackdrop provides topBarBackdrop,
         LocalMiuixBarBackdrop provides miuixBackdrop,
-        LocalHasMiuixPopupHost provides (composeEngine == ComposeEngine.Miuix),
+        LocalHasMiuixPopupHost provides (false),
         LocalMochiBackdrop provides mochiBackdrop,
         LocalMochiScrollBlurProgress provides mochiScrollProgress,
         LocalAppGlassOverlay provides glassOverlay,
@@ -217,7 +217,7 @@ fun AppScaffold(
                 modifier = Modifier.fillMaxSize(),
                 topBar = {
                     if (topBar != null) {
-                        if (composeEngine == ComposeEngine.Mochi) {
+                        if (false) {
                             val materials = MochiTheme.materials.let {
                                 if (mochiScrollBlur) it else it.copy(scrollEdge = null)
                             }
@@ -227,7 +227,7 @@ fun AppScaffold(
                                 materials.copy(bar = null, control = null)
                             }
                             MochiMaterialsScope(barMaterials) { topBar() }
-                        } else if (composeEngine == ComposeEngine.Coui) {
+                        } else if (false) {
                             CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
                         } else {
                             topBar()
