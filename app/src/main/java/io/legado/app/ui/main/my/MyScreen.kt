@@ -229,11 +229,6 @@ fun MyScreen(
                 title = stringResource(R.string.other)
             ) {
                 ClickableSettingItem(
-                    title = stringResource(R.string.ai_chat),
-                    imageVector = AppIcons.leadingOrNull(Icons.Default.AutoAwesome),
-                    onClick = onNavigateToChat
-                )
-                ClickableSettingItem(
                     title = stringResource(R.string.setting),
                     imageVector = AppIcons.leadingOrNull(Icons.Default.Settings),
                     onClick = {
