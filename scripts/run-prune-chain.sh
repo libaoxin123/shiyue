@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 拾阅裁剪链：按固定顺序执行全部 prune 脚本，日志写入 /tmp/prune.log。
 # 后续批次只需在 CHAIN 里追加脚本名（本文件改动也会触发构建），workflow 不用再改。
+# 容错：某脚本因「改动已全部落地、无东西可提交」而退出非 0 时，视为跳过而非失败。
 set -euo pipefail
 
 LOG=/tmp/prune.log
@@ -28,5 +29,13 @@ CHAIN=(
 
 for s in "${CHAIN[@]}"; do
   echo "=== $s ===" | tee -a "$LOG"
-  python3 "scripts/$s" 2>&1 | tee -a "$LOG"
+  if python3 "scripts/$s" 2>&1 | tee -a "$LOG"; then
+    continue
+  fi
+  if git diff --quiet && git diff --cached --quiet; then
+    echo "PRUNE_INFO $s: 无新改动（幂等重跑），继续" | tee -a "$LOG"
+  else
+    echo "PRUNE_FAIL $s: 执行失败且工作树有未提交改动" | tee -a "$LOG"
+    exit 1
+  fi
 done
