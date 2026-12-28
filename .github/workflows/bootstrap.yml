@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-engine-9a
+      SHIYUE_REV: prune-engine-9b
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -103,10 +103,15 @@ jobs:
           set -o pipefail
           python3 scripts/prune-batch8a.py 2>&1 | tee -a /tmp/prune.log
 
-      - name: 裁剪批次 9a：UI 引擎归一（主题层）
+      - name: 裁剪批次 9a：UI 引擎归一（主题壳层）
         run: |
           set -o pipefail
           python3 scripts/prune-batch9a.py 2>&1 | tee -a /tmp/prune.log
+
+      - name: 裁剪批次 9b：回滚 9a 误删的主题文件
+        run: |
+          set -o pipefail
+          python3 scripts/prune-batch9b.py 2>&1 | tee -a /tmp/prune.log
 
       - name: 清理空 Koin 注册块
         run: |
