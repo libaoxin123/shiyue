@@ -1,6 +1,6 @@
-run: 52215043320
+run: 52218233521
 result: success
-time: 2026-12-28T03:22:01Z
+time: 2026-12-28T03:46:30Z
 
 ## error excerpt
 ```
@@ -19,7 +19,7 @@ w: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/web/Kt
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798427711200.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798429219945.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -29,7 +29,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 41s
-171 actionable tasks: 107 executed, 64 from cache
+BUILD SUCCESSFUL in 6m 4s
+171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
