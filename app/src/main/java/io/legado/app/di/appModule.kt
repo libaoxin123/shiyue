@@ -656,21 +656,6 @@ val appModule = module {
     viewModelOf(::BackupConfigViewModel)
     viewModelOf(::LabConfigViewModel)
     viewModelOf(::TranslationConfigViewModel)
-    viewModel { (providerId: String?) ->
-        AiProviderEditViewModel(
-            initialProviderId = providerId,
-            aiProfileGateway = get(),
-            aiTextGateway = get()
-        )
-    }
-    viewModel { (providerId: String?, modelProfileId: String?) ->
-        AiModelEditViewModel(
-            initialProviderId = providerId,
-            initialModelProfileId = modelProfileId,
-            aiProfileGateway = get(),
-            aiTextGateway = get()
-        )
-    }
     viewModelOf(::TocViewModel)
     viewModelOf(::ImportBookViewModel)
     viewModelOf(::RemoteBookViewModel)
