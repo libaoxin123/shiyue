@@ -214,7 +214,6 @@ internal val DEFAULT_ENABLED_READ_BUTTON_IDS = setOf(
     "search",
     "auto_page",
     "catalog",
-    "read_aloud",
     "setting",
 )
 
