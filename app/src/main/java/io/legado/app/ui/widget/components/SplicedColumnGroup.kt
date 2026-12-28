@@ -15,10 +15,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,7 +38,6 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.divider.SettingItemDivider
 import io.legado.app.ui.widget.components.title.AdaptiveTitle
-import top.yukonga.miuix.kmp.basic.Card as MiuixCard
 import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListDefaults
 import ui.feice.mochi.list.MochiListSectionHeader
@@ -179,53 +176,23 @@ fun SplicedColumnGroup(
         }
 
         CompositionLocalProvider(LocalSplicedColumnGroupState provides groupState) {
-            when (composeEngine) {
-                ComposeEngine.Miuix -> {
-                    MiuixCard(
-                        modifier = Modifier.then(
-                            border?.let { Modifier.border(it, RoundedCornerShape(cornerRadius)) }
-                                ?: Modifier
-                        ),
-                        cornerRadius = cornerRadius,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .animateContentSize()
-                                .clip(RoundedCornerShape(cornerRadius))
-                        ) {
-                            Spacer(
-                                modifier = Modifier
-                                    .matchParentSize()
-                                    .appContainerBackground(AppContainerBackgroundType.Large)
-                            )
-                            Column(modifier = Modifier.fillMaxWidth()) {
-                                currentIndex[0] = 0
-                                items()
-                            }
-                        }
-                    }
-                }
-                ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .animateContentSize()
-                            .clip(RoundedCornerShape(cornerRadius))
-                    ) {
-                        Spacer(
-                            modifier = Modifier
-                                .matchParentSize()
-                                .appContainerBackground(AppContainerBackgroundType.Large)
-                        )
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            currentIndex[0] = 0
-                            items()
-                        }
-                    }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize()
+                    .clip(RoundedCornerShape(cornerRadius))
+            ) {
+                Spacer(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .appContainerBackground(AppContainerBackgroundType.Large)
+                )
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    currentIndex[0] = 0
+                    items()
                 }
             }
         }

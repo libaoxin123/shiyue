@@ -8,8 +8,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.legado.app.ui.theme.ComposeEngine
-import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.menuItem.GlassMenuAnchor
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenu
 import io.legado.app.ui.widget.components.mochi.AppMochiPopover
@@ -45,44 +43,20 @@ fun AppAnchoredPanel(
         ExternalTriggerPanel(expanded, onExpandedChange, modifier, glassAnchor, trigger, content)
         return
     }
-    when (LegadoTheme.composeEngine) {
-        ComposeEngine.Mochi -> {
-            val scope = remember(onExpandedChange) {
-                AppMenuTriggerScopeImpl(Modifier) { onExpandedChange(true) }
-            }
-            // 与 CouiChoice / CouiActions 同构：入口包唯一可点节点，面板只拿锚点
-            Box(modifier) {
-                Box(
-                    scope.modifier.clickable { scope.open() },
-                ) { scope.trigger() }
-                AppMochiPopover(
-                    expanded = expanded,
-                    onDismissRequest = { onExpandedChange(false) },
-                    width = width,
-                ) {
-                    val dismiss = LocalMochiDismiss.current
-                    content(dismiss)
-                }
-            }
-        }
-
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Coui, ComposeEngine.Miuix -> {
-            val scope = remember(onExpandedChange) {
-                AppMenuTriggerScopeImpl(Modifier) { onExpandedChange(true) }
-            }
-            Box {
-                Box(
-                    scope.modifier.clickable { onExpandedChange(true) },
-                ) { scope.trigger() }
-                RoundDropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { onExpandedChange(false) },
-                    modifier = modifier,
-                    glassAnchor = glassAnchor,
-                    content = content,
-                )
-            }
-        }
+    val scope = remember(onExpandedChange) {
+        AppMenuTriggerScopeImpl(Modifier) { onExpandedChange(true) }
+    }
+    Box {
+        Box(
+            scope.modifier.clickable { onExpandedChange(true) },
+        ) { scope.trigger() }
+        RoundDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { onExpandedChange(false) },
+            modifier = modifier,
+            glassAnchor = glassAnchor,
+            content = content,
+        )
     }
 }
 

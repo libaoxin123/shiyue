@@ -19,10 +19,8 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
@@ -54,7 +52,6 @@ import io.legado.app.ui.widget.components.menu.AppAnchoredPanel
 import io.legado.app.ui.widget.components.text.AppText
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
-import top.yukonga.miuix.kmp.basic.BasicComponent
 
 @Composable
 fun SelectionItemCard(
@@ -193,63 +190,32 @@ fun SelectionItemCardContent(
                 }
             }
         }
-
-        when (composeEngine) {
-            ComposeEngine.Miuix -> {
-                BasicComponent(
-                    // 多选模式下卡片根已承载名称与勾选态；内部容器自带合并边界会把
-                    // 标题文本拆成第二个焦点，这里整块清空。
-                    modifier = Modifier.weight(1f)
-                        .then(if (inSelectionMode) Modifier.clearAndSetSemantics { } else Modifier)
-                ) {
-                    AppText(
-                        text = title,
-                        style = LegadoTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    when {
-                        supportingContent != null -> supportingContent()
-                        !subtitle.isNullOrBlank() -> {
-                            AppText(
-                                text = subtitle,
-                                style = LegadoTheme.typography.bodySmall,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+        ListItem(
+            // 同上：多选模式下清空内部容器语义，避免标题文本成为第二个焦点。
+            modifier = Modifier.weight(1f)
+                .then(if (inSelectionMode) Modifier.clearAndSetSemantics { } else Modifier),
+            supportingContent = when {
+                supportingContent != null -> supportingContent
+                !subtitle.isNullOrBlank() -> {
+                    {
+                        AppText(
+                            text = subtitle,
+                            style = LegadoTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
-            }
-            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-                ListItem(
-                    // 同上：多选模式下清空内部容器语义，避免标题文本成为第二个焦点。
-                    modifier = Modifier.weight(1f)
-                        .then(if (inSelectionMode) Modifier.clearAndSetSemantics { } else Modifier),
-                    supportingContent = when {
-                        supportingContent != null -> supportingContent
-                        !subtitle.isNullOrBlank() -> {
-                            {
-                                AppText(
-                                    text = subtitle,
-                                    style = LegadoTheme.typography.bodySmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                        else -> null
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-                ) {
-                    AppText(
-                        text = title,
-                        style = LegadoTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
+                else -> null
+            },
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+        ) {
+            AppText(
+                text = title,
+                style = LegadoTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
 
         Row(
