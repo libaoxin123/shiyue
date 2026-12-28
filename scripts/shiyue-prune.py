@@ -2,12 +2,13 @@
 """拾阅裁剪补丁：确定性、可反复执行。
 
 流程：
-1. 把「受管文件」从上游基线 commit 重新拉取（/tmp 缓存），保证每次从干净状态重放；
-2. 按 OPS 逐条删除调用块：从 start_token 起的调用（含尾随 lambda）区块，
-   块内容必须包含 must_contain 才算命中；start_token 前不能紧贴字母/数字/下划线；
+1. 受管文件先从上游基线 commit 还原（/tmp 缓存），保证每轮从干净状态重放；
+2. 按 OPS 逐条删除「行首调用块」：
+   - start_token 前只能是空白（防止误命中 `fun Setting(`、`SearchableSetting(` 这类声明或子串）；
+   - start_token 后必须紧跟 `(`；
+   - 括号配对找调用尾，若紧跟 `{ ... }` 尾随 lambda 则一并吃掉；
+   - 块内容必须包含 must_contain；
 3. 有 diff 则在 CI 内提交回 main。
-
-用法：仓库根目录 `python3 scripts/shiyue-prune.py`
 """
 import pathlib
 import subprocess
@@ -62,8 +63,9 @@ def block_span(text: str, start_token: str, must_contain: str):
         idx = text.find(start_token, search_from)
         if idx == -1:
             return None
-        before = text[idx - 1] if idx > 0 else ""
-        if before and (before.isalnum() or before == "_" or before == "."):
+        # 行首校验：只允许前面是空白
+        line_start = text.rfind("\n", 0, idx) + 1
+        if text[line_start:idx].strip() != "":
             search_from = idx + 1
             continue
         open_idx = idx + len(start_token)

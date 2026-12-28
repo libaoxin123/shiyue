@@ -1,2 +1,2 @@
 # 拾阅 CI 触发哨兵：改这里的版本号即可让 bootstrap 重新跑一轮
-r3-restore-and-replay
+r4-line-start-only
