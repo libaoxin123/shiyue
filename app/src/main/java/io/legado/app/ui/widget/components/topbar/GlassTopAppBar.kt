@@ -36,48 +36,6 @@ fun GlassTopAppBar(
 ) {
     val hazeState = LocalHazeState.current
     val composeEngine = LegadoTheme.composeEngine
-    if (composeEngine == ComposeEngine.Oxygen) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            io.oxygenx.ui.navigation.TopAppBar(
-                title = { io.legado.app.ui.widget.components.text.AppText(title) },
-                modifier = modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets),
-                navigationIcon = navigationIcon,
-                actions = actions,
-            )
-        }
-        return
-    }
-    if (composeEngine == ComposeEngine.Coui) {
-        AppCouiTopBar(title, modifier, navigationIcon ?: {}, actions)
-        return
-    }
-    if (composeEngine == ComposeEngine.Mochi) {
-        AppMochiTitleBar(title, modifier, navigationIcon = navigationIcon ?: {}, actions = actions)
-        return
-    }
-    if (composeEngine == ComposeEngine.Miuix) {
-        val contentModifier = Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)
-        MiuixNativeTopBar(
-            title = title,
-            modifier = modifier,
-            contentModifier = contentModifier,
-            navigationIcon = navigationIcon ?: {},
-            actions = actions,
-        ) {
-            MiuixBlurredTopBar(modifier.background(GlassTopAppBarDefaults.getMiuixAppBarColor())) {
-                MiuixTopAppBar(
-                    modifier = contentModifier,
-                    title = title,
-                    navigationIcon = navigationIcon ?: {},
-                    actions = actions,
-                    color = Color.Transparent,
-                    defaultWindowInsetsPadding = false,
-                )
-            }
-        }
-        return
-    }
-
     val background = modifier.background(color = GlassTopAppBarDefaults.containerColor())
     val finalModifier = hazeState?.let { background.responsiveHazeEffect(state = it) } ?: background
 

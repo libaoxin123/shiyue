@@ -62,85 +62,7 @@ fun GlassMediumFlexibleTopAppBar(
     val hazeState = LocalHazeState.current
     val themeSettings = LocalAppUiConfiguration.current.theme
     val composeEngine = LegadoTheme.composeEngine
-    if (composeEngine == ComposeEngine.Oxygen) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            Column(modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)) {
-                val label: @Composable () -> Unit = { io.legado.app.ui.widget.components.text.AppText(title) }
-                val secondary: (@Composable () -> Unit)? = subtitle?.takeIf(String::isNotBlank)?.let { value ->
-                    { io.legado.app.ui.widget.components.text.AppText(value) }
-                }
-                if (themeSettings.useFlexibleTopAppBar) {
-                    io.oxygenx.ui.navigation.LargeTopAppBar(
-                        title = label, subtitle = secondary, navigationIcon = navigationIcon, actions = actions,
-                        state = (scrollBehavior as? OxygenGlassScrollBehavior)?.oxygenState,
-                    )
-                } else {
-                    io.oxygenx.ui.navigation.TopAppBar(title = label, subtitle = secondary, navigationIcon = navigationIcon, actions = actions)
-                }
-                bottomContent?.invoke(this)
-            }
-        }
-        return
-    }
-    if (composeEngine == ComposeEngine.Coui) {
-        AppCouiTopBar(
-            title = title,
-            modifier = modifier,
-            navigationIcon = navigationIcon ?: {},
-            actions = actions,
-            subtitle = subtitle,
-            useCharMode = useCharMode,
-            expanded = themeSettings.useFlexibleTopAppBar,
-            scrollBehavior = scrollBehavior,
-            bottomContent = bottomContent,
-        )
-        return
-    }
-    if (composeEngine == ComposeEngine.Mochi) {
-        Column(modifier) {
-            AppMochiTitleBar(
-                title, subtitle = subtitle, navigationIcon = navigationIcon ?: {}, actions = actions,
-                scrollBehavior = scrollBehavior, expandable = true,
-            )
-            bottomContent?.invoke(this)
-        }
-        return
-    }
     val subtitleText = subtitle?.takeIf { it.isNotBlank() }
-    if (composeEngine == ComposeEngine.Miuix) {
-        val miuixBehavior = (scrollBehavior as? MiuixGlassScrollBehavior)?.miuixBehavior
-        val contentModifier = Modifier.windowInsetsPadding(TopAppBarDefaults.windowInsets)
-        MiuixNativeTopBar(
-            title = title,
-            modifier = modifier,
-            contentModifier = contentModifier,
-            subtitle = subtitleText.orEmpty(),
-            scrollBehavior = miuixBehavior,
-            navigationIcon = navigationIcon ?: {},
-            actions = actions,
-            bottomContent = { if (bottomContent != null) Column(content = bottomContent) },
-            isContentScrolled = isContentScrolled,
-            compactActions = compactMiuixActions,
-        ) {
-            MiuixBlurredTopBar(modifier.background(GlassTopAppBarDefaults.getMiuixAppBarColor()), miuixBehavior) {
-                Column {
-                    MiuixTopAppBar(
-                        modifier = contentModifier,
-                        title = title,
-                        subtitle = subtitleText.orEmpty(),
-                        navigationIcon = navigationIcon ?: {},
-                        actions = actions,
-                        color = Color.Transparent,
-                        defaultWindowInsetsPadding = false,
-                        scrollBehavior = miuixBehavior,
-                    )
-                    bottomContent?.invoke(this)
-                }
-            }
-        }
-        return
-    }
-
     val containerColor = GlassDefaults.secondaryColorOr { GlassTopAppBarDefaults.containerColor() }
     val scrolledColor = GlassDefaults.secondaryColorOr { GlassTopAppBarDefaults.scrolledContainerColor() }
     val fraction = scrollBehavior?.collapsedFraction ?: 0f
@@ -231,19 +153,7 @@ object GlassTopAppBarDefaults {
     @Composable
     fun defaultScrollBehavior(): GlassTopAppBarScrollBehavior {
         val configuration = LocalAppUiConfiguration.current
-        val composeEngine = ThemeResolver.resolveComposeEngine(configuration.appShell.composeEngine)
-
-        return if (composeEngine == ComposeEngine.Oxygen && configuration.theme.useFlexibleTopAppBar) {
-            val state = io.oxygenx.ui.navigation.rememberTopAppBarState()
-            remember(state) { OxygenGlassScrollBehavior(state) }
-        } else if (composeEngine == ComposeEngine.Miuix) {
-            val miuixBehavior = MiuixScrollBehavior()
-            remember(miuixBehavior) { MiuixGlassScrollBehavior(miuixBehavior) }
-        } else if (composeEngine == ComposeEngine.Coui && configuration.theme.useFlexibleTopAppBar) {
-            // COUI 顶栏恒为玻璃材质，enableBlur 不再影响滚动行为。
-            val behavior = CouiTopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-            remember(behavior) { CouiGlassScrollBehavior(behavior) }
-        } else if (configuration.theme.useFlexibleTopAppBar) {
+        return if (configuration.theme.useFlexibleTopAppBar) {
             val m3Behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
             remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
         } else {
@@ -251,7 +161,6 @@ object GlassTopAppBarDefaults {
             remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
         }
     }
-
     @Composable
     fun glassColors(): TopAppBarColors {
 
