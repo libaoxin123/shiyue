@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      SHIYUE_REV: prune-rss-1
+      SHIYUE_REV: prune-rss-2
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -62,6 +62,11 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/prune-batch2.py 2>&1 | tee -a /tmp/prune.log
+
+      - name: 清理护栏基线（已删文件）
+        run: |
+          set -o pipefail
+          python3 scripts/prune-guard-baseline.py 2>&1 | tee -a /tmp/prune.log
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
