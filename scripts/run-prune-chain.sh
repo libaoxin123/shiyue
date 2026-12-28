@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 拾阅裁剪链：按固定顺序执行全部 prune 脚本，日志写入 /tmp/prune.log。
-# 后续批次只需在 CHAIN 里追加脚本名，workflow 不用再改。
+# 后续批次只需在 CHAIN 里追加脚本名（本文件改动也会触发构建），workflow 不用再改。
 set -euo pipefail
 
 LOG=/tmp/prune.log
@@ -21,6 +21,7 @@ CHAIN=(
   prune-batch9b.py
   prune-batch9c.py
   prune-batch9d.py
+  prune-batch9e.py
   prune-empty-koin.py
   prune-guard-baseline.py
 )
