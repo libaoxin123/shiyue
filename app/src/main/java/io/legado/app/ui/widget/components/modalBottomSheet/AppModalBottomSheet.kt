@@ -97,8 +97,6 @@ import io.legado.app.ui.widget.components.mochi.mochiOverlayContentModifier
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import top.yukonga.miuix.kmp.glass.GlassBottomSheet
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 import ui.feice.mochi.basic.MochiSheet
 import ui.feice.mochi.basic.MochiSheetContent
 import ui.feice.mochi.basic.MochiSheetDetent
@@ -294,181 +292,87 @@ fun AppModalBottomSheet(
         )
         return
     }
-
-    when (composeEngine) {
-        ComposeEngine.Miuix -> {
-            // 在宿主 composition 里捕获页面级色板覆盖，交给内容侧带到 root popup host。
-            val themeOverride = rememberPopupThemeOverride()
-            val themeSettings = LocalAppUiConfiguration.current.theme
-            // 开关打开后只走玻璃；无玻璃设施的独立窗口（如朗读悬浮窗）才退回窗口面板。
-            // 玻璃面板画在宿主 Activity 的 Scaffold overlay 内，调用点若本身位于独立窗口
-            // （例如划词浮层 Popup）时会被该窗口盖住并吃掉触摸，因此由调用方显式要求窗口级呈现。
-            val useGlassContainer = !windowPresentation &&
-                themeSettings.useHyperOs4Components &&
-                ThemeResolver.isBlurSupported() &&
-                LocalAppGlassOverlay.current != null
-            val backdrop = LocalMiuixBarBackdrop.current
-            val insideMargin = if (contentPaddingEnabled) DpSize(16.dp, 0.dp) else DpSize(0.dp, 0.dp)
-            val wrappedStartAction: (@Composable () -> Unit)? = startSlot?.let { action ->
-                {
-                    MiuixSheetLocals(useGlassContainer, sheetContentColor, themeOverride) {
-                        Box(
-                            modifier = if (contentPaddingEnabled) Modifier
-                            else Modifier.padding(start = 16.dp),
-                        ) { action() }
-                    }
-                }
-            }
-            val wrappedEndAction: (@Composable () -> Unit)? = endSlot?.let { action ->
-                {
-                    MiuixSheetLocals(useGlassContainer, sheetContentColor, themeOverride) {
-                        Box(
-                            modifier = if (contentPaddingEnabled) Modifier
-                            else Modifier.padding(end = 16.dp),
-                        ) { action() }
-                    }
-                }
-            }
-            // 玻璃 sheet 的内容在 root dialog host 的独立组合里执行。用 State 持有最新
-            // content，让该组合订阅宿主重组，避免只显示注册瞬间的快照；窗口分支同值幂等。
-            val currentSheetContent by rememberUpdatedState(content)
-            val sheetBody: @Composable () -> Unit = {
-                MiuixSheetLocals(useGlassContainer, sheetContentColor, themeOverride) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .let {
-                                if (contentPaddingEnabled) {
-                                    it.padding(bottom = 24.dp)
-                                } else {
-                                    it.navigationBarsPadding()
-                                }
-                            }
-                            .let { contentModifier ->
-                                if (animateContentSize) contentModifier.animateContentSize() else contentModifier
-                            },
-                    ) {
-                        currentSheetContent()
-                    }
-                }
-            }
-            if (useGlassContainer) {
-                // A glass sheet registers in the Scaffold's root popup host. Its content and
-                // nested dropdowns then share one coordinate root and one z-order.
-                GlassBottomSheet(
-                    onDismissRequest = onDismissRequest,
-                    show = show,
-                    backdrop = backdrop,
-                    modifier = modifier,
-                    title = title,
-                    startAction = wrappedStartAction,
-                    endAction = wrappedEndAction,
-                    insideMargin = insideMargin,
-                    containerColor = sheetContainerColor,
-                    dragHandleColor = sheetDragHandleColor,
-                    enableWindowDim = true,
-                    content = { sheetBody() },
-                )
-            } else {
-                WindowBottomSheet(
-                    show = show,
-                    modifier = modifier,
-                    title = title,
-                    startAction = wrappedStartAction,
-                    endAction = wrappedEndAction,
-                    insideMargin = insideMargin,
-                    backgroundColor = sheetContainerColor,
-                    dragHandleColor = sheetDragHandleColor,
-                    onDismissRequest = onDismissRequest,
-                    enableWindowDim = true,
-                    content = sheetBody,
-                )
-            }
+    if (show) {
+        val sheetState = rememberBottomSheetState(
+            initialValue = Hidden,
+            enabledValues = setOf(Hidden, Expanded)
+        )
+        val density = LocalDensity.current
+        val maxHeight = with(density) {
+            val containerHeight = LocalWindowInfo.current.containerSize.height.toDp()
+            containerHeight * 0.8f
         }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            if (show) {
-                val sheetState = rememberBottomSheetState(
-                    initialValue = Hidden,
-                    enabledValues = setOf(Hidden, Expanded)
-                )
-                val density = LocalDensity.current
-                val maxHeight = with(density) {
-                    val containerHeight = LocalWindowInfo.current.containerSize.height.toDp()
-                    containerHeight * 0.8f
-                }
 
-                MaterialExpressiveTheme(
-                    colorScheme = colorScheme,
-                    typography = Typography(),
-                    motionScheme = MotionScheme.expressive(),
-                    shapes = Shapes()
-                ) {
-                    ModalBottomSheet(
-                        onDismissRequest = onDismissRequest,
-                        sheetState = sheetState,
-                        shape = if (isMochi) MochiModalTopShape else BottomSheetDefaults.ExpandedShape,
-                        containerColor = sheetContainerColor,
-                        contentColor = sheetContentColor,
-                        dragHandle = {
-                            if (isMochi) {
-                                Box(
-                                    Modifier
-                                        .padding(top = 6.dp, bottom = 13.dp)
-                                        .size(width = 36.dp, height = 5.dp)
-                                        .background(sheetDragHandleColor.copy(alpha = 0.35f), MochiCapsule)
-                                )
-                            } else {
-                                BottomSheetDefaults.DragHandle(color = sheetDragHandleColor)
-                            }
-                        },
-                        contentWindowInsets = contentWindowInsets,
-                        sheetGesturesEnabled = sheetGesturesEnabled,
-                    ) {
-                        DisableEInkDialogWindowEffects()
-                        val sheetBody: @Composable () -> Unit = {
-                            ProvideAppDensity {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .let {
-                                            if (contentPaddingEnabled) {
-                                                it.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
-                                            } else {
-                                                it
-                                            }
-                                        }
-                                        .heightIn(max = maxHeight)
-                                        .let { contentModifier ->
-                                            if (animateContentSize) contentModifier.animateContentSize() else contentModifier
-                                        }
-                                        .then(modifier)
-                                ) {
-                                    SheetHeader(
-                                        title = title,
-                                        startAction = startSlot,
-                                        endAction = endSlot,
-                                        contentPaddingEnabled = contentPaddingEnabled,
-                                    ) { text ->
-                                        Text(
-                                            text = text,
-                                            style = if (isMochi) MochiTheme.textStyles.navTitle
-                                                else LegadoTheme.typography.titleMediumEmphasized,
-                                            color = sheetContentColor,
-                                            textAlign = TextAlign.Center,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.padding(horizontal = 56.dp)
-                                        )
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            typography = Typography(),
+            motionScheme = MotionScheme.expressive(),
+            shapes = Shapes()
+        ) {
+            ModalBottomSheet(
+                onDismissRequest = onDismissRequest,
+                sheetState = sheetState,
+                shape = if (isMochi) MochiModalTopShape else BottomSheetDefaults.ExpandedShape,
+                containerColor = sheetContainerColor,
+                contentColor = sheetContentColor,
+                dragHandle = {
+                    if (isMochi) {
+                        Box(
+                            Modifier
+                                .padding(top = 6.dp, bottom = 13.dp)
+                                .size(width = 36.dp, height = 5.dp)
+                                .background(sheetDragHandleColor.copy(alpha = 0.35f), MochiCapsule)
+                        )
+                    } else {
+                        BottomSheetDefaults.DragHandle(color = sheetDragHandleColor)
+                    }
+                },
+                contentWindowInsets = contentWindowInsets,
+                sheetGesturesEnabled = sheetGesturesEnabled,
+            ) {
+                DisableEInkDialogWindowEffects()
+                val sheetBody: @Composable () -> Unit = {
+                    ProvideAppDensity {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .let {
+                                    if (contentPaddingEnabled) {
+                                        it.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                                    } else {
+                                        it
                                     }
-
-                                    content()
                                 }
+                                .heightIn(max = maxHeight)
+                                .let { contentModifier ->
+                                    if (animateContentSize) contentModifier.animateContentSize() else contentModifier
+                                }
+                                .then(modifier)
+                        ) {
+                            SheetHeader(
+                                title = title,
+                                startAction = startSlot,
+                                endAction = endSlot,
+                                contentPaddingEnabled = contentPaddingEnabled,
+                            ) { text ->
+                                Text(
+                                    text = text,
+                                    style = if (isMochi) MochiTheme.textStyles.navTitle
+                                        else LegadoTheme.typography.titleMediumEmphasized,
+                                    color = sheetContentColor,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 56.dp)
+                                )
                             }
+
+                            content()
                         }
-                        // COUI 已在上面分流到自己的面板，这里的窗口不再需要 COUI 采样根。
-                        sheetBody()
                     }
                 }
+                // COUI 已在上面分流到自己的面板，这里的窗口不再需要 COUI 采样根。
+                sheetBody()
             }
         }
     }

@@ -38,7 +38,6 @@ import io.legado.app.ui.theme.fadingEdge
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import top.yukonga.miuix.kmp.basic.TabRowDefaults
-import top.yukonga.miuix.kmp.basic.TabRowWithContour
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.glass.GlassTabRowDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -120,72 +119,38 @@ private fun AppTabRowContent(
         AppCouiTabRow(tabTitles, selectedTabIndex, onTabSelected, modifier, isScrollable, couiContentPadding)
         return
     }
-
-    when (composeEngine) {
-        ComposeEngine.Oxygen -> {
-            io.oxygenx.material3.ProvideMaterial3Content {
-                io.oxygenx.ui.navigation.TabRow(modifier = modifier, scrollable = isScrollable) {
-                    tabTitles.forEachIndexed { index, title ->
-                        io.oxygenx.ui.navigation.Tab(
-                            selected = index == selectedTabIndex,
-                            onClick = { onTabSelected(index) },
-                            text = { AppText(title) },
-                        )
-                    }
-                }
-            }
-        }
-        ComposeEngine.Miuix -> {
-            val selectedIndex = selectedTabIndex.coerceIn(tabTitles.indices)
-            if (useGlassTabs) {
-                AppGlassTabRow(tabTitles, selectedIndex, onTabSelected, modifier, isScrollable)
-            } else {
-                TabRowWithContour(
-                    tabs = tabTitles,
-                    selectedTabIndex = selectedIndex,
-                    onTabSelected = onTabSelected,
-                    modifier = modifier.padding(vertical = 4.dp),
-                    colors = TabRowDefaults.tabRowColors(
-                        backgroundColor = Color.Transparent
-                    )
+    if (isScrollable) {
+        val scrollState = rememberScrollState()
+        PrimaryScrollableTabRow(
+            selectedTabIndex = selectedTabIndex,
+            scrollState = scrollState,
+            edgePadding = 0.dp,
+            divider = { },
+            containerColor = Color.Transparent,
+            minTabWidth = 0.dp,
+            modifier = modifier.fadingEdge(scrollState, gradientWidth = 16.dp)
+        ) {
+            tabTitles.forEachIndexed { index, title ->
+                AppTab(
+                    selected = selectedTabIndex == index,
+                    onClick = { onTabSelected(index) },
+                    title = title
                 )
             }
         }
-        ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            if (isScrollable) {
-                val scrollState = rememberScrollState()
-                PrimaryScrollableTabRow(
-                    selectedTabIndex = selectedTabIndex,
-                    scrollState = scrollState,
-                    edgePadding = 0.dp,
-                    divider = { },
-                    containerColor = Color.Transparent,
-                    minTabWidth = 0.dp,
-                    modifier = modifier.fadingEdge(scrollState, gradientWidth = 16.dp)
-                ) {
-                    tabTitles.forEachIndexed { index, title ->
-                        AppTab(
-                            selected = selectedTabIndex == index,
-                            onClick = { onTabSelected(index) },
-                            title = title
-                        )
-                    }
-                }
-            } else {
-                PrimaryTabRow(
-                    selectedTabIndex = selectedTabIndex,
-                    divider = { },
-                    containerColor = Color.Transparent,
-                    modifier = modifier
-                ) {
-                    tabTitles.forEachIndexed { index, title ->
-                        AppTab(
-                            selected = selectedTabIndex == index,
-                            onClick = { onTabSelected(index) },
-                            title = title
-                        )
-                    }
-                }
+    } else {
+        PrimaryTabRow(
+            selectedTabIndex = selectedTabIndex,
+            divider = { },
+            containerColor = Color.Transparent,
+            modifier = modifier
+        ) {
+            tabTitles.forEachIndexed { index, title ->
+                AppTab(
+                    selected = selectedTabIndex == index,
+                    onClick = { onTabSelected(index) },
+                    title = title
+                )
             }
         }
     }

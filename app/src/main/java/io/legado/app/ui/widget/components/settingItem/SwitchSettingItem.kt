@@ -14,7 +14,6 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AdaptiveSwitch
 import io.legado.app.ui.widget.components.SplicedColumnDivider
-import top.yukonga.miuix.kmp.preference.SwitchPreference
 
 
 @Composable
@@ -30,55 +29,40 @@ fun SwitchSettingItem(
 ) {
     val composeEngine = LegadoTheme.composeEngine
     SplicedColumnDivider()
-
-    when (composeEngine) {
-        ComposeEngine.Miuix -> {
-            SwitchPreference(
-                title = title,
-                summary = description,
-                checked = checked,
-                onCheckedChange = onCheckedChange,
-                modifier = modifier,
-                enabled = enabled,
-            )
+    val couiView = if (composeEngine == ComposeEngine.Coui) LocalView.current else null
+    SettingItem(
+        modifier = modifier,
+        title = title,
+        description = description,
+        imageVector = imageVector,
+        color = color,
+        enabled = enabled,
+        semanticRole = Role.Switch,
+        semanticToggleState = checked,
+        onClick = {
+            if (enabled) {
+                couiView?.performCouiHapticFeedback(CouiHapticFeedback.Switch)
+                onCheckedChange(!checked)
+            }
+        },
+        trailingContent = {
+            if (composeEngine == ComposeEngine.Coui) {
+                // 整行提供点击热区和语义，滑块只处理拖动。
+                CouiSwitch(
+                    checked = checked,
+                    onCheckedChange = null,
+                    enabled = enabled,
+                    onDragCheckedChange = onCheckedChange,
+                )
+            } else {
+                AdaptiveSwitch(
+                    modifier = Modifier.clearAndSetSemantics { },
+                    checked = checked,
+                    onCheckedChange = onCheckedChange,
+                    enabled = enabled,
+                    includeStateSemantics = false
+                )
+            }
         }
-        ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            val couiView = if (composeEngine == ComposeEngine.Coui) LocalView.current else null
-            SettingItem(
-                modifier = modifier,
-                title = title,
-                description = description,
-                imageVector = imageVector,
-                color = color,
-                enabled = enabled,
-                semanticRole = Role.Switch,
-                semanticToggleState = checked,
-                onClick = {
-                    if (enabled) {
-                        couiView?.performCouiHapticFeedback(CouiHapticFeedback.Switch)
-                        onCheckedChange(!checked)
-                    }
-                },
-                trailingContent = {
-                    if (composeEngine == ComposeEngine.Coui) {
-                        // 整行提供点击热区和语义，滑块只处理拖动。
-                        CouiSwitch(
-                            checked = checked,
-                            onCheckedChange = null,
-                            enabled = enabled,
-                            onDragCheckedChange = onCheckedChange,
-                        )
-                    } else {
-                        AdaptiveSwitch(
-                            modifier = Modifier.clearAndSetSemantics { },
-                            checked = checked,
-                            onCheckedChange = onCheckedChange,
-                            enabled = enabled,
-                            includeStateSemantics = false
-                        )
-                    }
-                }
-            )
-        }
-    }
+    )
 }

@@ -46,12 +46,10 @@ import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHazeState
 import io.legado.app.ui.theme.regularHazeEffect
-import io.legado.app.ui.theme.miuixBottomBarBlur
 import io.legado.app.ui.widget.components.GlassDefaults
 import io.legado.app.ui.widget.components.text.AnimatedText
 import top.yukonga.miuix.kmp.basic.NavigationBarDisplayMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.basic.NavigationBar as MiuixNavigationBar
 import top.yukonga.miuix.kmp.basic.NavigationBarItem as MiuixNavigationBarItem
 
 @Composable
@@ -80,74 +78,24 @@ fun AppNavigationBar(
     } else {
         Modifier
     }
-
-    when (LegadoTheme.composeEngine) {
-        ComposeEngine.Oxygen -> {
-            val baseColor = when {
-                isEInkTheme -> LegadoTheme.colorScheme.surface
-                hasCustomSecondary -> Color(customSecondaryColor)
-                else -> io.oxygenx.theme.OxygenTheme.colorScheme.surfaceContainer
-            }
-            val barColors = if (isEInkTheme) {
-                io.oxygenx.ui.navigation.NavigationBarDefaults.colors(
-                    containerColor = baseColor,
-                    dividerColor = LegadoTheme.colorScheme.outline.copy(alpha = 0.4f),
-                    selectedContent = LegadoTheme.colorScheme.onSurface,
-                    unselectedContent = LegadoTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                io.oxygenx.ui.navigation.NavigationBarDefaults.colors(
-                    containerColor = baseColor.copy(alpha = baseColor.alpha * opacity)
-                )
-            }
-            io.oxygenx.material3.ProvideMaterial3Content {
-                io.oxygenx.ui.navigation.NavigationBar(
-                    modifier = modifier.navigationBarsPadding(),
-                    colors = barColors,
-                    content = content,
-                )
-            }
-        }
-        ComposeEngine.Miuix -> {
-            val baseColor =
-                if (hasCustomSecondary) {
-                    Color(customSecondaryColor)
-                } else {
-                    GlassDefaults.glassColor(
-                        noBlurColor = MiuixTheme.colorScheme.surface,
-                        blurAlpha = GlassDefaults.TransparentAlpha
-                    )
-                }
-            val finalColor = baseColor.copy(alpha = (baseColor.alpha * opacity).coerceIn(0f, 1f))
-
-            MiuixNavigationBar(
-                modifier = modifier.miuixBottomBarBlur(),
-                color = finalColor,
-                mode = miuixMode,
-                content = content
+    val baseColor =
+        if (hasCustomSecondary) {
+            Color(customSecondaryColor)
+        } else {
+            GlassDefaults.glassColor(
+                noBlurColor = BottomAppBarDefaults.containerColor,
+                blurAlpha = GlassDefaults.TransparentAlpha
             )
         }
-        ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-            val baseColor =
-                if (hasCustomSecondary) {
-                    Color(customSecondaryColor)
-                } else {
-                    GlassDefaults.glassColor(
-                        noBlurColor = BottomAppBarDefaults.containerColor,
-                        blurAlpha = GlassDefaults.TransparentAlpha
-                    )
-                }
-            val finalColor = baseColor.copy(alpha = (baseColor.alpha * opacity).coerceIn(0f, 1f))
+    val finalColor = baseColor.copy(alpha = (baseColor.alpha * opacity).coerceIn(0f, 1f))
 
-            ShortNavigationBar(
-                modifier = modifier.then(hazeModifier),
-                containerColor = finalColor,
-                content = {
-                    ShortNavigationBarRowScope.content()
-                }
-            )
+    ShortNavigationBar(
+        modifier = modifier.then(hazeModifier),
+        containerColor = finalColor,
+        content = {
+            ShortNavigationBarRowScope.content()
         }
-    }
+    )
 }
 
 private object ShortNavigationBarRowScope : RowScope {

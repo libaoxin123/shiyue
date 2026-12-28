@@ -56,11 +56,8 @@ import ui.feice.mochi.theme.MochiGlassDefaults
 import ui.feice.mochi.effect.mask.mochiScrollEdgeBlur
 import ui.feice.mochi.theme.MochiMaterialsScope
 import ui.feice.mochi.theme.MochiTheme
-import top.yukonga.miuix.kmp.blur.layerBackdrop as miuixLayerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop as rememberMiuixLayerBackdrop
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.basic.FabPosition as MiuixFabPosition
-import top.yukonga.miuix.kmp.basic.Scaffold as MiuixScaffold
 
 /** Opaque canvas color for effects that can blend directly into a solid page. */
 internal val LocalScaffoldBackgroundColor = staticCompositionLocalOf { Color.Unspecified }
@@ -200,160 +197,100 @@ fun AppScaffold(
             else -> containerColor
         },
     ) {
-        when (composeEngine) {
-            ComposeEngine.Miuix -> {
-                val miuixFabPosition = when (floatingActionButtonPosition) {
-                    FabPosition.End -> MiuixFabPosition.End
-                    FabPosition.Center -> MiuixFabPosition.Center
-                    else -> MiuixFabPosition.End
-                }
-                Box(modifier = modifier.fillMaxSize()) {
-                    if (miuixBackdrop == null) {
-                        BackgroundImageContent(isDark = isDark, hazeState = null)
-                    }
-                    MiuixScaffold(
-                        modifier = Modifier.fillMaxSize(),
-                        topBar = { topBar?.invoke() },
-                        bottomBar = { bottomBar?.invoke() },
-                        snackbarHost = snackbarHost,
-                        floatingActionButton = floatingActionButton,
-                        floatingActionButtonPosition = miuixFabPosition,
-                        containerColor = miuixContainerColor,
-                        contentWindowInsets = contentWindowInsets
-                    ) { paddingValues ->
-                        // Insets belong to this scaffold's actual bars, not a global navigation preference.
-                        val scaffoldPadding = paddingValues
-                        Box(modifier = Modifier.fillMaxSize()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .then(
-                                        if (miuixBackdrop != null) {
-                                            Modifier.miuixLayerBackdrop(miuixBackdrop)
-                                        } else Modifier
-                                    )
-                                    .then(
-                                        if (contentDrawsBehindBars) Modifier
-                                        else Modifier
-                                            .padding(scaffoldPadding)
-                                            .consumeWindowInsets(scaffoldPadding)
-                                    )
-                            ) {
-                                if (miuixBackdrop != null) {
-                                    BackgroundImageContent(isDark = isDark, hazeState = null)
-                                }
-                                content(
-                                    if (contentDrawsBehindBars) scaffoldPadding
-                                    else PaddingValues(0.dp)
-                                )
+        Box(modifier = modifier.fillMaxSize()) {
+            if (mochiBackdrop == null && !mochiScrollBlur && couiBackdrop == null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(
+                            if (topBarBackgroundBackdrop != null) {
+                                Modifier.layerBackdrop(topBarBackgroundBackdrop)
+                            } else {
+                                Modifier
                             }
-                            // 页面级浮层不在采样源子树内：浮层采样本页内容时不会形成自引用。
-                            Box(modifier = Modifier.fillMaxSize(), content = overlay)
-                        }
-                    }
-                    if (glassOverlay != null && parentGlassOverlay == null) {
-                        AppGlassOverlayLayer(glassOverlay)
-                    }
+                        )
+                ) {
+                    BackgroundImageContent(isDark = isDark, hazeState = hazeState)
                 }
             }
-
-            ComposeEngine.Oxygen, ComposeEngine.Material, ComposeEngine.Mochi, ComposeEngine.Coui -> {
-                Box(modifier = modifier.fillMaxSize()) {
-                    if (mochiBackdrop == null && !mochiScrollBlur && couiBackdrop == null) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .then(
-                                    if (topBarBackgroundBackdrop != null) {
-                                        Modifier.layerBackdrop(topBarBackgroundBackdrop)
-                                    } else {
-                                        Modifier
-                                    }
-                                )
-                        ) {
-                            BackgroundImageContent(isDark = isDark, hazeState = hazeState)
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                topBar = {
+                    if (topBar != null) {
+                        if (composeEngine == ComposeEngine.Mochi) {
+                            val materials = MochiTheme.materials.let {
+                                if (mochiScrollBlur) it else it.copy(scrollEdge = null)
+                            }
+                            val barMaterials = if (mochiTopBarGlassEnabled) {
+                                materials.copy(control = MochiGlassDefaults.Regular)
+                            } else {
+                                materials.copy(bar = null, control = null)
+                            }
+                            MochiMaterialsScope(barMaterials) { topBar() }
+                        } else if (composeEngine == ComposeEngine.Coui) {
+                            CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
+                        } else {
+                            topBar()
                         }
                     }
-                    Scaffold(
-                        modifier = Modifier.fillMaxSize(),
-                        topBar = {
-                            if (topBar != null) {
-                                if (composeEngine == ComposeEngine.Mochi) {
-                                    val materials = MochiTheme.materials.let {
-                                        if (mochiScrollBlur) it else it.copy(scrollEdge = null)
-                                    }
-                                    val barMaterials = if (mochiTopBarGlassEnabled) {
-                                        materials.copy(control = MochiGlassDefaults.Regular)
-                                    } else {
-                                        materials.copy(bar = null, control = null)
-                                    }
-                                    MochiMaterialsScope(barMaterials) { topBar() }
-                                } else if (composeEngine == ComposeEngine.Coui) {
-                                    CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
+                },
+                bottomBar = { bottomBar?.invoke() },
+                snackbarHost = snackbarHost,
+                floatingActionButton = {
+                    // 只向独立栏位提供页面源，正文里的 FAB 不得采样自身。
+                    CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
+                        floatingActionButton()
+                    }
+                },
+                floatingActionButtonPosition = floatingActionButtonPosition,
+                containerColor = containerColor,
+                contentColor = contentColor,
+                contentWindowInsets = contentWindowInsets
+            ) { paddingValues ->
+                val scaffoldPadding = couiTopBarHost?.scrollBehavior?.state
+                    ?.contentPadding(paddingValues, density) ?: paddingValues
+                Box(modifier = Modifier.fillMaxSize()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .then(if (couiBackdrop != null) Modifier.couiBackdrop(couiBackdrop) else Modifier)
+                            .mochiBackdropSource(mochiBackdrop)
+                            .then(
+                                if (mochiScrollProgress != null && scaffoldPadding.calculateTopPadding() > 0.dp) {
+                                    Modifier.mochiScrollEdgeBlur(scaffoldPadding.calculateTopPadding()) { mochiScrollProgress.value() }
+                                } else Modifier
+                            )
+                            .then(
+                                if (topBarContentBackdrop != null) {
+                                    Modifier.layerBackdrop(topBarContentBackdrop)
                                 } else {
-                                    topBar()
+                                    Modifier
                                 }
-                            }
-                        },
-                        bottomBar = { bottomBar?.invoke() },
-                        snackbarHost = snackbarHost,
-                        floatingActionButton = {
-                            // 只向独立栏位提供页面源，正文里的 FAB 不得采样自身。
-                            CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
-                                floatingActionButton()
-                            }
-                        },
-                        floatingActionButtonPosition = floatingActionButtonPosition,
-                        containerColor = containerColor,
-                        contentColor = contentColor,
-                        contentWindowInsets = contentWindowInsets
-                    ) { paddingValues ->
-                        val scaffoldPadding = couiTopBarHost?.scrollBehavior?.state
-                            ?.contentPadding(paddingValues, density) ?: paddingValues
-                        Box(modifier = Modifier.fillMaxSize()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .then(if (couiBackdrop != null) Modifier.couiBackdrop(couiBackdrop) else Modifier)
-                                    .mochiBackdropSource(mochiBackdrop)
-                                    .then(
-                                        if (mochiScrollProgress != null && scaffoldPadding.calculateTopPadding() > 0.dp) {
-                                            Modifier.mochiScrollEdgeBlur(scaffoldPadding.calculateTopPadding()) { mochiScrollProgress.value() }
-                                        } else Modifier
-                                    )
-                                    .then(
-                                        if (topBarContentBackdrop != null) {
-                                            Modifier.layerBackdrop(topBarContentBackdrop)
-                                        } else {
-                                            Modifier
-                                        }
-                                    )
-                                    .then(
-                                        if (hazeState != null && !disableContentSampling) Modifier.hazeSource(hazeState)
-                                        else Modifier
-                                    )
-                                    .then(
-                                        if (contentDrawsBehindBars) Modifier
-                                        else Modifier
-                                            .padding(scaffoldPadding)
-                                            .consumeWindowInsets(scaffoldPadding)
-                                    )
-                            ) {
-                                if (mochiBackdrop != null || mochiScrollBlur || couiBackdrop != null) {
-                                    BackgroundImageContent(isDark = isDark, hazeState = hazeState)
-                                }
-                                content(
-                                    if (contentDrawsBehindBars) scaffoldPadding
-                                    else PaddingValues(0.dp)
-                                )
-                            }
-                            // 页面级浮层画在正文采样源之外。COUI 的玻璃材质会把正文图层画进自己的
-                            // patch；浮层若留在采样源子树里，该图层就成为自己的子节点，hwui 的
-                            // prepareTree 会无限递归直到 RenderThread 栈溢出（native 闪退）。
-                            CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
-                                Box(modifier = Modifier.fillMaxSize(), content = overlay)
-                            }
+                            )
+                            .then(
+                                if (hazeState != null && !disableContentSampling) Modifier.hazeSource(hazeState)
+                                else Modifier
+                            )
+                            .then(
+                                if (contentDrawsBehindBars) Modifier
+                                else Modifier
+                                    .padding(scaffoldPadding)
+                                    .consumeWindowInsets(scaffoldPadding)
+                            )
+                    ) {
+                        if (mochiBackdrop != null || mochiScrollBlur || couiBackdrop != null) {
+                            BackgroundImageContent(isDark = isDark, hazeState = hazeState)
                         }
+                        content(
+                            if (contentDrawsBehindBars) scaffoldPadding
+                            else PaddingValues(0.dp)
+                        )
+                    }
+                    // 页面级浮层画在正文采样源之外。COUI 的玻璃材质会把正文图层画进自己的
+                    // patch；浮层若留在采样源子树里，该图层就成为自己的子节点，hwui 的
+                    // prepareTree 会无限递归直到 RenderThread 栈溢出（native 闪退）。
+                    CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
+                        Box(modifier = Modifier.fillMaxSize(), content = overlay)
                     }
                 }
             }
