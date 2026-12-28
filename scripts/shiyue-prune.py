@@ -4,7 +4,7 @@
 流程：
 1. 受管文件先从上游基线 commit 还原（/tmp 缓存），保证每轮从干净状态重放；
 2. 按 OPS 逐条删除「行首调用块」：
-   - start_token 前只能是空白（防止误命中 `fun Setting(`、`SearchableSetting(` 这类声明或子串）；
+   - start_token 前只能是空白（防止误命中 `fun Setting(` / `SearchableSetting(` 这类声明或子串）；
    - start_token 后必须紧跟 `(`；
    - 括号配对找调用尾，若紧跟 `{ ... }` 尾随 lambda 则一并吃掉；
    - 块内容必须包含 must_contain；
@@ -20,10 +20,17 @@ UPSTREAM = "HapeLee/legado-with-MD3"
 UPSTREAM_SHA = "0fa3bcb6c3cdbf63093fe3776b52d5140bb2cab1"
 CACHE = pathlib.Path("/tmp/shiyue-baseline")
 
-SETTINGS = "app/src/main/java/io/legado/app/ui/config/ConfigNavScreen.kt"
-MY = "app/src/main/java/io/legado/app/ui/main/my/MyScreen.kt"
-THEME = "app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt"
-READ = "app/src/main/java/io/legado/app/ui/config/readConfig/ReadConfigScreen.kt"
+BASE = "app/src/main/java/io/legado/app/"
+SETTINGS = BASE + "ui/config/ConfigNavScreen.kt"
+MY = BASE + "ui/main/my/MyScreen.kt"
+THEME = BASE + "ui/config/themeConfig/ThemeConfigScreen.kt"
+READ = BASE + "ui/config/readConfig/ReadConfigScreen.kt"
+OTHER = BASE + "ui/config/otherConfig/OtherConfigScreen.kt"
+COVER = BASE + "ui/config/coverConfig/CoverConfigScreen.kt"
+DOWNLOAD = BASE + "ui/config/downloadCacheConfig/DownloadCacheConfigScreen.kt"
+BACKUP = BASE + "ui/config/backupConfig/BackupConfigScreen.kt"
+PRIVATE = BASE + "ui/config/privateConfig/PrivateConfigScreen.kt"
+MANGA = BASE + "feature/settings/manga/MangaConfigScreen.kt"
 
 
 def _skip_string(text: str, i: int) -> int:
@@ -63,7 +70,6 @@ def block_span(text: str, start_token: str, must_contain: str):
         idx = text.find(start_token, search_from)
         if idx == -1:
             return None
-        # 行首校验：只允许前面是空白
         line_start = text.rfind("\n", 0, idx) + 1
         if text[line_start:idx].strip() != "":
             search_from = idx + 1
@@ -131,7 +137,7 @@ OPS = [
     (MY, "SplicedColumnGroup", "WebServiceSettingBlock"),
 ]
 
-# === 第 2 轮：主题拆成单一 Material 3，去掉多引擎与卡片细调 ===
+# === 第 2 轮：主题拆成单一 Material 3 ===
 for key in [
     "theme-top-bar",
     "theme-home-navigation",
@@ -139,7 +145,7 @@ for key in [
     "theme-cards-lists",
     "theme-book-details",
 ]:
-    OPS.append((THEME, 'item("', key + '"'))
+    OPS.append((THEME, "item", f'"{key}"'))
 
 for key in [
     "theme.compose_engine",
@@ -151,7 +157,7 @@ for key in [
     "theme.background_image",
     "theme.text_animation_level",
 ]:
-    OPS.append((THEME, "SearchableSetting", '"' + key + '"'))
+    OPS.append((THEME, "SearchableSetting", f'"{key}"'))
 
 # === 第 2 轮：阅读设置只留排版与翻页主干 ===
 for key in [
@@ -162,7 +168,58 @@ for key in [
     "AloudDetachReminder", "SelectText", "ScrollAnimation", "ImageClick",
     "DisableBack", "TitleAddition",
 ]:
-    OPS.append((READ, "Setting", "ReadSetting." + key))
+    OPS.append((READ, "Setting", f"ReadSetting.{key}"))
+
+# === 第 3 轮：其他 / 封面 / 下载 / 备份 / 隐私 / 漫画 ===
+for file, keys in [
+    (OTHER, [
+        "other.update_to_variant_title", "other.update_endpoint_title",
+        "other.auto_check_update_on_start_title", "other.web_service_auto_start",
+        "other.pt_auto_refresh", "other.pt_default_read", "other.book_tree_uri_t",
+        "other.media_button_on_exit_title", "other.read_aloud_by_media_button_title",
+        "other.ignore_audio_focus_title", "other.anti_alias",
+        "other.show_add_to_shelf_alert_title", "other.background_battery_optimization_title",
+        "other.web_service_wake_lock", "other.source_edit_text_max_line",
+    ]),
+    (COVER, [
+        "cover.network_book_badge_setting", "cover.cover_info_orientation",
+        "cover.default_color", "cover.cover_show_stroke",
+        "cover.text_color.day", "cover.text_shadow_color.day",
+        "cover.cover_show_name.day", "cover.cover_show_author.day",
+        "cover.text_color.night", "cover.text_shadow_color.night",
+        "cover.cover_show_name.night", "cover.cover_show_author.night",
+    ]),
+    (DOWNLOAD, [
+        "download.pre_download", "download.pre_download_prev",
+        "download.cache_book_threads_num_title", "download.image_retain_number",
+        "download.shrink_database", "download.cache_maintenance_title",
+    ]),
+    (BACKUP, [
+        "backup.webdav_device_name", "backup.test_sync_t", "backup.sync_book_progress_t",
+        "backup.sync_book_progress_plus_t", "backup.auto_check_new_backup_t",
+        "backup.backup_sync_mode", "backup.backup_path", "backup.restore_ignore",
+        "backup.backup_ignore", "backup.menu_import_old_version", "backup.only_latest_backup_t",
+    ]),
+    (PRIVATE, [
+        "private.private_verify_on_enter_group", "private.private_verify_on_open_book",
+        "private.private_verify_on_app_start", "private.private_unlock_scope_title",
+        "private.private_background_grace_title", "private.notification_permission",
+        "private.background_permission", "private.firebase_enable_title",
+    ]),
+    (MANGA, [
+        "manga.manga_config_default_padding", "manga.manga_reader_wide_page",
+        "manga.manga_reader_zoom_start", "manga.manga_reader_double_page_cover_single",
+        "manga.manga_reader_double_page_shift", "manga.manga_reader_long_press_save",
+        "manga.manga_reader_reverse_volume", "manga.manga_reader_auto_speed",
+        "manga.manga_reader_scroll_animation", "manga.manga_reader_image_fade",
+        "manga.background_color", "manga.manga_reader_eink",
+        "manga.manga_reader_eink_threshold", "manga.manga_reader_auto_offline_cache",
+        "manga.pre_download", "manga.pre_download_prev", "manga.download_cache_config",
+        "manga.manga_translation_automatic_global", "manga.ai_config",
+    ]),
+]:
+    for key in keys:
+        OPS.append((file, "SearchableSetting", f'"{key}"'))
 
 
 def main() -> int:
@@ -186,7 +243,7 @@ def main() -> int:
         check=True,
     )
     subprocess.run(["git", "add", "-A"], cwd=ROOT, check=True)
-    subprocess.run(["git", "commit", "-m", "prune: 设置项收敛（入口/主题/阅读）"], cwd=ROOT, check=True)
+    subprocess.run(["git", "commit", "-m", "prune: 设置项收敛到 90 以内"], cwd=ROOT, check=True)
     subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT, check=False)
     subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=False)
     print("-- 已提交并推送")
