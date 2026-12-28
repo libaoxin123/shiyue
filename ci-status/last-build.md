@@ -1,6 +1,6 @@
-run: 52290068767
+run: 52293205343
 result: success
-time: 2026-12-28T12:09:09Z
+time: 2026-12-28T12:28:32Z
 
 ## error excerpt
 ```
@@ -38,20 +38,20 @@ time: 2026-12-28T12:09:09Z
 ```
 ## prune log
 ```
- * branch            main       -> FETCH_HEAD
-[main b476252] prune(batch9b): 回滚 9a 误删的主题文件
- 4 files changed, 438 insertions(+), 6 deletions(-)
- create mode 100644 app/src/main/java/io/legado/app/ui/theme/CouiTheme.kt
- create mode 100644 app/src/main/java/io/legado/app/ui/theme/MochiTheme.kt
- create mode 100644 app/src/main/java/io/legado/app/ui/theme/OxygenTheme.kt
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   6bd9734..b476252  HEAD -> main
-PRUNE_INFO 历史提交 d440a1e5 不在本地，尝试补回
-PRUNE_RESTORE ThemeColorSchemeOverride.kt, CouiTheme.kt, MochiTheme.kt, OxygenTheme.kt
-PRUNE_DONE 批次 9b 已提交
+   e3fb0f1..4bd405e  HEAD -> main
+PRUNE_EDIT override-miuix-controller
+PRUNE_EDIT override-provider
+PRUNE_EDIT miuix-wrapper
+PRUNE_ADD mochi-scroll-local
+PRUNE_DEL CouiTheme.kt
+PRUNE_DEL MochiTheme.kt
+PRUNE_DEL OxygenTheme.kt
+PRUNE_SUMMARY 改动 7 处，warnings=[]
+PRUNE_DONE 批次 9c 已提交
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -66,14 +66,14 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
+> Task :app:compressAppCoreDebugJavaRes
 > Task :app:mergeAppCoreDebugJavaResource
 > Task :app:dexBuilderAppCoreDebug
 > Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_16-1798459260570.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_17-1798460440793.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -83,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 47s
-171 actionable tasks: 95 executed, 76 from cache
+BUILD SUCCESSFUL in 7m 42s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
