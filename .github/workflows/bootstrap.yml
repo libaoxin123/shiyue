@@ -44,23 +44,19 @@ jobs:
         with:
           ref: main
 
-      - name: Diagnose submodules
+      - name: Init pinned submodules
         run: |
-          mkdir -p ci-status
-          {
-            echo "## submodules"
-            git submodule status 2>&1 || true
-            echo "## remotes"
-            awk '/url =/{print $3}' .gitmodules | while read -r u; do
-              echo "-- $u"
-              git ls-remote "$u" HEAD 2>&1 | head -3 || echo "LS-REMOTE FAILED"
-            done
-          } > /tmp/diag.txt 2>&1
-          cat /tmp/diag.txt
-
-      - name: Init submodules
-        run: |
-          git submodule update --init --recursive 2>&1 | tee -a /tmp/diag.txt
+          set -euo pipefail
+          while read -r name url sha; do
+            echo "== $name @ $sha"
+            rm -rf "modules/$name"
+            git clone -q "$url" "modules/$name"
+            git -C "modules/$name" checkout -q "$sha"
+          done <<'EOF'
+          miuix https://github.com/HapeLee/miuix.git 3c31e236eb9205d10c5c71ef3cfc69abd84ba075
+          coui https://github.com/HapeLee/COUI-Kit.git 25b4e6cc326a69237bca4d562cf0eb0ad762785a
+          mochi https://github.com/HapeLee/mochi-compose.git 6e76e36ebac607ec692a37eccc9a2e8a9bf0335e
+          EOF
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -80,7 +76,7 @@ jobs:
       - name: Assemble appCore debug
         run: |
           chmod +x gradlew
-          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreDebug -PenableAbiSplits=false --no-daemon --no-configuration-cache 2>&1 | tee -a /tmp/diag.txt
+          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreDebug -PenableAbiSplits=false --no-daemon --no-configuration-cache 2>&1 | tee /tmp/build.log
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -99,7 +95,7 @@ jobs:
             echo "time: $(date -u +%FT%TZ)"
             echo
             echo '```'
-            tail -120 /tmp/diag.txt 2>/dev/null || echo "no diag"
+            tail -80 /tmp/build.log 2>/dev/null || echo "no build log"
             echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
