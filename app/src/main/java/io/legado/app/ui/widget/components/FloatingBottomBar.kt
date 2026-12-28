@@ -115,18 +115,12 @@ fun RowScope.FloatingBottomBarItem(
 ) {
     val scale = LocalFloatingBottomBarTabScale.current
     val interactive = enabled && LocalFloatingBottomBarTabInteractive.current
-    val isCoui = false
-    val interaction = if (isCoui && interactive) {
-        val source = remember { MutableInteractionSource() }
-        Modifier
-            .couiNavigationFeedback(LegadoTheme.isDark, source)
-            .selectable(selected, source, indication = null, role = Role.Tab, onClick = onClick)
-    } else if (interactive) {
+    val interaction = if (interactive) {
         Modifier.clickable(interactionSource = null, indication = null, role = Role.Tab, onClick = onClick)
     } else Modifier
     Column(
         modifier
-            .clip(if (isCoui) CouiCapsuleShape else ContinuousCapsule)
+            .clip(ContinuousCapsule)
             // 背景采样副本与隐藏的导航项不能保留触摸节点，alpha=0 不会取消命中。
             .then(interaction)
             .fillMaxHeight()
@@ -136,7 +130,7 @@ fun RowScope.FloatingBottomBarItem(
                 scaleX = currentScale
                 scaleY = currentScale
             },
-        verticalArrangement = Arrangement.spacedBy(if (isCoui) 2.dp else 1.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(1.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
         content = content
     )
@@ -170,7 +164,7 @@ fun FloatingBottomBar(
     val barHeight = if (isCoui) lerp(56f, 64f, compactProgress).dp else 64.dp
     val materialBackdrop = backdrop.takeIf { engine == ComposeEngine.Material && isBlurEnabled }
     val miuixGlass = false && isBlurEnabled && LocalMiuixBarBackdrop.current != null
-    val mochiBackdrop = if (false && isBlurEnabled) LocalMochiBackdrop.current else null
+    val mochiBackdrop = null
     val customColors = themeSettings.customColors(LegadoTheme.isDark)
     val hasCustomColors = themeSettings.appTheme == "12" &&
         themeSettings.enableDeepPersonalization && (true || themeSettings.useMiuixMonet)
@@ -183,8 +177,6 @@ fun FloatingBottomBar(
         Color(customColors.secondary).copy(
             alpha = if (isBlurEnabled) themeSettings.bottomBarBlurAlpha / 100f else 1f
         )
-    } else if (false) {
-        CouiTheme.colorScheme.surface
     } else if (isBlurEnabled) {
         LegadoTheme.colorScheme.surfaceContainer.copy(
             alpha = themeSettings.bottomBarBlurAlpha / 100f

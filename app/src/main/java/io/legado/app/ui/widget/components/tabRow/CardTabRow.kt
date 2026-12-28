@@ -63,12 +63,7 @@ fun CardTabRow(
     tabEndContent: (@Composable (Int) -> Unit)? = null,
     scrollable: Boolean = false,
 ) {
-    if (false && ThemeResolver.isCouiSupported() &&
-        onTabLongClick == null && tabEndContent == null
-    ) {
-        AppCouiTabRow(tabTitles, selectedTabIndex, onTabSelected, modifier, scrollable)
-        return
-    }
+    
 
     val simpleTabs = !scrollable && onTabLongClick == null && tabEndContent == null
     if (simpleTabs && isMiuixHyperOs4Enabled() &&
@@ -88,39 +83,7 @@ fun CardTabRow(
         return
     }
 
-    val useMochi = false
-    if (useMochi && simpleTabs) {
-        if (tabTitles.isEmpty()) return
-        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-        val lastIndex = tabTitles.lastIndex
-        val visualIndex = if (rtl) lastIndex - selectedTabIndex else selectedTabIndex
-        val titles = remember(tabTitles, rtl) {
-            (if (rtl) tabTitles.asReversed() else tabTitles).toImmutableList()
-        }
-        MochiSegmentedControl(
-            selectedIndex = visualIndex,
-            onSelect = { onTabSelected(if (rtl) lastIndex - it else it) },
-            items = titles,
-            modifier = modifier
-                .fillMaxWidth()
-                .selectableGroup()
-                .onKeyEvent { event ->
-                    val next = when (event.key) {
-                        Key.DirectionLeft -> visualIndex - 1
-                        Key.DirectionRight -> visualIndex + 1
-                        Key.MoveHome -> if (rtl) lastIndex else 0
-                        Key.MoveEnd -> if (rtl) 0 else lastIndex
-                        else -> return@onKeyEvent false
-                    }.coerceIn(0, lastIndex)
-                    if (event.type == KeyEventType.KeyDown && next != visualIndex) {
-                        onTabSelected(if (rtl) lastIndex - next else next)
-                    }
-                    true
-                }
-                .focusable(),
-        )
-        return
-    }
+    
 
     val scrollState = rememberScrollState()
     val tabWidths = remember(tabTitles) { mutableStateMapOf<Int, Int>() }
@@ -190,17 +153,14 @@ fun CardTabRow(
                         }
                 } else Modifier.weight(1f))
                     .then(
-                        if (useMochi) Modifier.mochiPressDeform(scale = 0.98f, follow = 0.dp)
-                        else Modifier
-                    )
+                        Modifier)
                     .semantics {
                         role = Role.Tab
                         this.selected = selected
                     },
                 containerColor = containerColor,
                 contentColor = contentColor,
-                cornerRadius = if (useMochi) 50.dp else 12.dp
-            ) {
+                cornerRadius = 12.dp) {
                 Box(
                     modifier = Modifier
                         .then(if (scrollable) Modifier else Modifier.fillMaxWidth())

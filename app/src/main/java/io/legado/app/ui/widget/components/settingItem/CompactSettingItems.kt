@@ -167,23 +167,14 @@ fun CompactSwitchSettingItem(
         semanticToggleState = checked,
         onClick = { if (enabled) onCheckedChange(!checked) },
         trailingContent = {
-            if (false || false) {
-                TinySwitch(
-                    checked = checked,
-                    onCheckedChange = onCheckedChange,
-                    enabled = enabled,
-                    includeStateSemantics = false,
-                )
-            } else {
-                Switch(
-                    modifier = Modifier
-                        .scale(0.8f)
-                        .clearAndSetSemantics { },
-                    checked = checked,
-                    onCheckedChange = onCheckedChange,
-                    enabled = enabled,
-                )
-            }
+                        Switch(
+                modifier = Modifier
+                    .scale(0.8f)
+                    .clearAndSetSemantics { },
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                enabled = enabled,
+            )
         }
     )
 }

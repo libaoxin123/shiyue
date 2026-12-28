@@ -218,13 +218,7 @@ fun ReadBookRouteScreen(
     )
     val effectsReady = remember(viewModel) { CompletableDeferred<Unit>() }
     val menuBackdrop = rememberLayerBackdrop()
-    val selectionBackdrop = if (!isEInkMode && false &&
-        appUiConfiguration.theme.useHyperOs4Components &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    ) {
-        val layer = rememberGraphicsLayer()
-        remember(layer) { ReaderSelectionBackdrop(layer) }
-    } else null
+    val selectionBackdrop = null
     val selectionMenuState = controller.textMenuState.collectAsStateWithLifecycle()
     val menuHazeState = remember { HazeState() }
     val useMenuHazeSource = !isEInkMode && (state.menuConfig.readMenuTopBarBlurMode == ReadMenuBlurMode.Haze ||

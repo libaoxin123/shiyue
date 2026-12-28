@@ -128,38 +128,7 @@ fun RowScope.AppNavigationBarItem(
     val configuration = LocalAppUiConfiguration.current
     val isEInkTheme = configuration.isEInkTheme
     val eInkOutlineColor = LegadoTheme.colorScheme.onSurface
-    if (false) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            val itemColors = if (isEInkTheme) {
-                io.oxygenx.ui.navigation.NavigationBarDefaults.colors(
-                    containerColor = LegadoTheme.colorScheme.surface,
-                    dividerColor = LegadoTheme.colorScheme.outline.copy(alpha = 0.4f),
-                    selectedContent = LegadoTheme.colorScheme.onSurface,
-                    unselectedContent = LegadoTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                io.oxygenx.ui.navigation.NavigationBarDefaults.colors()
-            }
-            OxygenNavigationBarItem(
-                selected = selected,
-                onClick = onClick,
-                modifier = modifier,
-                colors = itemColors,
-                label = if (m3ShowLabel && (m3AlwaysShowLabel || selected)) {
-                    { io.legado.app.ui.widget.components.text.AppText(labelString) }
-                } else null,
-                icon = {
-                    EInkSelectedIndicatorBox(
-                        selected = isEInkTheme && selected,
-                        outlineColor = eInkOutlineColor,
-                        content = m3Icon,
-                    )
-                },
-            )
-        }
-        return
-    }
-    val isMiuix = false
+    
     val useCustomIconBox =
         useCustomIcon && configuration.appShell.useFloatingBottomBar
 
@@ -202,15 +171,6 @@ fun RowScope.AppNavigationBarItem(
             }
             m3Icon()
         }
-    } else if (isMiuix && useCustomIcon) {
-        MiuixCustomNavigationBarItem(
-            selected = selected,
-            onClick = onClick,
-            modifier = modifier,
-            labelString = labelString,
-            showLabel = m3ShowLabel && (m3AlwaysShowLabel || selected),
-            icon = m3Icon,
-        )
     } else when (LegadoTheme.composeEngine) {
         ComposeEngine.Miuix -> {
             MiuixNavigationBarItem(

@@ -71,8 +71,7 @@ fun AppScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = if (false) io.oxygenx.theme.OxygenTheme.colorScheme.onSurface
-        else contentColorFor(MiuixTheme.colorScheme.surface),
+    contentColor: Color = contentColorFor(MiuixTheme.colorScheme.surface),
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     alwaysDrawBehindBars: Boolean = false,
     /**
@@ -111,18 +110,8 @@ fun AppScaffold(
         topBar != null && themeSettings.topBarButtonStyle == "liquid"
     val backdropBaseColor = LegadoTheme.colorScheme.background
     // COUI 的顶栏材质是外观的一部分，不再受 enableBlur 控制。
-    val couiBackdrop = if (false && ThemeResolver.isCouiSupported() &&
-        nativeSamplingSupported && topBar != null
-    ) {
-        rememberCouiBackdrop {
-            drawRect(backdropBaseColor)
-            drawContent()
-        }
-    } else null
-    val couiTopBarHost = if (false && topBar != null) {
-        val view = LocalView.current
-        remember(couiBackdrop, view) { AppCouiTopBarHost(couiBackdrop, view) }
-    } else null
+    val couiBackdrop = null
+    val couiTopBarHost = null
     val density = LocalDensity.current
     val miuixEngine = false
     val miuixSurfaceColor = MiuixTheme.colorScheme.surface
@@ -133,25 +122,16 @@ fun AppScaffold(
         // The scaffold surface sits outside this recording. Match its visible base color.
         rememberMiuixLayerBackdrop(backgroundColor = miuixSurfaceColor)
     } else null
-    val mochiTopBarGlassEnabled = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiTopBarLiquidGlass
-    val mochiScrollBlur = false &&
         nativeSamplingSupported && topBar != null && themeSettings.mochiScrollEdgeBlurEnabled
-    val mochiScrollProgress = if (mochiScrollBlur) remember { mutableStateOf<() -> Float>({ 1f }) } else null
-    val mochiBackdrop = if (mochiTopBarGlassEnabled) {
-        rememberMochiBackdrop(backdropBaseColor)
-    } else null
+    val mochiScrollProgress = null
+    val mochiBackdrop = null
     val mochiRegistry = LocalMochiBackdropRegistry.current
     val mochiOwner = remember { Any() }
-    if (false) {
-        DisposableEffect(mochiRegistry, mochiBackdrop) {
-            mochiRegistry?.register(mochiOwner, mochiBackdrop)
-            onDispose { mochiRegistry?.unregister(mochiOwner) }
-        }
-    }
+    
     val contentDrawsBehindBars =
         alwaysDrawBehindBars || hazeState != null || miuixBarBlur || mochiBackdrop != null ||
-            mochiScrollBlur || couiBackdrop != null
+            false || couiBackdrop != null
 
     val containerColor = if (hasImageBg) {
         Color.Transparent
@@ -198,7 +178,7 @@ fun AppScaffold(
         },
     ) {
         Box(modifier = modifier.fillMaxSize()) {
-            if (mochiBackdrop == null && !mochiScrollBlur && couiBackdrop == null) {
+            if (mochiBackdrop == null && !false && couiBackdrop == null) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -217,21 +197,7 @@ fun AppScaffold(
                 modifier = Modifier.fillMaxSize(),
                 topBar = {
                     if (topBar != null) {
-                        if (false) {
-                            val materials = MochiTheme.materials.let {
-                                if (mochiScrollBlur) it else it.copy(scrollEdge = null)
-                            }
-                            val barMaterials = if (mochiTopBarGlassEnabled) {
-                                materials.copy(control = MochiGlassDefaults.Regular)
-                            } else {
-                                materials.copy(bar = null, control = null)
-                            }
-                            MochiMaterialsScope(barMaterials) { topBar() }
-                        } else if (false) {
-                            CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
-                        } else {
-                            topBar()
-                        }
+                                                topBar()
                     }
                 },
                 bottomBar = { bottomBar?.invoke() },
@@ -278,7 +244,7 @@ fun AppScaffold(
                                     .consumeWindowInsets(scaffoldPadding)
                             )
                     ) {
-                        if (mochiBackdrop != null || mochiScrollBlur || couiBackdrop != null) {
+                        if (mochiBackdrop != null || false || couiBackdrop != null) {
                             BackgroundImageContent(isDark = isDark, hazeState = hazeState)
                         }
                         content(

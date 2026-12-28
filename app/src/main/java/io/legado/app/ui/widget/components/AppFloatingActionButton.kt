@@ -125,28 +125,15 @@ private fun FloatingActionButtonByEngine(
     contentColor: Color?,
     content: (@Composable () -> Unit)?,
 ) {
-    val isMiuix = false
     val uiConfig = LocalAppUiConfiguration.current
     val isEInkTheme = uiConfig.isEInkTheme
     val eInkOutlineColor = LegadoTheme.colorScheme.onSurface
     val fabContent: @Composable () -> Unit = {
         if (icon != null) {
-            if (isMiuix) {
-                MiuixIcon(
-                    imageVector = icon,
-                    contentDescription = tooltipText,
-                    tint = if (isEInkTheme) {
-                        contentColor ?: eInkOutlineColor
-                    } else {
-                        contentColor ?: containerColor ?: LegadoTheme.colorScheme.primaryContainer
-                    }
-                )
-            } else {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = tooltipText,
-                )
-            }
+                        Icon(
+                imageVector = icon,
+                contentDescription = tooltipText,
+            )
 
         } else {
             content?.invoke()

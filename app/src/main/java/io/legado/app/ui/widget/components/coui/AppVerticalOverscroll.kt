@@ -13,7 +13,7 @@ import io.legado.app.ui.theme.LegadoTheme
 
 @Composable
 private fun useCouiVerticalOverscroll(): Boolean {
-    if (true) return false
+    return false
     val refreshRate = LocalView.current.display?.refreshRate ?: return false
     return refreshRate.isFinite() && refreshRate > 0f
 }

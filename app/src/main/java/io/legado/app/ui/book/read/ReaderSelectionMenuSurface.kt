@@ -81,22 +81,11 @@ internal fun ReaderSelectionMenuSurface(
     elevation: Dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    if (false &&
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-        LocalAppUiConfiguration.current.theme.useHyperOs4Components
-    ) {
-        val surface = glassSurface(
-            backdrop = LocalReaderSelectionBackdrop.current?.takeIf { it.hasRecordedContent },
-            visuals = GlassPopupDefaults.visuals(),
-        )
-        Column(modifier.then(surface(RoundedCornerShape(cornerRadius))), content = content)
-    } else {
         NormalCard(
-            modifier = modifier,
-            cornerRadius = cornerRadius,
-            elevation = elevation,
-            containerColor = LegadoTheme.colorScheme.surfaceBright,
-            content = content,
-        )
-    }
+        modifier = modifier,
+        cornerRadius = cornerRadius,
+        elevation = elevation,
+        containerColor = LegadoTheme.colorScheme.surfaceBright,
+        content = content,
+    )
 }

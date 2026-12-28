@@ -76,7 +76,6 @@ fun SelectionItemCard(
     editContentDescription: String? = null,
     moreContentDescription: String? = null
 ) {
-    val isMiuix = false
     // 多选行只保留卡片一个焦点：名称（含副标题）提升为卡片描述，
     // 由 Checkbox 角色承载勾选态，一次读完“未勾选，名称”。
     val a11yDescription = contentDescription
@@ -84,13 +83,12 @@ fun SelectionItemCard(
     val animatedContainerColor by animateColorAsState(
         targetValue = if (isSelected)
             selectedContainerColor
-                ?: if (isMiuix) LegadoTheme.colorScheme.secondaryContainer else LegadoTheme.colorScheme.secondaryContainer
+                ?: LegadoTheme.colorScheme.secondaryContainer
         else
             containerColor
-                ?: if (isMiuix) LegadoTheme.colorScheme.surfaceContainer else LegadoTheme.colorScheme.surfaceContainerLow,
+                ?: LegadoTheme.colorScheme.surfaceContainerLow,
         animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
-        label = "CardColor"
-    )
+        label = "CardColor")
 
     GlassCard(
         onClick = onToggleSelection,

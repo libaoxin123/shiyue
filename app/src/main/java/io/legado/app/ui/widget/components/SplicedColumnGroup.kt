@@ -104,70 +104,10 @@ fun SplicedColumnGroup(
         )
     }
 
-    if (false) {
-        val couiGroup = remember { CouiSettingsGroupState() }
-        val groupContent: @Composable ColumnScope.() -> Unit = {
-            CompositionLocalProvider(LocalCouiSettingsGroup provides couiGroup) {
-                items()
-            }
-        }
-        val customShape = themeSettings.disableSplicedColumnGroupCornerRadius ||
-            themeSettings.overrideBaseCardCornerRadius
-        val colors = CouiPageDefaults.themeColors()
-        val shape = if (customShape) CouiShape(cornerRadius, cornerWeight = 3f) else CouiPageDefaults.shape
-        val topSpacing = if (title.isEmpty()) CouiPageDefaults.groupSpacing else CouiPageDefaults.categoryTopSpacing
-        // The surrounding list supplies the outer page margin. Keep only the row/header inset here.
-        Column(modifier.fillMaxWidth().padding(top = topSpacing)) {
-            if (title.isNotEmpty()) {
-                CouiText(
-                    text = title,
-                    kind = CouiTextKind.GroupTitle,
-                    color = colors.summary,
-                    modifier = Modifier
-                        .padding(horizontal = CouiPageDefaults.rowPadding, vertical = 8.dp)
-                        .semantics { heading() },
-                )
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onPlaced { couiGroup.coordinates = it }
-                    .clip(shape)
-                    .background(colors.card)
-                    .then(border?.let { Modifier.border(it, shape) } ?: Modifier)
-                    .appContainerBackground(AppContainerBackgroundType.Large),
-                content = groupContent,
-            )
-        }
-        return
-    }
+    
 
     Column(modifier = modifier.padding(top = 8.dp, bottom = 8.dp)) {
-        if (false) {
-            if (title.isNotEmpty()) MochiListSectionHeader(title)
-            val shape = MochiRoundedRectangle(cornerRadius)
-            val colors = MochiListDefaults.colors()
-            MochiListCard(
-                modifier = Modifier
-                    .clip(shape)
-                    .then(border?.let { Modifier.border(it, shape) } ?: Modifier)
-                    .background(colors.container)
-                    .appContainerBackground(AppContainerBackgroundType.Large),
-                colors = MochiListDefaults.colors(
-                    container = Color.Transparent,
-                    divider = if (enableItemDivider && themeSettings.itemDividerColor != 0) {
-                        Color(themeSettings.itemDividerColor)
-                    } else {
-                        colors.divider
-                    },
-                ),
-            ) {
-                CompositionLocalProvider(LocalMochiSettingsGroup provides true) {
-                    items()
-                }
-            }
-            return@Column
-        }
+        
 
         if (title.isNotEmpty()) {
             AdaptiveTitle(

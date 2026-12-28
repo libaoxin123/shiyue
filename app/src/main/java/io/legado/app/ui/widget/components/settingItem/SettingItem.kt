@@ -110,10 +110,9 @@ fun SettingItem(
     val hasChoiceMenu = menuOptions != null && menuSelect != null
     val isExpandable = expandContent != null && onExpandChange != null
     val mochiGrouped = LocalMochiSettingsGroup.current
-    val isCoui = false
-    val grouped = mochiGrouped || (isCoui && LocalCouiSettingsGroup.current != null)
-    val couiColors = if (isCoui) CouiPageDefaults.themeColors() else null
-    val trailingOption = option.takeIf { isCoui && trailingContent == null && !isExpandable }
+    val grouped = mochiGrouped || (false && LocalCouiSettingsGroup.current != null)
+    val couiColors = null
+    val trailingOption = option.takeIf { false && trailingContent == null && !isExpandable }
     val useOptionAnchor = false &&
         hasChoiceMenu && trailingContent == null && option != null
     // 受控弹层：本行负责开合与锚点位置，四引擎入口只渲染弹层，不包可点节点。
@@ -136,9 +135,9 @@ fun SettingItem(
         }
     }
     val hasAction = onClick != null || onLongClick != null || hasChoiceMenu || isExpandable
-    val interactionSource = if (isCoui && hasAction) remember { MutableInteractionSource() } else null
+    val interactionSource = null
     val rowModifier = Modifier
-        .semantics(mergeDescendants = !isCoui || hasAction) {
+        .semantics(mergeDescendants = !false || hasAction) {
             semanticRole?.let { role = it }
             semanticStateDescription?.let { stateDescription = it }
             semanticToggleState?.let {
@@ -149,10 +148,10 @@ fun SettingItem(
         .then(if (interactionSource != null) {
             Modifier.couiButtonFeedback(interactionSource = interactionSource, enabled = enabled, list = true)
         } else Modifier)
-        .then(if (interactive && (!isCoui || hasAction)) {
+        .then(if (interactive && (!false || hasAction)) {
             Modifier.combinedClickable(
                 interactionSource = interactionSource,
-                indication = if (isCoui) null else LocalIndication.current,
+                indication = LocalIndication.current,
                 enabled = enabled,
                 role = semanticRole,
                 onClick = {
@@ -162,13 +161,10 @@ fun SettingItem(
                         else -> onClick?.invoke()
                     }
                 },
-                onLongClick = if (!isCoui || hasChoiceMenu || onLongClick != null) {
-                    {
-                        if (hasChoiceMenu) showMenu = true
-                        onLongClick?.invoke()
-                    }
-                } else null,
-            )
+                onLongClick = {
+                    if (hasChoiceMenu) showMenu = true
+                    onLongClick?.invoke()
+                })
         } else Modifier)
     val leading: (@Composable () -> Unit)? = if (painter != null || imageVector != null) {
         {
@@ -188,13 +184,8 @@ fun SettingItem(
                 description?.let {
                     AppText(
                         it,
-                        style = if (isCoui) rememberCouiTextStyle(CouiTextKind.ItemSummary)
-                        else LegadoTheme.typography.bodySmallEmphasized,
-                        fontFamily = if (isCoui) LegadoTheme.typography.bodySmallEmphasized.fontFamily else null,
-                        color = if (couiColors != null) {
-                            if (enabled) couiColors.summary else couiColors.disabled
-                        } else LegadoTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                    )
+                        style = LegadoTheme.typography.bodySmallEmphasized,
+                        fontFamily = LegadoTheme.colorScheme.onSurface.copy(alpha = 0.7f),)
                 }
                 if (option != null && trailingOption == null) {
                     Box {
@@ -237,13 +228,8 @@ fun SettingItem(
     val titleContent: @Composable () -> Unit = {
         AppText(
             text = title,
-            style = if (isCoui) rememberCouiTextStyle(CouiTextKind.ItemTitle)
-            else LegadoTheme.typography.titleMedium,
-            fontFamily = if (isCoui) LegadoTheme.typography.titleMedium.fontFamily else null,
-            color = if (couiColors != null) {
-                if (enabled) couiColors.title else couiColors.disabled
-            } else Color.Unspecified,
-        )
+            style = LegadoTheme.typography.titleMedium,
+            fontFamily = Color.Unspecified,)
     }
 
     SettingCard(
@@ -259,25 +245,14 @@ fun SettingItem(
         ),
     ) {
         Column {
-            if (isCoui) {
-                CouiItem(
-                    modifier = rowModifier,
-                    icon = leading,
-                    summary = supporting,
-                    trailing = trailing,
-                    enabled = enabled,
-                    title = titleContent,
-                )
-            } else {
-                ListItem(
-                    modifier = rowModifier,
-                    leadingContent = leading,
-                    supportingContent = supporting,
-                    trailingContent = trailing,
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    content = titleContent,
-                )
-            }
+                        ListItem(
+                modifier = rowModifier,
+                leadingContent = leading,
+                supportingContent = supporting,
+                trailingContent = trailing,
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                content = titleContent,
+            )
 
             if (isExpandable) {
                 AnimatedVisibility(

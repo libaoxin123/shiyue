@@ -122,13 +122,12 @@ private fun LibrariesContainer(
     padding: PaddingValues,
     onSelect: (String) -> Unit,
 ) {
-    val useMiuix = false
     LazyColumn(
         modifier = Modifier.fillMaxSize()
             .consumeWindowInsets(padding)
-            .padding(horizontal = if (useMiuix) 0.dp else 16.dp),
+            .padding(horizontal = 16.dp),
         contentPadding = padding,
-        verticalArrangement = Arrangement.spacedBy(if (useMiuix) 0.dp else 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items(libraries, key = LicenseLibrary::id) { library ->
             ClickableSettingItem(

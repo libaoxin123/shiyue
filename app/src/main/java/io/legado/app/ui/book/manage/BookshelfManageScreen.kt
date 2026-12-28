@@ -557,15 +557,13 @@ private fun BookshelfManageScreen(
                     stringResource(R.string.cache_download_failed, it)
                 }
                 val isSelected = selectedBookUrls.contains(book.bookUrl)
-                val isMiuix = false
                 val animatedContainerColor by animateColorAsState(
                     targetValue = if (isSelected)
                         LegadoTheme.colorScheme.secondaryContainer
                     else
-                        if (isMiuix) LegadoTheme.colorScheme.surfaceContainer else LegadoTheme.colorScheme.surfaceContainerLow,
+                        LegadoTheme.colorScheme.surfaceContainerLow,
                     animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
-                    label = "CardColor"
-                )
+                    label = "CardColor")
                 val exportMsg = remember(renderVersion, book.bookUrl) {
                     ExportBookService.exportMsg[book.bookUrl]
                 }

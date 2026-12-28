@@ -90,31 +90,10 @@ private fun ValueStepButton(
     icon: ImageVector,
     contentDescription: String,
 ) {
-    if (false) {
-        MochiIconButton(
-            onClick = onClick,
-            enabled = enabled,
-            size = SmallButtonSize,
-            style = MochiButtonStyle.Outlined,
-            modifier = Modifier
-                .keyboardClick(enabled, onClick)
-                .semantics(mergeDescendants = true) {
-                    this.contentDescription = contentDescription
-                },
-        ) {
-            AppIcon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(smallIconSize),
-                tint = LocalContentColor.current,
-            )
-        }
-    } else {
         SmallOutlinedButton(
-            onClick = onClick,
-            enabled = enabled,
-            icon = icon,
-            contentDescription = contentDescription,
-        )
-    }
+        onClick = onClick,
+        enabled = enabled,
+        icon = icon,
+        contentDescription = contentDescription,
+    )
 }

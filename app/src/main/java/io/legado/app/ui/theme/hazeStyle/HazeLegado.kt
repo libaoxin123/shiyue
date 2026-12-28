@@ -16,8 +16,7 @@ object HazeLegado {
     @Composable
     @ReadOnlyComposable
     fun ultraThinPlus(
-        containerColor: Color = if (false) MiuixTheme.colorScheme.surface else MaterialTheme.colorScheme.surface,
-    ): HazeBlurStyle = hazeLegado(
+        containerColor: Color = MaterialTheme.colorScheme.surface,): HazeBlurStyle = hazeLegado(
         containerColor = containerColor,
         lightAlpha = 0.0f,
         darkAlpha = 0.0f,
@@ -26,8 +25,7 @@ object HazeLegado {
     @Composable
     @ReadOnlyComposable
     fun ultraThin(
-        containerColor: Color = if (false) MiuixTheme.colorScheme.surface else MaterialTheme.colorScheme.surface,
-    ): HazeBlurStyle {
+        containerColor: Color = MaterialTheme.colorScheme.surface,): HazeBlurStyle {
         val blurAlpha = LocalAppUiConfiguration.current.theme.topBarBlurAlpha / 100f
         return hazeLegado(
             containerColor = containerColor,
@@ -39,8 +37,7 @@ object HazeLegado {
     @Composable
     @ReadOnlyComposable
     fun regular(
-        containerColor: Color = if (false) MiuixTheme.colorScheme.surface else MaterialTheme.colorScheme.surface,
-    ): HazeBlurStyle {
+        containerColor: Color = MaterialTheme.colorScheme.surface,): HazeBlurStyle {
         val blurAlpha = LocalAppUiConfiguration.current.theme.topBarBlurAlpha / 100f
         return hazeLegado(
             containerColor = containerColor,
@@ -52,10 +49,9 @@ object HazeLegado {
     @Composable
     @ReadOnlyComposable
     fun custom(
-        containerColor: Color = if (false) MiuixTheme.colorScheme.surface else MaterialTheme.colorScheme.surface,
+        containerColor: Color = MaterialTheme.colorScheme.surface,
         blurRadius: Int = LocalAppUiConfiguration.current.theme.topBarBlurRadius,
-        blurAlpha: Int = LocalAppUiConfiguration.current.theme.topBarBlurAlpha,
-    ): HazeBlurStyle = hazeLegado(
+        blurAlpha: Int = LocalAppUiConfiguration.current.theme.topBarBlurAlpha,): HazeBlurStyle = hazeLegado(
         containerColor = containerColor,
         blurRadius = blurRadius,
         lightAlpha = blurAlpha / 100f,
