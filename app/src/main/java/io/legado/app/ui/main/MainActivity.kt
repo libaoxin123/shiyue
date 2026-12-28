@@ -96,7 +96,6 @@ import io.legado.app.service.WebService
 import io.legado.app.ui.widget.components.modalBottomSheet.MarkdownSheet
 import io.legado.app.ui.about.UpdateDialog
 import io.legado.app.ui.book.audio.AudioPlayViewModel
-import io.legado.app.ui.book.video.enterVideoPip
 import io.legado.app.ui.book.read.ReadAloudControlsRequestBus
 import io.legado.app.ui.book.read.ReadBookInputHandler
 import io.legado.app.ui.book.read.ReadBookRouteHost
@@ -486,7 +485,6 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         super.onUserLeaveHint()
         if (!isVideoRouteOnTop) return
         if (!VideoPlay.state.value.isPlaying) return
-        enterVideoPip()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
