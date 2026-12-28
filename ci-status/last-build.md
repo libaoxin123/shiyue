@@ -1,6 +1,6 @@
-run: 52208554169
+run: 52208984212
 result: failure
-time: 2026-12-28T02:19:30Z
+time: 2026-12-28T02:22:55Z
 
 ```
 + set -e
@@ -19,43 +19,16 @@ time: 2026-12-28T02:19:30Z
 + git clone -q https://github.com/HapeLee/mochi-compose.git modules/mochi
 + git -C modules/mochi checkout -q 6e76e36ebac607ec692a37eccc9a2e8a9bf0335e
 + read -r name url sha
-+ ls modules/miuix
-+ head
-AGENTS.md
-CLAUDE.md
-LICENSE
-README.md
-assets
-baselineprofile
-build-logic
-build.gradle.kts
-docs
-example
 + echo '=== android sdk ==='
 === android sdk ===
 + export ANDROID_HOME=/usr/local/lib/android/sdk
 + ANDROID_HOME=/usr/local/lib/android/sdk
 + export ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
 + ANDROID_SDK_ROOT=/usr/local/lib/android/sdk
-+ echo 'sdk: /usr/local/lib/android/sdk'
-sdk: /usr/local/lib/android/sdk
-+ ls /usr/local/lib/android/sdk
-+ head
-build-tools
-cmake
-cmdline-tools
-extras
-licenses
-ndk
-packages-list.txt
-platform-tools
-platforms
 + yes
 + /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses
 yes: standard output: Broken pipe
 + /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --install platform-tools 'platforms;android-36' 'platforms;android-37.0' 'platforms;android-37.1' 'build-tools;36.0.0' 'build-tools;37.0.0'
-Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [=======================================] 100% Computing updates...             
-
 + echo '=== ui forks ==='
 === ui forks ===
 + python3 scripts/prepare-ui-forks.py
