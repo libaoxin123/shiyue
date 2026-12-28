@@ -1,6 +1,6 @@
-run: 52313395370
+run: 52319546102
 result: success
-time: 2026-12-28T14:26:21Z
+time: 2026-12-28T15:02:50Z
 
 ## error excerpt
 ```
@@ -23,18 +23,18 @@ time: 2026-12-28T14:26:21Z
 /tmp/prune.log-PRUNE_SAME 9g: ui/widget/components/button/AppButton.kt
 /tmp/prune.log-PRUNE_SAME 9g: 控件 when 已收敛
 /tmp/prune.log-=== prune-batch9h-repair.py ===
-/tmp/prune.log-[main e29a6e1] Revert "prune(batch9h): 重做全仓 when 收敛（保留 Compose 委托 import）"
-/tmp/prune.log- Date: Mon Dec 28 14:17:57 2026 +0000
-/tmp/prune.log- 36 files changed, 2982 insertions(+), 951 deletions(-)
-/tmp/prune.log-[main 098a6c9] prune(batch9h): 重做全仓 when 收敛（保留 Compose 委托 import）
-/tmp/prune.log- 36 files changed, 951 insertions(+), 2982 deletions(-)
-/tmp/prune.log-From https://github.com/libaoxin123/shiyue
-/tmp/prune.log- * [new branch]      dependabot/github_actions/actions/checkout-7 -> origin/dependabot/github_actions/actions/checkout-7
-/tmp/prune.log- * [new branch]      dependabot/github_actions/actions/upload-artifact-7 -> origin/dependabot/github_actions/actions/upload-artifact-7
-/tmp/prune.log- * [new branch]      dependabot/gradle/androidx.annotation-annotation-1.11.0 -> origin/dependabot/gradle/androidx.annotation-annotation-1.11.0
-/tmp/prune.log- * [new branch]      dependabot/gradle/androidx.biometric-biometric-1.4.0 -> origin/dependabot/gradle/androidx.biometric-biometric-1.4.0
-/tmp/prune.log- * [new branch]      dependabot/gradle/androidx.collection-collection-1.7.0 -> origin/dependabot/gradle/androidx.collection-collection-1.7.0
-/tmp/prune.log- * [new branch]      dependabot/gradle/androidx.core-core-ktx-1.20.0 -> origin/dependabot/gradle/androidx.core-core-ktx-1.20.0
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
+/tmp/prune.log-error: could not revert 098a6c9... prune(batch9h): 重做全仓 when 收敛（保留 Compose 委托 import）
+/tmp/prune.log-hint: After resolving the conflicts, mark them with
+/tmp/prune.log-hint: "git add/rm <pathspec>", then run
+/tmp/prune.log-hint: "git revert --continue".
+/tmp/prune.log-hint: You can instead skip this commit with "git revert --skip".
+/tmp/prune.log-hint: To abort and get back to the state before "git revert",
+/tmp/prune.log-hint: run "git revert --abort".
+/tmp/prune.log-hint: Disable this message with "git config set advice.mergeConflict false"
+/tmp/prune.log-PRUNE_WARN repair: 回滚冲突，跳过
+/tmp/prune.log-PRUNE_SAME repair: 9h 内容已收敛
 ```
 ## prune warn
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-PRUNE_9G unwrap: 单分支 when 1 处
-PRUNE_REPAIR import: ui/widget/components/tabRow/AppTabRowIconButton.kt 清掉 10 条引擎 import
-PRUNE_9G unwrap: 单分支 when 1 处
-PRUNE_REPAIR import: ui/widget/components/title/SmallTitle.kt 清掉 3 条引擎 import
-PRUNE_REPAIR: 重新应用 36 个文件
-=== prune-batch9h-repair2.py ===
-[main 1bf7fe6] fix(batch9h): 清理 when 合并后的重复局部声明
- 1 file changed, 1 deletion(-)
-Current branch main is up to date.
-To https://github.com/libaoxin123/shiyue
-   098a6c9..1bf7fe6  main -> main
-PRUNE_REPAIR2: app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt 删除重复声明 popupContainerColor（第 262 行，保留第 264 行）
+  - app/src/main/java/io/legado/app/ui/main/bookshelf/BookshelfScreen.kt(1处/1import)
+  - app/src/main/java/io/legado/app/ui/theme/AppTheme.kt(2处/2import)
+  - app/src/main/java/io/legado/app/ui/theme/MiuixBarEffects.kt(1处)
+  - app/src/main/java/io/legado/app/ui/theme/ThemeResolver.kt(1处)
+  - app/src/main/java/io/legado/app/ui/theme/hazeStyle/HazeLegado.kt(4处/2import)
+  - app/src/main/java/io/legado/app/ui/config/themeConfig/ThemeConfigScreen.kt(3处)
+  - app/src/main/java/io/legado/app/ui/book/read/ReadBookRouteScreen.kt(1处/1import)
+  - app/src/main/java/io/legado/app/ui/book/read/ReaderSelectionMenuSurface.kt(1处/1import)
+  - app/src/main/java/io/legado/app/ui/book/read/sheet/ReaderMoreActionsSheet.kt(1处/1import)
+  - app/src/main/java/io/legado/app/ui/book/manage/BookshelfManageScreen.kt(1处/2import)
+  - app/src/main/java/io/legado/app/ui/book/readaloud/ReadAloudBarCapsule.kt(5处)
+  - app/src/main/java/io/legado/app/ui/book/info/BookInfoScreen.kt(3处/1import)
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -81,7 +81,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798467620035.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798469733246.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 46s
+BUILD SUCCESSFUL in 6m 58s
 171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
