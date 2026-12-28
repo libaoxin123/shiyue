@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""拾阅批次 9e：组件基座收敛（图标 + 自适应边距）。
+"""拾阅批次 9e：组件基座收敛（图标 + 自适应间距）。
 
-- AppIcons.kt：30 处 `when (engine)` 全部折叠为 Material 图标，删掉 engine 属性
-- AdaptivePadding.kt：`if (composeEngine == Miuix) A else B` 折叠为 B，when 分支同理
+- AppIcons.kt：每个图标的 when(engine) 取 else（Material）分支，删掉 Oxygen/Miuix/Coui 三种取图；
+  mainDestination 只保留 Material 的 selected/unselected 两态。
+- AdaptivePadding.kt：所有 `if (composeEngine == ComposeEngine.Miuix) A else B` 取 B，
+  `bookshelfCoverScreenMargin` 恒为 16dp，沉浸网格分支按 Material 口径固定。
 """
 import pathlib
 import re
 import subprocess
 
 ROOT = pathlib.Path(".")
-WIDGET = "app/src/main/java/io/legado/app/ui/widget/components/"
-THEME = "app/src/main/java/io/legado/app/ui/theme/"
+ICONS = "app/src/main/java/io/legado/app/ui/widget/components/icon/AppIcons.kt"
+PADDING = "app/src/main/java/io/legado/app/ui/theme/AdaptivePadding.kt"
 changed, warnings = [], []
 
 
@@ -30,103 +32,110 @@ def match_brace(text, start):
     return -1
 
 
-def collapse_when(path, subject, label):
-    """把 `when (subject) { ... else -> X }` 折叠成 X，保留 else 分支原样。"""
-    p = ROOT / path
-    if not p.is_file():
-        print(f"PRUNE_WARN {label}: 文件不存在")
-        warnings.append(label)
-        return 0
+p = ROOT / ICONS
+if not p.is_file():
+    print("PRUNE_WARN app-icons: 文件不存在")
+    warnings.append("app-icons")
+else:
     src = p.read_text(encoding="utf-8")
-    n = 0
-    while True:
-        i = src.find(f"when ({subject}) {{")
-        if i < 0:
-            break
-        end = match_brace(src, i)
-        if end < 0:
-            print(f"PRUNE_WARN {label}: when 括号配对失败")
-            warnings.append(label)
-            break
-        block = src[i:end]
-        m = re.search(r"else\s*->", block)
-        if not m:
-            print(f"PRUNE_WARN {label}: when 缺 else")
-            warnings.append(label)
-            break
-        repl = block[m.end():block.rfind("}")].strip()
-        src = src[:i] + repl + src[end:]
-        n += 1
-    if n:
-        p.write_text(src, encoding="utf-8")
-        print(f"PRUNE_EDIT {label}（折叠 {n} 处 when）")
-        changed.append(label)
+    if "MiuixIcons" not in src and "CouiIcons" not in src:
+        print("PRUNE_SAME app-icons: 已是 Material 单实现")
     else:
-        print(f"PRUNE_SAME {label}")
-    return n
+        src = src.replace(
+            "fun leadingOrNull(icon: ImageVector): ImageVector? = when (engine) {\n"
+            "        ComposeEngine.Coui -> null\n"
+            "        else -> icon\n"
+            "    }",
+            "fun leadingOrNull(icon: ImageVector): ImageVector? = icon",
+        )
+        prop_re = re.compile(
+            r"get\(\) = when \(engine\) \{\n"
+            r"(?:            ComposeEngine\.\w+ -> [^\n]*\n)+"
+            r"            else -> ([^\n]+)\n"
+            r"        \}"
+        )
+        src, n_props = prop_re.subn(r"get() = \1", src)
+        anchor = "    fun mainDestination(destination: MainDestination, selected: Boolean): ImageVector {"
+        i = src.find(anchor)
+        if i >= 0:
+            line_start = src.rfind("\n", 0, i) + 1
+            end = match_brace(src, i)
+            new_body = '''    fun mainDestination(destination: MainDestination, selected: Boolean): ImageVector =
+        when (destination) {
+            MainDestination.Home -> if (selected) Icons.Default.Home else Icons.Outlined.Home
+            MainDestination.Bookshelf -> if (selected) {
+                Icons.AutoMirrored.Filled.LibraryBooks
+            } else {
+                Icons.AutoMirrored.Outlined.LibraryBooks
+            }
 
-
-def collapse_if_engine(path, label):
-    """`if (composeEngine == ComposeEngine.X) A else B` → B（逐行处理）。"""
-    p = ROOT / path
-    if not p.is_file():
-        print(f"PRUNE_WARN {label}: 文件不存在")
-        warnings.append(label)
-        return 0
-    lines = p.read_text(encoding="utf-8").splitlines(keepends=True)
-    out, n = [], 0
-    pat = re.compile(
-        r"^(?P<prefix>.*?)if \(composeEngine == ComposeEngine\.\w+\)\s*"
-        r"(?P<a>.+?)\s+else\s+(?P<b>.+?)\s*$"
-    )
-    for line in lines:
-        stripped = line.rstrip("\r\n")
-        m = pat.match(stripped)
-        if m:
-            out.append(m.group("prefix") + m.group("b") + "\n")
-            n += 1
-        elif re.match(r"^\s*composeEngine == ComposeEngine\.\w+ ->", stripped):
-            n += 1  # when 里的引擎分支整行删除
-            continue
+            MainDestination.Explore -> if (selected) Icons.Default.Explore else Icons.Outlined.Explore
+            MainDestination.Rss -> if (selected) Icons.Default.RssFeed else Icons.Outlined.RssFeed
+            MainDestination.My -> if (selected) Icons.Default.Person else Icons.Outlined.Person
+        }
+'''
+            src = src[:line_start] + new_body + src[end:]
         else:
-            out.append(line)
-    if n:
-        p.write_text("".join(out), encoding="utf-8")
-        print(f"PRUNE_EDIT {label}（处理 {n} 处引擎条件）")
-        changed.append(label)
+            print("PRUNE_WARN app-icons: mainDestination 锚点缺失")
+            warnings.append("app-icons-main")
+
+        src = src.replace(
+            "    private val engine: ComposeEngine\n        @Composable\n        get() = LegadoTheme.composeEngine\n\n",
+            "",
+        )
+        for line in (
+            "import com.itos.coui.icons.CouiIcons\n",
+            "import io.legado.app.ui.theme.ComposeEngine\n",
+            "import io.legado.app.ui.theme.LegadoTheme\n",
+            "import io.oxygenx.icons.material.MaterialSymbols\n",
+        ):
+            src = src.replace(line, "")
+        src = "\n".join(
+            ln for ln in src.split("\n")
+            if not ln.startswith("import top.yukonga.miuix.kmp.icon")
+        ) + ("\n" if src.endswith("\n") else "")
+        p.write_text(src, encoding="utf-8")
+        print(f"PRUNE_EDIT app-icons（属性 {n_props} 处）")
+        changed.append("app-icons")
+
+p = ROOT / PADDING
+if not p.is_file():
+    print("PRUNE_WARN adaptive-padding: 文件不存在")
+    warnings.append("adaptive-padding")
+else:
+    src = p.read_text(encoding="utf-8")
+    if "ComposeEngine" not in src:
+        print("PRUNE_SAME adaptive-padding: 已无引擎分支")
     else:
-        print(f"PRUNE_SAME {label}")
-    return n
-
-
-collapse_when(WIDGET + "icon/AppIcons.kt", "engine", "app-icons")
-
-p = ROOT / WIDGET / "icon/AppIcons.kt"
-src = p.read_text(encoding="utf-8")
-ENGINE_PROP = """    private val engine: ComposeEngine
-        @Composable
-        get() = LegadoTheme.composeEngine
-
-"""
-if ENGINE_PROP in src:
-    src = src.replace(ENGINE_PROP, "")
-    src = src.replace("import io.legado.app.ui.theme.ComposeEngine\n", "")
-    if "LegadoTheme." not in src:
-        src = src.replace("import io.legado.app.ui.theme.LegadoTheme\n", "")
-    p.write_text(src, encoding="utf-8")
-    print("PRUNE_EDIT app-icons-engine-prop")
-    changed.append("app-icons-engine-prop")
-
-collapse_when(THEME + "AdaptivePadding.kt", "composeEngine", "adaptive-padding-when")
-collapse_if_engine(THEME + "AdaptivePadding.kt", "adaptive-padding-if")
-
-p = ROOT / THEME / "AdaptivePadding.kt"
-src = p.read_text(encoding="utf-8")
-if "ComposeEngine." not in src and "import io.legado.app.ui.theme.LegadoTheme.composeEngine\n" in src:
-    src = src.replace("import io.legado.app.ui.theme.LegadoTheme.composeEngine\n", "")
-    p.write_text(src, encoding="utf-8")
-    print("PRUNE_EDIT adaptive-padding-import")
-    changed.append("adaptive-padding-import")
+        inline_re = re.compile(
+            r"if \(composeEngine == ComposeEngine\.Miuix\) "
+            r"([A-Za-z0-9_.\s+]+?) else ([A-Za-z0-9_.\s+]+)"
+        )
+        src, n_inline = inline_re.subn(r"\2", src)
+        src, n_multiline = re.subn(
+            r"val horizontal =\n        if \(composeEngine == ComposeEngine\.Miuix\) "
+            r"miuixHorizontal else m3Horizontal",
+            "val horizontal = m3Horizontal",
+            src,
+        )
+        src = src.replace(
+            "@Composable\nfun bookshelfCoverScreenMargin(): Dp = when (composeEngine) {\n"
+            "    ComposeEngine.Miuix, ComposeEngine.Coui -> 12.dp\n"
+            "    else -> 16.dp\n"
+            "}",
+            "@Composable\nfun bookshelfCoverScreenMargin(): Dp = 16.dp",
+        )
+        src = src.replace(
+            "    val sidePadding = when {\n"
+            "        edgeToEdge -> 0.dp\n"
+            "        composeEngine == ComposeEngine.Miuix -> 6.dp + horizontal\n"
+            "        else -> 4.dp + horizontal\n"
+            "    }",
+            "    val sidePadding = if (edgeToEdge) 0.dp else 4.dp + horizontal",
+        )
+        p.write_text(src, encoding="utf-8")
+        print(f"PRUNE_EDIT adaptive-padding（内联 {n_inline} 处，跨行 {n_multiline} 处）")
+        changed.append("adaptive-padding")
 
 print(f"PRUNE_SUMMARY 改动 {len(changed)} 处，warnings={warnings}")
 if not changed:
@@ -139,7 +148,7 @@ subprocess.run(
     check=True,
 )
 subprocess.run(["git", "add", "-A"], check=True)
-subprocess.run(["git", "commit", "-m", "prune(batch9e): 图标与自适应边距收敛为 Material"], check=True)
+subprocess.run(["git", "commit", "-m", "prune(batch9e): 图标与自适应间距收敛为 Material 单实现"], check=True)
 subprocess.run(["git", "pull", "--rebase", "origin", "main"], check=False)
 subprocess.run(["git", "push", "origin", "HEAD:main"], check=False)
 print("PRUNE_DONE 批次 9e 已提交")
