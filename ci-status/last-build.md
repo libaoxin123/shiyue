@@ -1,6 +1,6 @@
-run: 52474195677
-result: failure
-time: 2026-12-29T07:41:47Z
+run: 52475334277
+result: success
+time: 2026-12-29T07:53:36Z
 
 ## error excerpt
 ```
@@ -35,20 +35,6 @@ time: 2026-12-29T07:41:47Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
---
-/tmp/build.log:e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiPopover.kt:27:31 Unresolved reference 'rememberMochiOverlayBackdrop'.
-/tmp/build.log-e: file:///home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiPopover.kt:50:20 Unresolved reference 'rememberMochiOverlayBackdrop'.
-/tmp/build.log-
-/tmp/build.log-> Task :app:compileAppCoreDebugKotlin FAILED
-/tmp/build.log-> Task :app:copyRoomSchemas NO-SOURCE
-/tmp/build.log-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798529977742.json
-/tmp/build.log-
-/tmp/build.log-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
-/tmp/build.log-
-/tmp/build.log-FAILURE: Build failed with an exception.
-/tmp/build.log-
-/tmp/build.log-* What went wrong:
-/tmp/build.log-Execution failed for task ':app:compileAppCoreDebugKotlin' (registered by plugin 'com.android.internal.application').
 ```
 ## prune warn
 ```
@@ -60,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- * [new tag]         v0.1.63    -> v0.1.63
- * [new tag]         v0.1.64    -> v0.1.64
- * [new tag]         v0.1.65    -> v0.1.65
- * [new tag]         v0.1.66    -> v0.1.66
- * [new tag]         v0.1.67    -> v0.1.67
- * [new tag]         v0.1.68    -> v0.1.68
- * [new tag]         v0.1.69    -> v0.1.69
- * [new tag]         v0.1.70    -> v0.1.70
+   187db47..552601c  main -> main
+PRUNE_WARN 9l6b: TopBarOverflowMenu 已无玻璃锚点，跳过重写
+PRUNE_WARN 9l6b: SelectionBottomBar 未找到玻璃门禁注释段
+PRUNE_9L6B: TopBarOverflowMenu 55 -> 55 行, 删 MochiScrollBlurLocal.kt
+=== prune-batch9l6b-repair.py ===
+[main 925cd79] prune(batch9l6b-repair): 补回 rememberMochiOverlayBackdrop
+ 1 file changed, 16 insertions(+)
+ create mode 100644 app/src/main/java/io/legado/app/ui/theme/MochiOverlayBackdrop.kt
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   43cffef..da5b8ab  main -> main
-PRUNE_9L6B: TopBarOverflowMenu 98 -> 55 行, 删 MiuixNativeTopBar.kt/AppCouiTopBar.kt/MochiBackdropRegistry.kt/MochiScrollBlurLocal.kt
+   552601c..925cd79  main -> main
+PRUNE_9L6B_REPAIR: 补回 MochiOverlayBackdrop.kt（16 行）
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -88,16 +74,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-   > Kotlin compiler: UNRESOLVED_IMPORT
-       Kotlin compiler error
-         Unresolved reference 'rememberMochiOverlayBackdrop'.
-         Location: /home/runner/work/shiyue/shiyue/app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiPopover.kt:27
+> Task :app:compressAppCoreDebugJavaRes
+> Task :app:mergeAppCoreDebugJavaResource
+> Task :app:dexBuilderAppCoreDebug
+> Task :app:mergeProjectDexAppCoreDebug
+> Task :app:packageAppCoreDebug
+> Task :app:createAppCoreDebugApkListingFileRedirect
+> Task :app:assembleAppCoreDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798530452981.json
 
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -105,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 12s
-164 actionable tasks: 90 executed, 74 from cache
+BUILD SUCCESSFUL in 5m 55s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
