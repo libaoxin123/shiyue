@@ -1,6 +1,6 @@
-run: 52416394373
+run: 52425779125
 result: success
-time: 2026-12-29T00:32:35Z
+time: 2026-12-29T01:42:47Z
 
 ## error excerpt
 ```
@@ -29,12 +29,12 @@ time: 2026-12-29T00:32:35Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/AppTextField.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/SelectionBottomBar.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SplicedColumnGroup.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SelectionItemCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
-/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/modalBottomSheet/AppModalBottomSheet.kt
 ```
 ## prune warn
 ```
@@ -53,11 +53,11 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
  * [new tag]         v0.1.57    -> v0.1.57
  * [new tag]         v0.1.58    -> v0.1.58
  * [new tag]         v0.1.59    -> v0.1.59
+ * [new tag]         v0.1.60    -> v0.1.60
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   9952a40..d050e31  main -> main
-PRUNE_9L4: SelectionBottomBar 430 -> 224 行（import -10）
-PRUNE_9L4: ReadAloudBarCapsule 492 -> 458 行（import -11）
+   df80388..a249231  main -> main
+PRUNE_9L4C: FloatingBottomBar 560 -> 518 行（import -11）
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -81,7 +81,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798503978265.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798508080294.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 58s
+BUILD SUCCESSFUL in 7m 51s
 171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
