@@ -1,8 +1,11 @@
 package io.legado.app.ui.widget.components.text
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -29,9 +32,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import io.legado.app.domain.model.settings.TextAnimationLevel
 import io.legado.app.ui.theme.LocalAppUiConfiguration
-import ui.feice.mochi.effect.content.MochiBlurCrossfade
-import ui.feice.mochi.effect.content.MochiBlurTransition
-import ui.feice.mochi.effect.content.MochiBlurTransitions
 
 @Composable
 fun AnimatedText(
@@ -54,7 +54,7 @@ fun AnimatedText(
     style: TextStyle = LocalTextStyle.current
 ) {
     val level = LocalAppUiConfiguration.current.appShell.textAnimationLevel
-    val transition = remember(level) { level.blurTransition(MochiBlurTransitions.Counter) }
+    val motion = level.motionSpec()
     Row(
         modifier = modifier.clearAndSetSemantics { this.text = AnnotatedString(text) },
         verticalAlignment = Alignment.CenterVertically,
@@ -64,7 +64,7 @@ fun AnimatedText(
             AnimatedTextReplacement(
                 text = character,
                 level = level,
-                transition = transition,
+                motion = motion,
                 direction = 1,
             ) { target ->
                 AppText(
@@ -116,7 +116,7 @@ fun AnimatedTextLine(
     style: TextStyle = LocalTextStyle.current
 ) {
     val level = LocalAppUiConfiguration.current.appShell.textAnimationLevel
-    val transition = remember(level) { level.blurTransition(MochiBlurTransitions.Replace) }
+    val motion = level.motionSpec()
     val alignment = when (textAlign ?: style.textAlign) {
         TextAlign.Center -> Alignment.Center
         TextAlign.End -> Alignment.CenterEnd
@@ -128,7 +128,7 @@ fun AnimatedTextLine(
         text = text,
         modifier = modifier,
         level = level,
-        transition = transition,
+        motion = motion,
         alignment = alignment,
     ) { targetText ->
         val isCurrent = targetText == text
@@ -158,27 +158,21 @@ fun AnimatedTextLine(
     }
 }
 
-private fun TextAnimationLevel.blurTransition(base: MochiBlurTransition): MochiBlurTransition? =
-    when (this) {
-        TextAnimationLevel.Slide, TextAnimationLevel.Off -> null
-        TextAnimationLevel.Subtle -> base.copy(
-            blur = base.blur * 0.5f,
-            scale = 1f - (1f - base.scale) * 0.5f,
-            slide = base.slide * 0.5f,
-        )
-        TextAnimationLevel.Standard -> base
-        TextAnimationLevel.Strong -> base.copy(
-            blur = base.blur * 1.5f,
-            scale = 1f - (1f - base.scale) * 1.5f,
-            slide = base.slide * 1.25f,
-        )
-    }
+/** 文本切换动效：Mochi 的模糊交叉已删，改用 M3 的 fade + scale。 */
+private class TextMotionSpec(val initialScale: Float, val durationMillis: Int)
+
+private fun TextAnimationLevel.motionSpec(): TextMotionSpec? = when (this) {
+    TextAnimationLevel.Off, TextAnimationLevel.Slide -> null
+    TextAnimationLevel.Subtle -> TextMotionSpec(initialScale = 0.98f, durationMillis = 140)
+    TextAnimationLevel.Standard -> TextMotionSpec(initialScale = 0.95f, durationMillis = 180)
+    TextAnimationLevel.Strong -> TextMotionSpec(initialScale = 0.88f, durationMillis = 240)
+}
 
 @Composable
 private fun AnimatedTextReplacement(
     text: String,
     level: TextAnimationLevel,
-    transition: MochiBlurTransition?,
+    motion: TextMotionSpec?,
     modifier: Modifier = Modifier,
     direction: Int = 0,
     alignment: Alignment = Alignment.CenterStart,
@@ -186,14 +180,20 @@ private fun AnimatedTextReplacement(
 ) {
     when {
         level == TextAnimationLevel.Off -> Box(modifier, contentAlignment = alignment) { content(text) }
-        transition != null -> MochiBlurCrossfade(
+        motion != null -> AnimatedContent(
             targetState = text,
             modifier = modifier,
-            transition = transition,
-            direction = direction,
             contentAlignment = alignment,
-            content = content,
-        )
+            transitionSpec = {
+                (fadeIn(tween(motion.durationMillis)) +
+                    scaleIn(tween(motion.durationMillis), initialScale = motion.initialScale))
+                    .togetherWith(
+                        fadeOut(tween(motion.durationMillis / 2)) +
+                            scaleOut(tween(motion.durationMillis / 2), targetScale = motion.initialScale)
+                    )
+            },
+            label = "TextMotion",
+        ) { content(it) }
         else -> AnimatedContent(
             targetState = text,
             modifier = modifier,
