@@ -1,6 +1,6 @@
-run: 52477354314
+run: 52480440399
 result: success
-time: 2026-12-29T08:10:05Z
+time: 2026-12-29T08:28:30Z
 
 ## error excerpt
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-PRUNE_WARN 9l6b: TopBarOverflowMenu 已无玻璃锚点，跳过重写
-PRUNE_WARN 9l6b: SelectionBottomBar 未找到玻璃门禁注释段
-PRUNE_9L6B: TopBarOverflowMenu 55 -> 55 行, 删 MochiScrollBlurLocal.kt
-=== prune-batch9l6b-repair.py ===
-PRUNE_SAME 9l6b-repair: helper 已存在
-=== prune-batch9l6c.py ===
-[main 1a9bc70] prune(batch9l6c): 落地超 OS4 开关为 false，删顶栏模糊实现
- 10 files changed, 9 insertions(+), 212 deletions(-)
+=== prune-batch9l6d.py ===
+[main f75666d] prune(batch9l6d): 弹层族收敛到 Material 3
+ 7 files changed, 30 insertions(+), 463 deletions(-)
+ delete mode 100644 app/src/main/java/io/legado/app/ui/theme/MiuixBarEffects.kt
+ delete mode 100644 app/src/main/java/io/legado/app/ui/theme/MochiOverlayBackdrop.kt
+ delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/menuItem/MiuixGlassMenuHost.kt
+ delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiOverlayAccessibility.kt
+ delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiPopover.kt
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   9402529..1a9bc70  main -> main
-PRUNE_9L6C: 摘 isMiuixHyperOs4Enabled 8 处, MiuixBarEffects 156 -> 7 行
+   a8e7630..f75666d  main -> main
+PRUNE_9L6D: RoundDropdownMenu 353 -> 193 行, AppAnchoredPanel 87 -> 75 行, 删 MiuixGlassMenuHost.kt/MochiPopover.kt/MochiOverlayAccessibility.kt/MochiOverlayBackdrop.kt/MiuixBarEffects.kt
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,14 +74,14 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
+> Task :app:compressAppCoreDebugJavaRes
 > Task :app:mergeAppCoreDebugJavaResource
 > Task :app:dexBuilderAppCoreDebug
 > Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798531334397.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798532544812.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 33s
-171 actionable tasks: 95 executed, 76 from cache
+BUILD SUCCESSFUL in 5m 56s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
