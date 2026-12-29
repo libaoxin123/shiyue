@@ -30,7 +30,7 @@ fun SettingCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val composeEngine = LegadoTheme.composeEngine
-    if (false && LocalMochiSettingsGroup.current |    val baseColors = colors ?: CardDefaults.cardColors(
+    val baseColors = colors ?: CardDefaults.cardColors(
         containerColor = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
     )
