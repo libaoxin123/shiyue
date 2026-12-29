@@ -245,11 +245,7 @@ fun SettingItem(
 
     SettingCard(
         modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (mochiGrouped) Modifier.mochiListDivider(if (painter != null || imageVector != null) 56.dp else 16.dp)
-                else Modifier
-            ),
+            .fillMaxWidth(),
         cornerRadius = cornerRadius,
         colors = CardDefaults.cardColors(
             containerColor = color ?: if (grouped) Color.Transparent else LegadoTheme.colorScheme.surfaceContainerLow

@@ -124,13 +124,7 @@ fun TinySettingItem(
         else -> onClick
     }
     val rowLongClick = onLongClick.takeIf { enabled }
-    val pressModifier = if (
-        false && (rowClick != null || rowLongClick != null)
-    ) {
-        Modifier.mochiPressDeform(scale = 0.98f, follow = 0.dp)
-    } else {
-        Modifier
-    }
+    val pressModifier = Modifier
 
     NormalCard(
         onClick = rowClick,
