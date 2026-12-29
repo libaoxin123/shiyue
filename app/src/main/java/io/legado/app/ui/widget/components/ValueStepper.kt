@@ -23,9 +23,6 @@ import io.legado.app.ui.widget.components.button.series.smallIconSize
 import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.mochi.keyboardClick
-import ui.feice.mochi.basic.MochiButtonStyle
-import ui.feice.mochi.basic.MochiIconButton
-import ui.feice.mochi.theme.LocalContentColor
 
 @Composable
 fun ValueStepper(
@@ -90,31 +87,10 @@ private fun ValueStepButton(
     icon: ImageVector,
     contentDescription: String,
 ) {
-    if (false) {
-        MochiIconButton(
-            onClick = onClick,
-            enabled = enabled,
-            size = SmallButtonSize,
-            style = MochiButtonStyle.Outlined,
-            modifier = Modifier
-                .keyboardClick(enabled, onClick)
-                .semantics(mergeDescendants = true) {
-                    this.contentDescription = contentDescription
-                },
-        ) {
-            AppIcon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(smallIconSize),
-                tint = LocalContentColor.current,
-            )
-        }
-    } else {
-        SmallOutlinedButton(
-            onClick = onClick,
-            enabled = enabled,
-            icon = icon,
-            contentDescription = contentDescription,
-        )
-    }
+    SmallOutlinedButton(
+    onClick = onClick,
+    enabled = enabled,
+    icon = icon,
+    contentDescription = contentDescription,
+)
 }

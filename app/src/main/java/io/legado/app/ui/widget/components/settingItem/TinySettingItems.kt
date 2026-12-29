@@ -75,9 +75,6 @@ import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
 import io.legado.app.ui.widget.components.text.AppText
-import ui.feice.mochi.effect.elastic.mochiPressDeform
-import ui.feice.mochi.shape.MochiCapsule
-import ui.feice.mochi.shape.MochiRoundedRectangle
 
 /**
  * 滑块拖拽状态：宿主（如阅读菜单）可在任意滑块拖动时据此降低自身透明度。
@@ -548,11 +545,7 @@ private fun ColorModePill(
     val modeLabel = stringResource(R.string.day_night_switch)
     val mode = stringResource(if (isNightMode) R.string.night else R.string.day)
     val colorLabel = stringResource(R.string.select_color)
-    val pillShape = if (false) {
-        MochiCapsule
-    } else {
-        RoundedCornerShape(pillHeight)
-    }
+    val pillShape = RoundedCornerShape(pillHeight)
 
     Box(
         modifier = Modifier
@@ -788,11 +781,7 @@ private fun BgImageCard(
     modifier: Modifier = Modifier,
 ) {
     val hasImage = !bgImage.isNullOrBlank()
-    val shape = if (false) {
-        MochiRoundedRectangle(8.dp)
-    } else {
-        RoundedCornerShape(8.dp)
-    }
+    val shape = RoundedCornerShape(8.dp)
 
     Box(
         modifier = modifier

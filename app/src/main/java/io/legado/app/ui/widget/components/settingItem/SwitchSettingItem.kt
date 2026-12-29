@@ -4,12 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import com.itos.coui.input.CouiHapticFeedback
-import com.itos.coui.input.performCouiHapticFeedback
-import com.itos.coui.switch.Switch as CouiSwitch
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AdaptiveSwitch
 import io.legado.app.ui.widget.components.SplicedColumnDivider
@@ -26,9 +22,7 @@ fun SwitchSettingItem(
     modifier: Modifier = Modifier,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    val composeEngine = LegadoTheme.composeEngine
     SplicedColumnDivider()
-    val couiView = if (false) LocalView.current else null
     SettingItem(
         modifier = modifier,
         title = title,
@@ -40,28 +34,17 @@ fun SwitchSettingItem(
         semanticToggleState = checked,
         onClick = {
             if (enabled) {
-                couiView?.performCouiHapticFeedback(CouiHapticFeedback.Switch)
                 onCheckedChange(!checked)
             }
         },
         trailingContent = {
-            if (false) {
-                // 整行提供点击热区和语义，滑块只处理拖动。
-                CouiSwitch(
-                    checked = checked,
-                    onCheckedChange = null,
-                    enabled = enabled,
-                    onDragCheckedChange = onCheckedChange,
-                )
-            } else {
-                AdaptiveSwitch(
-                    modifier = Modifier.clearAndSetSemantics { },
-                    checked = checked,
-                    onCheckedChange = onCheckedChange,
-                    enabled = enabled,
-                    includeStateSemantics = false
-                )
-            }
+            AdaptiveSwitch(
+    modifier = Modifier.clearAndSetSemantics { },
+    checked = checked,
+    onCheckedChange = onCheckedChange,
+    enabled = enabled,
+    includeStateSemantics = false
+)
         }
     )
 }

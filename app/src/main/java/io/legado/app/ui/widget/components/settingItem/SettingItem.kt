@@ -48,8 +48,6 @@ import com.itos.coui.layout.Item as CouiItem
 import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.rememberCouiTextStyle
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
-import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
 import io.legado.app.ui.widget.components.card.SettingCard
 import io.legado.app.ui.widget.components.menu.AppChoiceDropdown
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
@@ -109,9 +107,8 @@ fun SettingItem(
     val menuSelect = onChoiceSelect
     val hasChoiceMenu = menuOptions != null && menuSelect != null
     val isExpandable = expandContent != null && onExpandChange != null
-    val mochiGrouped = LocalMochiSettingsGroup.current
     val isCoui = false
-    val grouped = mochiGrouped || (isCoui && LocalCouiSettingsGroup.current != null)
+    val grouped = false
     val couiColors = if (isCoui) CouiPageDefaults.themeColors() else null
     val trailingOption = option.takeIf { isCoui && trailingContent == null && !isExpandable }
     val useOptionAnchor = false &&

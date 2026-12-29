@@ -17,8 +17,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.legado.app.R
 import io.legado.app.ui.theme.LegadoTheme
-import ui.feice.mochi.effect.elastic.mochiPressDeform
-import ui.feice.mochi.shape.MochiRoundedRectangle
 
 /**
  * A button that displays a color swatch. Clicking opens a color picker.
@@ -35,13 +33,11 @@ fun AccentColorButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val useMochi = false
-    val shape = if (useMochi) MochiRoundedRectangle(12.dp) else RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(32.dp)
     val label = stringResource(R.string.select_color)
     Box(
         modifier = modifier
             .size(width = 36.dp, height = 36.dp)
-            .then(if (useMochi && enabled) Modifier.mochiPressDeform() else Modifier)
             .clip(shape)
             .background(Color(color))
             .border(

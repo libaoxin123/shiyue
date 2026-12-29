@@ -81,38 +81,6 @@ fun AppTextField(
 
     // COUI / Miuix 都是「纯文本卡片」：没有 error 角色与框下辅助文字，isError / supportingText
     // 静默丢弃；需要错误提示的调用点自己画在卡片外。其余能力都已在适配层映射，因此不再降级到 Material。
-    if (false) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            // Oxygen labels are fixed above the editing row, regardless of M3 labelPosition.
-            io.oxygenx.ui.basic.TextField(
-                state = state,
-                modifier = modifier.oxygenInputSemantics(isError),
-                enabled = enabled,
-                readOnly = readOnly,
-                label = label?.let { { AppText(it) } },
-                placeholder = placeholder ?: placeholderText?.let { { AppText(it) } },
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                prefix = prefix,
-                suffix = suffix,
-                supportingText = supportingText,
-                isError = isError,
-                keyboardOptions = keyboardOptions,
-                shape = shape,
-                colors = oxygenFieldColors(backgroundColor),
-                interactionSource = interactionSource,
-
-                inputTransformation = inputTransformation,
-                outputTransformation = outputTransformation,
-                onKeyboardAction = onKeyboardAction,
-                lineLimits = lineLimits,
-                onTextLayout = onTextLayout,
-                scrollState = scrollState,
-                contentPadding = contentPadding ?: io.oxygenx.ui.basic.TextFieldDefaults.contentPadding,
-            )
-        }
-        return
-    }
 
     val resolvedContentPadding =
         contentPadding ?: if (label == null || labelPosition is TextFieldLabelPosition.Above) {
@@ -191,36 +159,6 @@ fun AppTextField(
     interactionSource: MutableInteractionSource? = null,
 ) {
 
-    if (false) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            io.oxygenx.ui.basic.TextField(
-                value = value,
-                onValueChange = onValueChange,
-                modifier = modifier.oxygenInputSemantics(isError),
-                enabled = enabled,
-                readOnly = readOnly,
-                label = label?.let { { AppText(it) } },
-                placeholder = placeholder ?: placeholderText?.let { { AppText(it) } },
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                prefix = prefix,
-                suffix = suffix,
-                supportingText = supportingText,
-                isError = isError,
-                keyboardOptions = keyboardOptions,
-                shape = shape,
-                colors = oxygenFieldColors(backgroundColor),
-                interactionSource = interactionSource,
-
-                visualTransformation = visualTransformation,
-                keyboardActions = keyboardActions,
-                singleLine = singleLine,
-                maxLines = maxLines,
-                minLines = minLines,
-            )
-        }
-        return
-    }
 
     val resolvedColors = if (backgroundColor != Color.Unspecified) {
         TextFieldDefaults.colors(
@@ -296,11 +234,7 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = if (false) {
-            Color.Unspecified
-        } else {
-            LegadoTheme.colorScheme.surface
-        },
+        backgroundColor = LegadoTheme.colorScheme.surface,
         label = label,
         labelPosition = labelPosition,
         placeholder = placeholder,
@@ -451,11 +385,7 @@ fun AppTextFieldSurface(
         enabled = enabled,
         readOnly = readOnly,
         // COUI 的输入框本身就是卡片（`card` 底色）；再压一层页面 `surface` 会让卡片与正文同色。
-        backgroundColor = if (false) {
-            Color.Unspecified
-        } else {
-            LegadoTheme.colorScheme.surface
-        },
+        backgroundColor = LegadoTheme.colorScheme.surface,
         label = label,
         placeholder = placeholder,
         placeholderText = placeholderText,
@@ -501,19 +431,6 @@ internal fun mergeFieldSlots(
             }
         }
     }
-}
-
-@Composable
-private fun oxygenFieldColors(background: Color): io.oxygenx.ui.basic.TextFieldColors {
-    val defaults = io.oxygenx.ui.basic.TextFieldDefaults.colors()
-    if (background == Color.Unspecified) return defaults
-    return defaults.copy(
-        containerColor = background,
-        disabledContainerColor = background,
-        indicatorColor = if (background == Color.Transparent) Color.Transparent else defaults.indicatorColor,
-        focusedIndicatorColor = if (background == Color.Transparent) Color.Transparent else defaults.focusedIndicatorColor,
-        disabledIndicatorColor = if (background == Color.Transparent) Color.Transparent else defaults.disabledIndicatorColor,
-    )
 }
 
 @Composable

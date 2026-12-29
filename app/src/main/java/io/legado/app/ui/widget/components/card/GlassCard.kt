@@ -22,7 +22,6 @@ import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.widget.components.AppContainerBackgroundType
 import io.legado.app.ui.widget.components.appContainerBackground
 import top.yukonga.miuix.kmp.basic.CardDefaults as MiuixCardDefaults
-import ui.feice.mochi.shape.MochiRoundedRectangle
 
 /** 紧凑方卡（TinySettingItem 等）的圆角，卡片与菜单触发的裁剪形状共用。 */
 val CompactCardCornerRadius: Dp = 12.dp
@@ -42,11 +41,7 @@ fun resolveBaseCardShape(cornerRadius: Dp = MiuixCardDefaults.CornerRadius): Sha
     } else {
         cornerRadius
     }
-    return if (false) {
-        MochiRoundedRectangle(resolvedCornerRadius)
-    } else {
-        RoundedCornerShape(resolvedCornerRadius)
-    }
+    return RoundedCornerShape(resolvedCornerRadius)
 }
 
 @Composable
@@ -140,20 +135,6 @@ private fun BaseCard(
             )
     } else {
         modifier
-    }
-    if (false) {
-        io.oxygenx.material3.ProvideMaterial3Content {
-            io.oxygenx.ui.basic.Surface(
-                modifier = clickableModifier,
-                shape = resolvedShape,
-                color = if (isTransparent) Color.Transparent else resolvedContainerColor,
-                contentColor = contentColor ?: LegadoTheme.colorScheme.onSurface,
-                border = resolvedBorder,
-            ) {
-                BaseCardContent(shape = resolvedShape, useItemBackground = useItemBackground, content = content)
-            }
-        }
-        return
     }
     Surface(
         modifier = clickableModifier,

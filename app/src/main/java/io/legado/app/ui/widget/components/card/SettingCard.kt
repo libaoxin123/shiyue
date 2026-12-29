@@ -15,8 +15,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.widget.components.LocalMochiSettingsGroup
-import io.legado.app.ui.widget.components.LocalCouiSettingsGroup
 
 // import top.yukonga.miuix.kmp.basic.theme.LocalColors as MiuixLocalColors
 
@@ -32,21 +30,7 @@ fun SettingCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val composeEngine = LegadoTheme.composeEngine
-    if (false && LocalMochiSettingsGroup.current ||
-        false && LocalCouiSettingsGroup.current != null
-    ) {
-        Surface(
-            modifier = modifier.then(
-                onClick?.let { Modifier.clickable(onClick = it) } ?: Modifier
-            ),
-            color = colors?.containerColor ?: Color.Transparent,
-            contentColor = colors?.contentColor ?: LegadoTheme.colorScheme.onSurface,
-        ) {
-            Column(content = content)
-        }
-        return
-    }
-    val baseColors = colors ?: CardDefaults.cardColors(
+    if (false && LocalMochiSettingsGroup.current |    val baseColors = colors ?: CardDefaults.cardColors(
         containerColor = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
     )

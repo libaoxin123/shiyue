@@ -32,9 +32,7 @@ fun AppIcon(
     modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
 ) {
-    val defaultTintColor = if (false) {
-        androidx.compose.material3.LocalContentColor.current
-    } else LegadoTheme.colorScheme.onSurface
+    val defaultTintColor = LegadoTheme.colorScheme.onSurface
     val finalTint = tint.takeOrElse { defaultTintColor }
 
     val colorFilter = remember(finalTint) {
