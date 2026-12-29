@@ -50,7 +50,6 @@ import io.legado.app.ui.main.bookCoverSharedElementKey
 import io.legado.app.ui.theme.BookshelfCoverInnerInset
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.extendIntoHorizontalPadding
-import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
@@ -67,8 +66,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.io.FileOutputStream
 
 /** BookGroupUi 只用于复用分组封面/文字排版，系列不是真实分组，这里给一个稳定的伪 id。 */
@@ -475,16 +472,7 @@ internal fun BookshelfSeriesPanel(
 }
 
 /**
- * 抽屉操作按钮。
- *
- * HyperOS 4（Miuix 引擎 + 该开关 + 系统模糊可用）下用库的玻璃图标按钮，
- * 与顶栏、标签页同一套外形；其余引擎沿用系列 Tonal 按钮。
- * 不加这个分支时，整页原生外观里会突兀地出现两颗 M3 药丸。
- *
- * 关键：这里必须传 `backdrop = null`。抽屉是 `LazyGrid` 里跨整行的 item，
- * 在 item 内部对 Scaffold 的 backdrop 做采样会让 RenderThread 的 RenderNode
- * 树自引用，`prepareTreeImpl` 无限递归到栈溢出（真机 SIGSEGV 直接闪退，实测复现）。
- * 传 null 后走库的静态外观：外形与 OS4 按钮一致，只是不含实时模糊。
+ * 抽屉操作按钮：系列 Tonal 按钮，与抽屉里其它按钮同一套外形。
  */
 @Composable
 private fun SeriesPanelActionButton(
@@ -493,22 +481,6 @@ private fun SeriesPanelActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (isMiuixHyperOs4Enabled()) {
-        GlassIconButton(
-            onClick = onClick,
-            modifier = modifier.semantics { role = Role.Button },
-            backdrop = null,
-            size = 40.dp,
-        ) {
-            AppIcon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                modifier = Modifier.size(20.dp),
-                tint = MiuixTheme.colorScheme.onSurface,
-            )
-        }
-        return
-    }
     MediumTonalButton(
         onClick = onClick,
         icon = icon,

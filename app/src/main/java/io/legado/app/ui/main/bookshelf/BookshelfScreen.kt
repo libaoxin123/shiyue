@@ -172,7 +172,6 @@ import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
 import io.legado.app.ui.widget.components.topbar.TopBarActionButton
-import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
@@ -591,8 +590,7 @@ fun BookshelfScreen(
     LaunchedEffect(pagerState.currentPage) {
         pagerBottomBarState?.reveal()
     }
-    val showAlternateSearchInMenu = false ||
-            isMiuixHyperOs4Enabled()
+    val showAlternateSearchInMenu = false
     val toggleShelfFilter = {
         toggleBookshelfFilter(
             isSearch = uiState.isSearch,

@@ -17,7 +17,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
-import io.legado.app.ui.theme.LocalHasMiuixPopupHost
 import io.legado.app.ui.widget.components.SplicedColumnDivider
 import io.legado.app.ui.widget.components.menu.AppChoiceOption
 import kotlinx.collections.immutable.toImmutableList
@@ -48,23 +47,6 @@ fun DropdownListSettingItem(
 ) {
     val composeEngine = LegadoTheme.composeEngine
 
-    // window 级 Miuix 弹层没有 popup host，host-based preference 弹不出；tiny 系列自带
-    // Miuix 的 WindowListPopup，与宿主弹层同属 window 级，不退回 M3。
-    if (false && !LocalHasMiuixPopupHost.current) {
-        TinyDropdownSettingItem(
-            title = title,
-            selectedValue = selectedValue,
-            displayEntries = displayEntries,
-            entryValues = entryValues,
-            description = description,
-            imageVector = imageVector,
-            enabled = enabled,
-            unavailableValues = unavailableValues,
-            onUnavailableSelected = onUnavailableSelected,
-            onValueChange = onValueChange,
-        )
-        return
-    }
     SplicedColumnDivider()
 
     // COUI 也走下面这条统一路径：`CouiSettingMenu` 的 `Menu` 拿的是整行 bounds，

@@ -115,7 +115,6 @@ import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.ui.widget.components.topbar.GlassMediumFlexibleTopAppBar
 import io.legado.app.ui.widget.components.topbar.GlassTopAppBarDefaults
 import io.legado.app.ui.widget.components.topbar.TopBarActionButton
-import io.legado.app.ui.theme.isMiuixHyperOs4Enabled
 import io.legado.app.ui.widget.components.topbar.TopBarNavigationButton
 import io.legado.app.utils.StringUtils.formatFriendlyDate
 import io.legado.app.utils.formatReadDuration
@@ -185,7 +184,7 @@ fun ReadRecordScreen(
     val displayMode = state.displayMode
     val readRecordEnabled = state.readRecordEnabled
     var showSearch by remember { mutableStateOf(false) }
-    val alwaysShowSearch = isMiuixHyperOs4Enabled()
+    val alwaysShowSearch = false
     var showCalendar by remember { mutableStateOf(false) }
     var showActionsSheet by remember { mutableStateOf(false) }
     var heatmapMode by remember { mutableStateOf(HeatmapMode.COUNT) }
