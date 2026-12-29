@@ -110,10 +110,15 @@ object GlassTopAppBarDefaults {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun defaultScrollBehavior(): GlassTopAppBarScrollBehavior {
-        val m3Behavior = TopAppBarDefaults.pinnedScrollBehavior()
-        return remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
+        val configuration = LocalAppUiConfiguration.current
+        return if (configuration.theme.useFlexibleTopAppBar) {
+            val m3Behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+            remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
+        } else {
+            val m3Behavior = TopAppBarDefaults.pinnedScrollBehavior()
+            remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
+        }
     }
-
     @Composable
     fun glassColors(): TopAppBarColors {
 
