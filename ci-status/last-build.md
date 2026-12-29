@@ -1,16 +1,16 @@
-run: 52544570739
+run: 52551511926
 result: success
 release-step: success
-time: 2026-12-29T15:04:26Z
+time: 2026-12-29T15:39:47Z
 
 ## apk sizes
 ```
-20938204	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-21398390	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-27970847	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-75233242	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-75693413	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-82265919	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18024367	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18484547	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25057011	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71630251	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72090439	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78662927	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-    ("coui", "io.github.itoseo", ("coui", "coui-material3", "coui-icons")),
-    ("mochi", "io.github.feice11", ("mochi-compose", "mochi-ios")),
-)
-=== prune-batch14-repair.py ===
-[main 1ea6e1b] prune(batch14-repair): 删掉 OxygenEInkSwitch / OxygenGlassScrollBehavior 死声明
- 2 files changed, 45 deletions(-)
+ delete mode 100644 app/src/main/res/values-zh-rHK/multi_pane.xml
+ delete mode 100644 app/src/main/res/values-zh-rHK/strings.xml
+ delete mode 100644 app/src/main/res/values-zh-rTW/arrays.xml
+ delete mode 100644 app/src/main/res/values-zh-rTW/multi_pane.xml
+ delete mode 100644 app/src/main/res/values-zh-rTW/strings.xml
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   510c5eb..1ea6e1b  main -> main
-PRUNE_14R: 删除 OxygenEInkSwitch
-PRUNE_14R: 删除 OxygenGlassScrollBehavior
-PRUNE_14R: kotlin 残留 无
+   755ef7b..cae97e6  main -> main
+PRUNE_15: 加入 localeFilters
+PRUNE_15: 删除 app/src/main/res/values-zh-rHK
+PRUNE_15: 删除 app/src/main/res/values-zh-rTW
+PRUNE_15: 保留语言 default + zh（简中）
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
