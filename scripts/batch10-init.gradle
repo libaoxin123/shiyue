@@ -1,0 +1,20 @@
+// 批次 10：release 变体的 Kotlin 编译跳过 JVM 后端优化步骤。
+// 症状：assembleAppCoreRelease 在 ThemeSettings（77 个带默认值的构造参数）上报
+//   org.jetbrains.kotlin.codegen.CompilationException: Back-end (JVM) Internal error:
+//   Couldn't transform method node: <init>(...)
+// 同一份源码 debug 变体可以编过，差别只在 release 会走那层 JVM 优化 lowering；
+// -Xno-optimize 关掉它，不影响代码生成、不影响 R8。
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { p ->
+        p.tasks.each { t ->
+            if (t.class.name.contains('KotlinCompile')) {
+                try {
+                    t.compilerOptions.freeCompilerArgs.add('-Xno-optimize')
+                    println "SHIYUE_INIT: -Xno-optimize -> ${t.path}"
+                } catch (Throwable e) {
+                    println "SHIYUE_INIT: skip ${t.path}: ${e.class.simpleName}"
+                }
+            }
+        }
+    }
+}
