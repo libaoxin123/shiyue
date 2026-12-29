@@ -127,9 +127,6 @@ import io.legado.app.ui.theme.ProvideAppContentColor
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
-import top.yukonga.miuix.kmp.glass.GlassNavigationBar
-import top.yukonga.miuix.kmp.glass.GlassNavigationBarDefaults
-import top.yukonga.miuix.kmp.glass.GlassNavigationItem
 import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.FloatingBottomBar
@@ -152,12 +149,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
-import top.yukonga.miuix.kmp.basic.FloatingActionButton
-import top.yukonga.miuix.kmp.basic.NavigationRailDefaults
-import top.yukonga.miuix.kmp.basic.NavigationRailValue
-import top.yukonga.miuix.kmp.basic.rememberNavigationRailState
-import top.yukonga.miuix.kmp.basic.NavigationRail as MiuixNavigationRail
-import top.yukonga.miuix.kmp.basic.NavigationRailItem as MiuixNavigationRailItem
 
 private val MainNavigationTabMinWidth = 76.dp
 
@@ -389,100 +380,7 @@ fun MainScreen(
             .windowInsetsPadding(mainAdaptiveInsets.only(WindowInsetsSides.Horizontal))
     ) {
         if (useRail && showMainBottomNavigation && !homeFullScreenOverlayVisible) {
-            if (false) {
-                val miuixNavState = rememberNavigationRailState(
-                    initialValue = if (mainUiState.navExtended) {
-                        NavigationRailValue.Expanded
-                    } else {
-                        NavigationRailValue.Collapsed
-                    }
-                )
-                LaunchedEffect(miuixNavState.currentValue) {
-                    onIntent(MainUiIntent.SetNavigationRailExpanded(miuixNavState.isExpanded))
-                }
-                MiuixNavigationRail(
-                    modifier = Modifier.onSizeChanged {
-                        onNavigationRailWidthChanged(with(density) { it.width.toDp() })
-                    },
-                    state = miuixNavState,
-                    header = {
-                        FloatingActionButton(
-                            modifier = Modifier
-                                .align(Alignment.Start)
-                                .padding(start = NavigationRailDefaults.ExpandedItemHorizontalMargin)
-                                .then(
-                                    if (isEInkTheme) {
-                                        Modifier.border(
-                                            width = 1.5.dp,
-                                            color = LegadoTheme.colorScheme.onSurface,
-                                            shape = CircleShape,
-                                        )
-                                    } else Modifier
-                                ),
-                            containerColor = if (isEInkTheme) {
-                                LegadoTheme.colorScheme.surface
-                            } else {
-                                LegadoTheme.colorScheme.primary
-                            },
-                            onClick = { onNavigateToSearch(null) },
-                        ) {
-                            AppIcon(
-                                Icons.Default.Search,
-                                contentDescription = null,
-                                tint = if (isEInkTheme) LegadoTheme.colorScheme.onSurface else Color.White
-                            )
-                        }
-                    }
-                ) {
-                    destinations.forEachIndexed { index, destination ->
-                        val selected = pagerState.targetPage == index
-                        var showGroupMenu by remember { mutableStateOf(false) }
-                        val haptic = LocalHapticFeedback.current
-                        val destinationLabel = stringResource(destination.labelId)
-                        Box {
-                            // 标签文本由 MiuixNavigationRailItem 自行渲染并随合并语义读出；
-                            // 这里再写 contentDescription 会让 TalkBack 把同一名称念两遍。
-                            MiuixNavigationRailItem(
-                                modifier = Modifier.semantics(mergeDescendants = true) {}
-                                    .then(
-                                        if (destination == MainDestination.Bookshelf) {
-                                            Modifier.combinedClickable(
-                                                interactionSource = remember { MutableInteractionSource() },
-                                                indication = null,
-                                                onClick = {
-                                                    handleMainDestinationClick(
-                                                        index,
-                                                        destination
-                                                    )
-                                                },
-                                                onLongClick = {
-                                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                    showGroupMenu = true
-                                                }
-                                            )
-                                        } else Modifier
-                                    ),
-                                selected = selected,
-                                onClick = { handleMainDestinationClick(index, destination) },
-                                icon = AppIcons.mainDestination(destination, selected),
-                                label = destinationLabel,
-                            )
-                            if (destination == MainDestination.Bookshelf && showGroupMenu) {
-                                BookshelfRailGroupMenuRoute(
-                                    scope = coroutineScope,
-                                    modifier = Modifier.matchParentSize(),
-                                    onDismissRequest = { showGroupMenu = false },
-                                    onBeforeSelectGroup = {
-                                        if (pagerState.currentPage != index) {
-                                            pagerState.scrollToPage(index)
-                                        }
-                                    }
-                                )
-                            }
-                        }
-                    }
-                }
-            } else WideNavigationRail(
+            WideNavigationRail(
                 modifier = Modifier.onSizeChanged {
                     onNavigationRailWidthChanged(with(density) { it.width.toDp() })
                 },
@@ -571,7 +469,7 @@ fun MainScreen(
                     val railExpanded = navState.targetValue == WideNavigationRailValue.Expanded
                     val eInkOutlineColor = LegadoTheme.colorScheme.onSurface
 
-                    // 同 Miuix rail：标签文本已由 label 槽渲染，重复描述会被朗读两遍。
+                    // 标签文本已由 label 槽渲染，重复描述会被朗读两遍。
                     WideNavigationRailItem(
                         modifier = Modifier
                             .semantics(mergeDescendants = true) {}
@@ -995,7 +893,6 @@ fun MainScreen(
                                         customIconPath = customIconPath,
                                         selected = selected,
                                         tint = tint,
-                                        useCouiIcons = false,
                                     )
                                     if (
                                         showLabel && (alwaysShowLabel || selected)
@@ -1116,7 +1013,7 @@ private const val BookshelfRailGroupMenuIdPrefix = "group:"
  * 锚点取两处各自给定的 `Modifier.matchParentSize()` 容器（导航项）；当前分组用
  * `AppAction.selected` 表达，替代原来的 `trailingIcon = Check`。
  *
- * 两处 `showGroupMenu` 是互斥布局分支（Miuix 底栏 / 宽导轨）内的局部状态，
+ * 两处 `showGroupMenu` 是互斥布局分支（窄底栏 / 宽导轨）内的局部状态，
  * 与 `BookshelfScreen` 的 `BookshelfOverlay.GroupMenu` 无关，不合并到 ViewModel。
  *
  * 选中项的 `ChangeGroup` 必须跑在调用方 [scope] 上：各引擎受控弹层都先 `onDismissRequest`
@@ -1165,19 +1062,18 @@ private fun NavigationIcon(
     customIconPath: String,
     modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
-    useCouiIcons: Boolean = false,
 ) {
     if (customIconPath.isNotEmpty()) {
         AsyncImage(
             model = customIconPath,
             contentDescription = null,
-            modifier = modifier.size(if (useCouiIcons) 24.dp else 40.dp)
+            modifier = modifier.size(40.dp)
         )
     } else {
         AppIcon(
             AppIcons.mainDestination(destination, selected),
             contentDescription = null,
-            modifier = if (useCouiIcons) modifier.size(24.dp) else modifier,
+            modifier = modifier,
             tint = tint,
         )
     }
