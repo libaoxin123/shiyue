@@ -1,6 +1,9 @@
 package io.legado.app.ui.widget.components.dialog
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,9 +45,6 @@ import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.modalBottomSheet.SheetAction
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.isHex
-import top.yukonga.miuix.kmp.basic.ColorPalette
-import top.yukonga.miuix.kmp.basic.ColorPicker
-import top.yukonga.miuix.kmp.basic.ColorSpace
 
 /**
  * 取色面板。
@@ -102,17 +102,14 @@ fun ColorPickerSheet(
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ColorPalette(
+            M3ColorPalette(
                 color = currentColor,
                 onColorChanged = { color ->
                     currentColor = color
                     hexInput = color.toArgb().asHexColorString()
                     isHexInputError = false
                 },
-                rows = 8,
-                hueColumns = 12,
-                modifier = Modifier.fillMaxWidth(),
-                showPreview = false
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -180,3 +177,50 @@ private fun parseHexColor(input: String): Int? {
 
 private fun Int.asHexColorString(): String =
     "#${Integer.toHexString(this).uppercase().padStart(8, '0')}"
+
+/**
+ * 12 列色相 × 8 行明度的点选色板。
+ *
+ * 行从上到下由亮到暗（明度 1.0 → 0.3），列即色相环均分；点选回调给到精确的 [Color]，
+ * 选中项以主色描边标记。整块用圆角色块排布，与设置页的卡片圆角一致。
+ */
+@Composable
+private fun M3ColorPalette(
+    color: Color,
+    onColorChanged: (Color) -> Unit,
+    modifier: Modifier = Modifier,
+    rows: Int = 8,
+    hueColumns: Int = 12,
+) {
+    val selectedArgb = color.toArgb()
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (row in 0 until rows) {
+            val value = 1f - row * (0.7f / (rows - 1).coerceAtLeast(1))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (column in 0 until hueColumns) {
+                    val hue = column * 360f / hueColumns
+                    val swatch = Color.hsv(hue, 0.82f, value)
+                    val selected = swatch.toArgb() == selectedArgb
+                    val shape = RoundedCornerShape(8.dp)
+                    Spacer(
+                        modifier = Modifier
+                            .weight(1f)
+                            .aspectRatio(1f)
+                            .clip(shape)
+                            .background(swatch)
+                            .border(
+                                width = if (selected) 2.dp else 1.dp,
+                                color = if (selected) LegadoTheme.colorScheme.primary
+                                else LegadoTheme.colorScheme.outlineVariant,
+                                shape = shape,
+                            )
+                            .clickable { onColorChanged(swatch) }
+                    )
+                }
+            }
+        }
+    }
+}
