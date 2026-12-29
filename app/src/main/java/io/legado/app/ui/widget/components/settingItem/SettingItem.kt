@@ -135,7 +135,6 @@ fun SettingItem(
         }
         .then(if (interactive) {
             Modifier.combinedClickable(
-                indication = LocalIndication.current,
                 enabled = enabled,
                 role = semanticRole,
                 onClick = {

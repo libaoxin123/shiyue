@@ -102,7 +102,6 @@ fun ExploreMainRoute(
                         kinds.getOrNull(page)?.let {
                             viewModel.onIntent(ExploreMainIntent.SelectKind(exploreKindKey(it)))
                         }
-                        pagerBottomBarState?.reveal()
                     }
             }
             val activeViewModel: ExploreShowViewModel? = currentKind?.let {
