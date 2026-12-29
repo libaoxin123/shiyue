@@ -412,7 +412,6 @@ object BackupConfig {
         PreferKey.bottomBarBlurAlpha,
         PreferKey.bottomBarLensRadius,
         // 浮动底栏与液态玻璃（主题设置的顶栏/底栏面板可改）
-        PreferKey.usePagerTopBar,
         PreferKey.useFloatingBottomBar,
         PreferKey.useFloatingBottomBarLiquidGlass,
         PreferKey.topBarButtonStyle,
