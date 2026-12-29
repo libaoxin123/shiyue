@@ -1,16 +1,16 @@
-run: 52551511926
+run: 52637383925
 result: success
 release-step: success
-time: 2026-12-29T15:39:47Z
+time: 2026-12-29T23:58:10Z
 
 ## apk sizes
 ```
-18024367	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18484547	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25057011	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71630251	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72090439	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78662927	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18024357	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18484543	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25057003	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71630249	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72090426	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78662922	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- delete mode 100644 app/src/main/res/values-zh-rHK/multi_pane.xml
- delete mode 100644 app/src/main/res/values-zh-rHK/strings.xml
- delete mode 100644 app/src/main/res/values-zh-rTW/arrays.xml
- delete mode 100644 app/src/main/res/values-zh-rTW/multi_pane.xml
- delete mode 100644 app/src/main/res/values-zh-rTW/strings.xml
+nothing to commit, working tree clean
+Already up to date.
+Everything up-to-date
+PRUNE_15: localeFilters 已存在，跳过
+PRUNE_15: 保留语言 default + zh（简中）
+=== prune-batch16.py ===
+[main 11675e0] prune(batch16): 底部导航 M3 Expressive 动效与标签字重
+ 1 file changed, 48 insertions(+), 6 deletions(-)
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   755ef7b..cae97e6  main -> main
-PRUNE_15: 加入 localeFilters
-PRUNE_15: 删除 app/src/main/res/values-zh-rHK
-PRUNE_15: 删除 app/src/main/res/values-zh-rTW
-PRUNE_15: 保留语言 default + zh（简中）
+   454149e..11675e0  main -> main
+PRUNE_16: 底部导航加入弹性缩放与标签字重
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
