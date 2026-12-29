@@ -117,6 +117,11 @@ android {
         }
     }
 
+    androidResources {
+        // 只打包中文资源，依赖库里的其它语言翻译在构建时被剔除
+        localeFilters += listOf("zh")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
