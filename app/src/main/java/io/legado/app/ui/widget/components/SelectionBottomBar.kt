@@ -175,14 +175,10 @@ private fun MaterialSelectionBottomBar(
 
 /**
  * 多选栏的「更多」菜单：保持 `ActionItem` 的 `onClick` API 不变，在组件内部按 index
- * 映射成稳定 ID 的 `AppAction`，交给四引擎原生入口渲染；调用方零改动。
+ * 映射成稳定 ID 的 `AppAction`，交给 `AppActionMenu` 渲染；调用方零改动。
  *
  * [trigger] 只负责画外观，可点节点由 `AppActionMenu(Row)` 统一提供；默认实现是 M3 medium 档
- * 图标按钮，COUI 分支传入胶囊操作栏里的那格图标。
- *
- * `AppMenuAnchor.Row` 是刻意的：Miuix 的玻璃 morph 只有 `MiuixRowActions` 走
- * `isMiuixGlassMenuAvailable()` + `MiuixGlassMenuHost` 才拿得到；Icon 锚点的玻璃门禁
- * 依赖 `LocalMiuixGlassTopBar`，在底栏处默认为 false。
+ * 图标按钮。
  *
  * trigger 与栏上其它非主按钮同用 `MediumPlainButton`（40dp、
  * `IconButtonDefaults.extraSmallRoundShape`），所以 `triggerShape` 必须取同一形状，
