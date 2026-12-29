@@ -14,7 +14,6 @@ plugins {
 }
 
 apply(from = "download.gradle")
-apply(from = "mochi-compat.gradle")
 
 aboutLibraries {
     collect {
@@ -378,10 +377,6 @@ dependencies {
     implementation(libs.haze.core)
     implementation(libs.haze.blur)
     implementation(libs.miuix.ui)
-    implementation(platform(libs.oxygenx.bom))
-    implementation(libs.oxygenx.ui)
-    implementation(libs.oxygenx.icons.material)
-    implementation(libs.oxygenx.material3)
     implementation(libs.miuix.preference)
     implementation(libs.miuix.icons.symbol)
     implementation(libs.miuix.blur)
@@ -389,10 +384,6 @@ dependencies {
     implementation(libs.miuix.core)
     implementation(libs.capsule)
     implementation(libs.backdrop)
-    implementation(libs.mochi.compose)
-    implementation(libs.mochi.ios)
-    implementation(libs.coui.material3)
-    implementation(libs.coui.icons)
     implementation(libs.lyricViewx)
     implementation(libs.timber)
 }

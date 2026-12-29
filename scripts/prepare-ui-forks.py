@@ -11,10 +11,6 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = ROOT / "build/ui-forks/maven"
-FORKS = (
-    ("coui", "io.github.itoseo", ("coui", "coui-material3", "coui-icons")),
-    ("mochi", "io.github.feice11", ("mochi-compose", "mochi-ios")),
-)
 # Miuix 走 settings.gradle 的 includeBuild（composite build 源码替换），不发布 Maven 产物。
 # 但它同样由本地源码编译：若不校验，开发机改了 vendored 源码，CI 会用干净子模块构建而
 # 不报错，线上与本地就此分叉。因此只做来源校验，不做 publishToMavenLocal。
@@ -97,6 +93,9 @@ def android_environment(environment: dict[str, str]) -> None:
     environment["ANDROID_HOME"] = str(directory)
     environment["ANDROID_SDK_ROOT"] = str(directory)
     print(f"Android SDK: {directory}", flush=True)
+
+
+FORKS = ()
 
 
 def validate_fork(name: str, versions: dict[str, str], *, strict_suffix: bool) -> str:
