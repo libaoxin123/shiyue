@@ -782,8 +782,6 @@ fun BookshelfScreen(
                 bottomContent = bookshelfTopBarBottom,
             )
         },
-        bottomBar = {
-        },
         overlay = {
             BookshelfSelectionOverlay(
                 uiState = uiState,
