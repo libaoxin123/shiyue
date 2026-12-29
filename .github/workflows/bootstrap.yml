@@ -1,1 +1,203 @@
-$(cat /home/user/Doubao/chats/38462340728909570/drafts/bootstrap.yml)
+name: Bootstrap ShiYue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bootstrap.yml'
+      - 'scripts/run-prune-chain.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    name: Mirror upstream tree
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Vendor upstream（保留子模块 gitlink）
+        run: |
+          set -euo pipefail
+          if [ -d app/src/main ]; then echo "已镜像，跳过"; exit 0; fi
+          git clone --depth 1 https://github.com/HapeLee/legado-with-MD3.git /tmp/up
+          rm -rf /tmp/up/.git
+          rsync -a --exclude='.git' --exclude='.github/workflows' /tmp/up/ ./
+          rm -rf modules/miuix modules/coui modules/mochi
+          git update-index --add --cacheinfo 160000,3c31e236eb9205d10c5c71ef3cfc69abd84ba075,modules/miuix
+          git update-index --add --cacheinfo 160000,25b4e6cc326a69237bca4d562cf0eb0ad762785a,modules/coui
+          git update-index --add --cacheinfo 160000,6e76e36ebac607ec692a37eccc9a2e8a9bf0335e,modules/mochi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "vendor: 镜像 HapeLee/legado-with-MD3 @ 0fa3bcb" || true
+          git push origin HEAD:main
+
+  build:
+    name: Build appCore (release R8 + debug, arm64)
+    needs: mirror
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SHIYUE_REV: batch10-release-r8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: 品牌化：拾阅
+        run: bash scripts/brand-shiyue.sh 2>&1 | tee /tmp/brand.log
+
+      - name: 裁剪链（顺序执行 scripts/run-prune-chain.sh）
+        run: bash scripts/run-prune-chain.sh
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build（全流程日志）
+        run: |
+          exec > >(tee /tmp/build.log) 2>&1
+          set -x
+          set -e
+          java -version
+          echo "JAVA_HOME=$JAVA_HOME"
+
+          echo "=== submodules ==="
+          while read -r name url sha; do
+            rm -rf "modules/$name"
+            git clone -q "$url" "modules/$name"
+            git -C "modules/$name" checkout -q "$sha"
+            git update-index --add --cacheinfo "160000,$sha,modules/$name"
+          done <<'EOF'
+          miuix https://github.com/HapeLee/miuix.git 3c31e236eb9205d10c5c71ef3cfc69abd84ba075
+          coui https://github.com/HapeLee/COUI-Kit.git 25b4e6cc326a69237bca4d562cf0eb0ad762785a
+          mochi https://github.com/HapeLee/mochi-compose.git 6e76e36ebac607ec692a37eccc9a2e8a9bf0335e
+          EOF
+
+          echo "=== android sdk ==="
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platform-tools" "platforms;android-36" "platforms;android-37.0" "platforms;android-37.1" \
+            "build-tools;36.0.0" "build-tools;37.0.0" > /tmp/sdk.log 2>&1 || { tail -20 /tmp/sdk.log; exit 1; }
+
+          echo "=== ui forks ==="
+          python3 scripts/prepare-ui-forks.py
+
+          echo "=== keystore（公开自用签名，口令见 keystore/README.md）==="
+          mkdir -p keystore
+          base64 -d keystore/shiyue-release.jks.b64 > keystore/shiyue-release.jks
+          ls -l keystore/shiyue-release.jks
+          keytool -list -v -keystore keystore/shiyue-release.jks -storepass shiyue123 | grep -E "Alias|Valid|SHA256" | head -5
+
+          echo "=== assemble（release 开 R8 + 资源压缩，debug 作兜底）==="
+          sed -i '/maven.aliyun.com/d' settings.gradle
+          chmod +x gradlew
+          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreRelease assembleAppCoreDebug \
+            -PenableAbiSplits=true \
+            -PRELEASE_STORE_FILE=../keystore/shiyue-release.jks \
+            -PRELEASE_STORE_PASSWORD=shiyue123 \
+            -PRELEASE_KEY_ALIAS=shiyue \
+            -PRELEASE_KEY_PASSWORD=shiyue123 \
+            --no-daemon --no-configuration-cache
+
+          echo "=== 产物清单 ==="
+          find app/build/outputs/apk -name '*.apk' -printf '%s\t%p\n' | sort -n
+
+      - name: 验证签名（apksigner）
+        if: always()
+        run: |
+          for f in $(ls app/build/outputs/apk/appCore/*/*arm64-v8a*.apk 2>/dev/null); do
+            echo "== $f"
+            /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner verify --print-certs "$f" 2>&1 | head -6 || true
+          done
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shiyue-appCore-arm64
+          path: |
+            app/build/outputs/apk/appCore/release/*arm64-v8a*.apk
+            app/build/outputs/apk/appCore/debug/*arm64-v8a*.apk
+          if-no-files-found: warn
+
+      - name: 发布到 Releases
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REL=$(ls app/build/outputs/apk/appCore/release/*arm64-v8a*.apk 2>/dev/null | head -1 || true)
+          DBG=$(ls app/build/outputs/apk/appCore/debug/*arm64-v8a*.apk 2>/dev/null | head -1 || true)
+          ASSETS=()
+          if [ -n "${REL:-}" ]; then cp "$REL" shiyue-appCore-release.apk; ASSETS+=(shiyue-appCore-release.apk); fi
+          if [ -n "${DBG:-}" ]; then cp "$DBG" shiyue-appCore-debug.apk; ASSETS+=(shiyue-appCore-debug.apk); fi
+          if [ ${#ASSETS[@]} -eq 0 ]; then echo "没有 arm64 产物，跳过发布"; exit 0; fi
+          ls -l "${ASSETS[@]}"
+          TAG="v0.1.${{ github.run_number }}"
+          NOTES=$(printf '%s\n' \
+            "拾阅 arm64-v8a 单架构包。" \
+            "" \
+            "- shiyue-appCore-release.apk：R8 压缩 + 资源压缩，体积最小，日常用这个。applicationId com.shiyue.reader" \
+            "- shiyue-appCore-debug.apk：同源未压缩兜底包，若 release 闪退就用它。applicationId com.shiyue.reader.debug" \
+            "" \
+            "两个包都用仓库内公开自用签名（keystore/shiyue-release.jks.b64）。从旧的 CI debug 包（临时 debug 签名）升级，需先卸载旧版再装。" )
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "拾阅 $TAG" \
+              --notes "$NOTES"
+          fi
+
+      - name: Report status
+        if: always()
+        run: |
+          set -e
+          {
+            echo "run: ${{ github.run_id }}"
+            echo "result: ${{ job.status }}"
+            echo "time: $(date -u +%FT%TZ)"
+            echo
+            echo '## apk sizes'
+            echo '```'
+            find app/build/outputs/apk -name '*.apk' -printf '%s\t%p\n' 2>/dev/null | sort -n | tail -10 || echo "no apk"
+            echo '```'
+            echo '## error excerpt'
+            echo '```'
+            grep -m1 -A 30 -E "PRUNE_FAIL|Traceback|What went wrong|FAILURE:|^e: |R8: |Missing class" /tmp/prune.log /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            echo '```'
+            echo '## prune warn'
+            echo '```'
+            grep -m 5 "PRUNE_WARN" /tmp/prune.log 2>/dev/null | head -5 || echo "no prune warn"
+            echo '```'
+            echo '## prune log'
+            echo '```'
+            tail -25 /tmp/prune.log 2>/dev/null || echo "no prune log"
+            echo '```'
+            echo '## tail'
+            echo '```'
+            tail -20 /tmp/build.log 2>/dev/null || echo "no build log"
+            echo '```'
+          } > ci-status/last-build.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --soft origin/main
+          git add ci-status/last-build.md
+          git commit -m "ci: 记录构建状态 [${{ job.status }}]" || true
+          git push origin HEAD:main || true
