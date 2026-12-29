@@ -1,6 +1,6 @@
-run: 52410381207
+run: 52416394373
 result: success
-time: 2026-12-28T23:51:55Z
+time: 2026-12-29T00:32:35Z
 
 ## error excerpt
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
+ * [new tag]         v0.1.48    -> v0.1.48
+ * [new tag]         v0.1.49    -> v0.1.49
  * [new tag]         v0.1.53    -> v0.1.53
  * [new tag]         v0.1.54    -> v0.1.54
  * [new tag]         v0.1.57    -> v0.1.57
  * [new tag]         v0.1.58    -> v0.1.58
+ * [new tag]         v0.1.59    -> v0.1.59
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   fdede60..dadf40b  main -> main
-PRUNE_9L3: 4 处改动
-  ui/book/info/BookInfoScreen.kt
-  ui/widget/components/topbar/GlassTopAppBar.kt
-  ui/widget/components/topbar/GlassMediumFlexibleTopAppBar.kt
-  ui/widget/components/mochi/MochiTitleBar.kt
+   9952a40..d050e31  main -> main
+PRUNE_9L4: SelectionBottomBar 430 -> 224 行（import -10）
+PRUNE_9L4: ReadAloudBarCapsule 492 -> 458 行（import -11）
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,14 +74,14 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
+> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
 > Task :app:mergeAppCoreDebugJavaResource
 > Task :app:dexBuilderAppCoreDebug
 > Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798501455477.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798503978265.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 33s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD SUCCESSFUL in 5m 58s
+171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
