@@ -15,8 +15,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import io.legado.app.ui.theme.LegadoTheme
-import io.legado.app.ui.theme.LocalAppUiConfiguration
 
 @Composable
 fun AdaptiveSwitch(
@@ -102,38 +100,4 @@ fun IconSwitch(
             }
         }
     )
-}
-
-@Composable
-private fun OxygenEInkSwitch(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-) {
-    val uiConfig = LocalAppUiConfiguration.current
-    val isEInkTheme = uiConfig.isEInkTheme
-    val isDark = LegadoTheme.isDark
-    io.oxygenx.material3.ProvideMaterial3Content {
-        val colors = if (isEInkTheme) {
-            io.oxygenx.ui.basic.SwitchDefaults.colors(
-                trackOn = LegadoTheme.colorScheme.primary,
-                trackOff = if (isDark) Color(0xFF424242) else Color(0xFFC8C8C8),
-                thumbOn = LegadoTheme.colorScheme.onPrimary,
-                thumbOff = if (isDark) Color(0xFFE0E0E0) else Color.White,
-                ripple = Color.Transparent,
-                trackDisabled = if (isDark) Color(0xFF2B2B2B) else Color(0xFFE5E5E5),
-                thumbDisabled = if (isDark) Color(0xFF757575) else Color(0xFFA0A0A0),
-            )
-        } else {
-            io.oxygenx.ui.basic.SwitchDefaults.colors()
-        }
-        io.oxygenx.ui.basic.Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            modifier = modifier,
-            enabled = enabled,
-            colors = colors,
-        )
-    }
 }
