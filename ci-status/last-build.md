@@ -1,7 +1,10 @@
-run: 52480440399
-result: success
-time: 2026-12-29T08:28:30Z
+run: 52483663063
+result: failure
+time: 2026-12-29T08:52:50Z
 
+## apk sizes
+```
+```
 ## error excerpt
 ```
 /tmp/prune.log:Traceback (most recent call last):
@@ -35,6 +38,20 @@ time: 2026-12-29T08:28:30Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
 /tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
+--
+/tmp/build.log:e: org.jetbrains.kotlin.codegen.CompilationException: Back-end (JVM) Internal error: Couldn't transform method node:
+/tmp/build.log-<init> (Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZIIIIIIIIIIIIIZFZFIIZIIZZIIIIFZLjava/lang/String;ZZZZZZLjava/lang/String;Ljava/lang/String;ZILjava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZIIZFFIZIZZLjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V:
+/tmp/build.log-   L0
+/tmp/build.log-    LINENUMBER 3 L0
+/tmp/build.log-    ILOAD 77
+/tmp/build.log-    ICONST_1
+/tmp/build.log-    IAND
+/tmp/build.log-    IFEQ L1
+/tmp/build.log-   L2
+/tmp/build.log-    LINENUMBER 4 L2
+/tmp/build.log-    LDC "0"
+/tmp/build.log-    ASTORE 1
+/tmp/build.log-   L1
 ```
 ## prune warn
 ```
@@ -46,18 +63,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
+=== prune-batch9l6c.py ===
+Traceback (most recent call last):
+  File "/home/runner/work/shiyue/shiyue/scripts/prune-batch9l6c.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/shiyue/shiyue/scripts/prune-batch9l6c.py", line 117, in main
+    before_effects = open(EFFECTS, encoding="utf-8").read()
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'app/src/main/java/io/legado/app/ui/theme/MiuixBarEffects.kt'
+PRUNE_INFO prune-batch9l6c.py: 无新改动（幂等重跑），继续
 === prune-batch9l6d.py ===
-[main f75666d] prune(batch9l6d): 弹层族收敛到 Material 3
- 7 files changed, 30 insertions(+), 463 deletions(-)
- delete mode 100644 app/src/main/java/io/legado/app/ui/theme/MiuixBarEffects.kt
- delete mode 100644 app/src/main/java/io/legado/app/ui/theme/MochiOverlayBackdrop.kt
- delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/menuItem/MiuixGlassMenuHost.kt
- delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiOverlayAccessibility.kt
- delete mode 100644 app/src/main/java/io/legado/app/ui/widget/components/mochi/MochiPopover.kt
-Current branch main is up to date.
-To https://github.com/libaoxin123/shiyue
-   a8e7630..f75666d  main -> main
-PRUNE_9L6D: RoundDropdownMenu 353 -> 193 行, AppAnchoredPanel 87 -> 75 行, 删 MiuixGlassMenuHost.kt/MochiPopover.kt/MochiOverlayAccessibility.kt/MochiOverlayBackdrop.kt/MiuixBarEffects.kt
+PRUNE_SAME 9l6d: 弹层族已收敛
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,16 +91,16 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
-> Task :app:mergeAppCoreDebugJavaResource
-> Task :app:dexBuilderAppCoreDebug
-> Task :app:mergeProjectDexAppCoreDebug
-> Task :app:packageAppCoreDebug
-> Task :app:createAppCoreDebugApkListingFileRedirect
-> Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798532544812.json
+         	at org.jetbrains.kotlin.cli.common.CLICompiler.exec(CLICompiler.kt:146)
+         	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:222)
+         	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:53)
 
-[Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -91,7 +108,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 56s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD FAILED in 9m 3s
+256 actionable tasks: 180 executed, 76 from cache
 ::endgroup::
 ```
