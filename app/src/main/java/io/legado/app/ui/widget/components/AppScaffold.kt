@@ -28,8 +28,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.itos.coui.backdrop.couiBackdrop
-import com.itos.coui.backdrop.rememberCouiBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -39,25 +37,8 @@ import io.legado.app.domain.model.settings.hasBackgroundImage
 import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
-import io.legado.app.ui.theme.LocalHasMiuixPopupHost
 import io.legado.app.ui.theme.LocalHazeState
-import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.theme.LocalTopBarBackdrop
-import io.legado.app.ui.theme.LocalMochiBackdropRegistry
-import io.legado.app.ui.theme.LocalMochiScrollBlurProgress
-import io.legado.app.ui.theme.ThemeResolver
-import io.legado.app.ui.widget.components.coui.AppCouiTopBarHost
-import io.legado.app.ui.widget.components.coui.LocalAppCouiTopBarHost
-import io.legado.app.ui.widget.components.coui.LocalCouiPageBackdrop
-import ui.feice.mochi.effect.glass.LocalMochiBackdrop
-import ui.feice.mochi.effect.glass.rememberMochiBackdrop
-import ui.feice.mochi.effect.glass.mochiBackdropSource
-import ui.feice.mochi.theme.MochiGlassDefaults
-import ui.feice.mochi.effect.mask.mochiScrollEdgeBlur
-import ui.feice.mochi.theme.MochiMaterialsScope
-import ui.feice.mochi.theme.MochiTheme
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop as rememberMiuixLayerBackdrop
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /** Opaque canvas color for effects that can blend directly into a solid page. */
 internal val LocalScaffoldBackgroundColor = staticCompositionLocalOf { Color.Unspecified }
@@ -71,8 +52,7 @@ fun AppScaffold(
     snackbarHost: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
-    contentColor: Color = if (false) io.oxygenx.theme.OxygenTheme.colorScheme.onSurface
-        else contentColorFor(MiuixTheme.colorScheme.surface),
+    contentColor: Color = contentColorFor(LegadoTheme.colorScheme.surface),
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
     alwaysDrawBehindBars: Boolean = false,
     /**
@@ -88,9 +68,7 @@ fun AppScaffold(
     /**
      * 页面级浮层（多选操作栏等），绘制在正文采样源**之外**。
      *
-     * COUI 的玻璃材质会把采样源图层画进自己的 patch；浮层若位于采样源子树内，源图层就成了
-     * 自己的子节点，hwui 在 `prepareTree` 阶段无限递归，直到 RenderThread 栈溢出（native 闪退）。
-     * 浮层通过 [LocalCouiPageBackdrop] 取得正文采样源，因此必须画在这个槽位里。
+     * 浮层与正文采样源是兄弟节点，避免材质采样把浮层自己画进源图层。
      */
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
@@ -110,48 +88,8 @@ fun AppScaffold(
     val liquidGlassEnabled = !eInkGlobalMode && composeEngine == ComposeEngine.Material &&
         topBar != null && themeSettings.topBarButtonStyle == "liquid"
     val backdropBaseColor = LegadoTheme.colorScheme.background
-    // COUI 的顶栏材质是外观的一部分，不再受 enableBlur 控制。
-    val couiBackdrop = if (false && ThemeResolver.isCouiSupported() &&
-        nativeSamplingSupported && topBar != null
-    ) {
-        rememberCouiBackdrop {
-            drawRect(backdropBaseColor)
-            drawContent()
-        }
-    } else null
-    val couiTopBarHost = if (false && topBar != null) {
-        val view = LocalView.current
-        remember(couiBackdrop, view) { AppCouiTopBarHost(couiBackdrop, view) }
-    } else null
     val density = LocalDensity.current
-    val miuixEngine = false
-    val miuixSurfaceColor = MiuixTheme.colorScheme.surface
-    val miuixBarBlur = miuixEngine && nativeSamplingSupported && hasBars
-    val miuixGlassMenus = miuixEngine && themeSettings.useHyperOs4Components &&
-        ThemeResolver.isBlurSupported()
-    val miuixBackdrop = if (nativeSamplingSupported && (miuixBarBlur || miuixGlassMenus)) {
-        // The scaffold surface sits outside this recording. Match its visible base color.
-        rememberMiuixLayerBackdrop(backgroundColor = miuixSurfaceColor)
-    } else null
-    val mochiTopBarGlassEnabled = false &&
-        nativeSamplingSupported && topBar != null && themeSettings.mochiTopBarLiquidGlass
-    val mochiScrollBlur = false &&
-        nativeSamplingSupported && topBar != null && themeSettings.mochiScrollEdgeBlurEnabled
-    val mochiScrollProgress = if (mochiScrollBlur) remember { mutableStateOf<() -> Float>({ 1f }) } else null
-    val mochiBackdrop = if (mochiTopBarGlassEnabled) {
-        rememberMochiBackdrop(backdropBaseColor)
-    } else null
-    val mochiRegistry = LocalMochiBackdropRegistry.current
-    val mochiOwner = remember { Any() }
-    if (false) {
-        DisposableEffect(mochiRegistry, mochiBackdrop) {
-            mochiRegistry?.register(mochiOwner, mochiBackdrop)
-            onDispose { mochiRegistry?.unregister(mochiOwner) }
-        }
-    }
-    val contentDrawsBehindBars =
-        alwaysDrawBehindBars || hazeState != null || miuixBarBlur || mochiBackdrop != null ||
-            mochiScrollBlur || couiBackdrop != null
+    val contentDrawsBehindBars = alwaysDrawBehindBars || hazeState != null
 
     val containerColor = if (hasImageBg) {
         Color.Transparent
@@ -159,11 +97,6 @@ fun AppScaffold(
         LegadoTheme.colorScheme.background
     }
 
-    val miuixContainerColor = if (hasImageBg && miuixBackdrop == null) {
-        Color.Transparent
-    } else {
-        miuixSurfaceColor
-    }
     val topBarBackgroundBackdrop = if (liquidGlassEnabled) rememberLayerBackdrop {
         drawRect(backdropBaseColor)
         drawContent()
@@ -172,94 +105,50 @@ fun AppScaffold(
     val topBarBackdrop = if (topBarBackgroundBackdrop != null && topBarContentBackdrop != null) {
         rememberCombinedBackdrop(topBarBackgroundBackdrop, topBarContentBackdrop)
     } else topBarBackgroundBackdrop
-    val parentGlassOverlay = LocalAppGlassOverlay.current
-    val glassOverlay = if (miuixGlassMenus) parentGlassOverlay ?: remember { AppGlassOverlayState() } else null
-    if (miuixGlassMenus && parentGlassOverlay != null) {
-        val owner = remember { Any() }
-        // Publish the same recording used by the bars. A null source also masks older pages.
-        SideEffect { parentGlassOverlay.registerBackdrop(owner, miuixBackdrop) }
-        DisposableEffect(parentGlassOverlay, owner) {
-            onDispose { parentGlassOverlay.unregisterBackdrop(owner) }
-        }
-    }
 
     CompositionLocalProvider(
         LocalHazeState provides hazeState,
         LocalTopBarBackdrop provides topBarBackdrop,
-        LocalMiuixBarBackdrop provides miuixBackdrop,
-        LocalHasMiuixPopupHost provides (false),
-        LocalMochiBackdrop provides mochiBackdrop,
-        LocalMochiScrollBlurProgress provides mochiScrollProgress,
-        LocalAppGlassOverlay provides glassOverlay,
-        LocalScaffoldBackgroundColor provides when {
-            hasImageBg -> Color.Unspecified
-            miuixEngine -> miuixContainerColor
-            else -> containerColor
-        },
+        LocalScaffoldBackgroundColor provides if (hasImageBg) Color.Unspecified else containerColor,
     ) {
         Box(modifier = modifier.fillMaxSize()) {
-            if (mochiBackdrop == null && !mochiScrollBlur && couiBackdrop == null) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .then(
-                            if (topBarBackgroundBackdrop != null) {
-                                Modifier.layerBackdrop(topBarBackgroundBackdrop)
-                            } else {
-                                Modifier
-                            }
-                        )
-                ) {
-                    BackgroundImageContent(isDark = isDark, hazeState = hazeState)
-                }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .then(
+                        if (topBarBackgroundBackdrop != null) {
+                            Modifier.layerBackdrop(topBarBackgroundBackdrop)
+                        } else {
+                            Modifier
+                        }
+                    )
+            ) {
+                BackgroundImageContent(isDark = isDark, hazeState = hazeState)
             }
+
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
                 topBar = {
                     if (topBar != null) {
-                        if (false) {
-                            val materials = MochiTheme.materials.let {
-                                if (mochiScrollBlur) it else it.copy(scrollEdge = null)
-                            }
-                            val barMaterials = if (mochiTopBarGlassEnabled) {
-                                materials.copy(control = MochiGlassDefaults.Regular)
-                            } else {
-                                materials.copy(bar = null, control = null)
-                            }
-                            MochiMaterialsScope(barMaterials) { topBar() }
-                        } else if (false) {
-                            CompositionLocalProvider(LocalAppCouiTopBarHost provides couiTopBarHost) { topBar() }
-                        } else {
-                            topBar()
-                        }
+                        topBar()
                     }
                 },
                 bottomBar = { bottomBar?.invoke() },
                 snackbarHost = snackbarHost,
                 floatingActionButton = {
-                    // 只向独立栏位提供页面源，正文里的 FAB 不得采样自身。
-                    CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
-                        floatingActionButton()
-                    }
+                    floatingActionButton()
                 },
                 floatingActionButtonPosition = floatingActionButtonPosition,
                 containerColor = containerColor,
                 contentColor = contentColor,
                 contentWindowInsets = contentWindowInsets
             ) { paddingValues ->
-                val scaffoldPadding = couiTopBarHost?.scrollBehavior?.state
-                    ?.contentPadding(paddingValues, density) ?: paddingValues
+                val scaffoldPadding = paddingValues
                 Box(modifier = Modifier.fillMaxSize()) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .then(if (couiBackdrop != null) Modifier.couiBackdrop(couiBackdrop) else Modifier)
-                            .mochiBackdropSource(mochiBackdrop)
-                            .then(
-                                if (mochiScrollProgress != null && scaffoldPadding.calculateTopPadding() > 0.dp) {
-                                    Modifier.mochiScrollEdgeBlur(scaffoldPadding.calculateTopPadding()) { mochiScrollProgress.value() }
-                                } else Modifier
-                            )
                             .then(
                                 if (topBarContentBackdrop != null) {
                                     Modifier.layerBackdrop(topBarContentBackdrop)
@@ -278,26 +167,21 @@ fun AppScaffold(
                                     .consumeWindowInsets(scaffoldPadding)
                             )
                     ) {
-                        if (mochiBackdrop != null || mochiScrollBlur || couiBackdrop != null) {
-                            BackgroundImageContent(isDark = isDark, hazeState = hazeState)
-                        }
+
+                        BackgroundImageContent(isDark = isDark, hazeState = hazeState)
+
                         content(
                             if (contentDrawsBehindBars) scaffoldPadding
                             else PaddingValues(0.dp)
                         )
                     }
-                    // 页面级浮层画在正文采样源之外。COUI 的玻璃材质会把正文图层画进自己的
-                    // patch；浮层若留在采样源子树里，该图层就成为自己的子节点，hwui 的
-                    // prepareTree 会无限递归直到 RenderThread 栈溢出（native 闪退）。
-                    CompositionLocalProvider(LocalCouiPageBackdrop provides couiBackdrop) {
-                        Box(modifier = Modifier.fillMaxSize(), content = overlay)
-                    }
+                    // 页面级浮层画在正文采样源之外，与源图层是兄弟节点。
+                    Box(modifier = Modifier.fillMaxSize(), content = overlay)
                 }
             }
         }
     }
 }
-
 
 @Composable
 private fun BackgroundImageContent(
