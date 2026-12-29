@@ -123,32 +123,19 @@ import io.legado.app.ui.theme.ComposeEngine
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalBottomOverlayPadding
-import io.legado.app.ui.theme.LocalMiuixBarBackdrop
 import io.legado.app.ui.theme.ProvideAppContentColor
-import io.legado.app.ui.widget.components.mochi.AppMochiNavigationBar
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.distinctUntilChanged
-import ui.feice.mochi.basic.MochiTabItem
-import ui.feice.mochi.effect.glass.LocalMochiBackdrop
-import ui.feice.mochi.effect.glass.rememberMochiBackdrop
-import ui.feice.mochi.effect.glass.mochiBackdropSource
-import top.yukonga.miuix.kmp.blur.layerBackdrop as miuixLayerBackdrop
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop as rememberMiuixLayerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
 import top.yukonga.miuix.kmp.glass.GlassNavigationBarDefaults
 import top.yukonga.miuix.kmp.glass.GlassNavigationItem
-import com.itos.coui.backdrop.couiBackdrop
-import com.itos.coui.backdrop.rememberCouiBackdrop
 import io.legado.app.ui.theme.ThemeResolver
 import io.legado.app.ui.widget.components.AppScaffold
 import io.legado.app.ui.widget.components.FloatingBottomBar
 import io.legado.app.ui.widget.components.FloatingBottomBarItem
 import io.legado.app.ui.widget.components.GlassDefaults
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
-import io.legado.app.ui.widget.components.coui.CouiFloatingNavigation
-import io.legado.app.ui.widget.components.coui.LocalCouiFloatingNavigation
-import io.legado.app.ui.widget.components.coui.rememberCouiCapsuleRenderer
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
 import io.legado.app.ui.widget.components.menu.AppAction
@@ -346,7 +333,6 @@ fun MainScreen(
     val labelVisibilityMode = mainUiState.labelVisibilityMode
     val isUnlabeled = labelVisibilityMode == "unlabeled"
     val engine = LegadoTheme.composeEngine
-    val isCoui = false
     // 横划顶栏只在 Oxygen 引擎下接管：它取 OxygenX 的配色、排版与收拢动画。
     val usePagerTopBar = false && mainUiState.usePagerTopBar
     val showMainBottomNavigation = mainUiState.showBottomView && !usePagerTopBar
@@ -370,55 +356,15 @@ fun MainScreen(
     var floatingFooterHeight by remember { mutableStateOf(0.dp) }
     val alwaysShowLabel = labelVisibilityMode == "labeled"
     val showLabel = !isUnlabeled
-    val isMochi = false
     val themeSettings = LocalAppUiConfiguration.current.theme
     val isEInkTheme = themeSettings.isEInkAppTheme
-    val useMiuixGlassNavigation = false && useLiquidGlass &&
-        themeSettings.useHyperOs4Components
-    val mochiPageBackdrop = if (isMochi && useLiquidGlass) rememberMochiBackdrop(LegadoTheme.colorScheme.background) else null
     val pageBackground = LegadoTheme.colorScheme.background
-    val couiNavigation = if (isCoui && useLiquidGlass &&
-        pageBackground.alpha == 1f && ThemeResolver.isCouiSupported()
-    ) {
-        val renderer = rememberCouiCapsuleRenderer()
-        if (renderer != null) {
-            val pageBackdrop = rememberCouiBackdrop {
-                drawRect(pageBackground)
-                drawContent()
-            }
-            remember(pageBackdrop, renderer) { CouiFloatingNavigation(pageBackdrop, renderer) }
-        } else null
-    } else null
-    val miuixPageBackdrop = if (false && useLiquidGlass) {
-        rememberMiuixLayerBackdrop(backgroundColor = floatingBarSurfaceColor)
-    } else null
     val floatingBarBackdrop = if (engine == ComposeEngine.Material && useLiquidGlass) {
         rememberLayerBackdrop {
             drawRect(floatingBarSurfaceColor)
             drawContent()
         }
     } else null
-    val mochiTabs = if (isMochi) {
-        destinations.map { destination ->
-            val label = stringResource(destination.labelId)
-            val iconPath = mainUiState.resolvedIconPath(destination, selected = false, dark = isDark)
-            val selectedPath = mainUiState.resolvedIconPath(destination, selected = true, dark = isDark)
-            MochiTabItem(
-                label = label,
-                selectedIcon = { tint -> ProvideAppContentColor(tint) {
-                    NavigationIcon(destination, true, selectedPath, tint = tint)
-                } },
-                icon = { tint -> ProvideAppContentColor(tint) {
-                    NavigationIcon(destination, false, iconPath, tint = tint)
-                } },
-            )
-        }.toImmutableList()
-    } else {
-        persistentListOf()
-    }
-    val onMochiTabSelect: (Int) -> Unit = { index ->
-        destinations.getOrNull(index)?.let { handleMainDestinationClick(index, it) }
-    }
 
     val navState = rememberWideNavigationRailState(
         initialValue = if (mainUiState.navExtended)
@@ -725,62 +671,59 @@ fun MainScreen(
             },
             bottomBar = if (!useRail && showMainBottomNavigation && !useFloatingBottomBar && !homeFullScreenOverlayVisible) {
                 {
-                    if (isMochi) AppMochiNavigationBar(
-                        mochiTabs, pagerState.targetPage, onMochiTabSelect,
-                        showLabel = showLabel, alwaysShowLabel = alwaysShowLabel,
-                    ) else {
-                        AppNavigationBar(
-                            showLabel = showLabel,
-                            alwaysShowLabel = alwaysShowLabel
-                        ) {
-                            destinations.forEachIndexed { index, destination ->
-                                val selected = pagerState.targetPage == index
-                                val customIconPath = mainUiState.resolvedIconPath(
-                                    destination,
-                                    selected = selected,
-                                    dark = isDark,
-                                )
-                                val hasCustomIcon = mainUiState.resolvedIconPath(
-                                    destination,
-                                    selected = true,
-                                    dark = isDark,
-                                ).isNotEmpty()
-                                val destinationLabel = stringResource(destination.labelId)
-                                // 标签可见时交给合并的文本节点朗读；只有标签被隐藏
-                                // （unlabeled / 未选中不带标签）时才用 contentDescription 兜底，
-                                // 否则 TalkBack 会把同一名称念两遍。
-                                val labelShown = labelVisibilityMode != "unlabeled" &&
-                                        showLabel && (alwaysShowLabel || selected)
-                                AppNavigationBarItem(
-                                    modifier = Modifier.semantics(mergeDescendants = true) {
-                                        role = Role.Tab
-                                        this.selected = selected
-                                        if (!labelShown) contentDescription = destinationLabel
-                                    },
-                                    selected = selected,
-                                    onClick = {
-                                        handleMainDestinationClick(index, destination)
-                                    },
-                                    labelString = stringResource(destination.labelId),
-                                    iconVector = AppIcons.mainDestination(destination, selected),
-                                    m3Icon = {
-                                        NavigationIcon(
-                                            destination = destination,
-                                            selected = selected,
-                                            customIconPath = customIconPath,
-                                        )
-                                    },
-                                    m3IndicatorColor = GlassDefaults.glassColor(
-                                        noBlurColor = LegadoTheme.colorScheme.secondaryContainer,
-                                        blurAlpha = GlassDefaults.ThickBlurAlpha
-                                    ),
-                                    m3ShowLabel = showLabel,
-                                    m3AlwaysShowLabel = alwaysShowLabel,
-                                    useCustomIcon = hasCustomIcon,
-                                )
-                            }
+
+                    AppNavigationBar(
+                        showLabel = showLabel,
+                        alwaysShowLabel = alwaysShowLabel
+                    ) {
+                        destinations.forEachIndexed { index, destination ->
+                            val selected = pagerState.targetPage == index
+                            val customIconPath = mainUiState.resolvedIconPath(
+                                destination,
+                                selected = selected,
+                                dark = isDark,
+                            )
+                            val hasCustomIcon = mainUiState.resolvedIconPath(
+                                destination,
+                                selected = true,
+                                dark = isDark,
+                            ).isNotEmpty()
+                            val destinationLabel = stringResource(destination.labelId)
+                            // 标签可见时交给合并的文本节点朗读；只有标签被隐藏
+                            // （unlabeled / 未选中不带标签）时才用 contentDescription 兜底，
+                            // 否则 TalkBack 会把同一名称念两遍。
+                            val labelShown = labelVisibilityMode != "unlabeled" &&
+                                    showLabel && (alwaysShowLabel || selected)
+                            AppNavigationBarItem(
+                                modifier = Modifier.semantics(mergeDescendants = true) {
+                                    role = Role.Tab
+                                    this.selected = selected
+                                    if (!labelShown) contentDescription = destinationLabel
+                                },
+                                selected = selected,
+                                onClick = {
+                                    handleMainDestinationClick(index, destination)
+                                },
+                                labelString = stringResource(destination.labelId),
+                                iconVector = AppIcons.mainDestination(destination, selected),
+                                m3Icon = {
+                                    NavigationIcon(
+                                        destination = destination,
+                                        selected = selected,
+                                        customIconPath = customIconPath,
+                                    )
+                                },
+                                m3IndicatorColor = GlassDefaults.glassColor(
+                                    noBlurColor = LegadoTheme.colorScheme.secondaryContainer,
+                                    blurAlpha = GlassDefaults.ThickBlurAlpha
+                                ),
+                                m3ShowLabel = showLabel,
+                                m3AlwaysShowLabel = alwaysShowLabel,
+                                useCustomIcon = hasCustomIcon,
+                            )
                         }
                     }
+
                 }
             } else null,
             // Floating content draws to the window edge; only scrollable content's end padding
@@ -796,14 +739,9 @@ fun MainScreen(
                     .consumeWindowInsets(padding)
             ) {
                 Box(
-                    modifier = Modifier.mochiBackdropSource(mochiPageBackdrop).then(
-                        when {
-                            floatingBarBackdrop != null -> Modifier.layerBackdrop(floatingBarBackdrop)
-                            miuixPageBackdrop != null -> Modifier.miuixLayerBackdrop(miuixPageBackdrop)
-                            couiNavigation != null -> Modifier.couiBackdrop(couiNavigation.backdrop)
-                            else -> Modifier
-                        },
-                    ),
+                    modifier = if (floatingBarBackdrop != null) {
+                        Modifier.layerBackdrop(floatingBarBackdrop)
+                    } else Modifier,
                 ) {
                     HorizontalPager(
                         state = pagerState,
@@ -964,186 +902,134 @@ fun MainScreen(
                         ),
                         label = "homePlaybackControls",
                     )
-                    CompositionLocalProvider(
-                        LocalMochiBackdrop provides mochiPageBackdrop,
-                        LocalMiuixBarBackdrop provides miuixPageBackdrop,
-                        LocalCouiFloatingNavigation provides couiNavigation,
+
+                    FloatingNavigationContainer(
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        onHeightChanged = { floatingFooterHeight = it },
                     ) {
-                        FloatingNavigationContainer(
-                            modifier = Modifier.align(Alignment.BottomCenter),
-                            onHeightChanged = { floatingFooterHeight = it },
-                        ) {
-                            val gap = ReadAloudBarCapsuleEndPadding
-                            val capsuleReserve by animateDpAsState(
-                                targetValue = if (readAloudCapsuleShown) ReadAloudBarCapsuleSize + gap else 0.dp,
-                                // 入场前立即留出空间；退场后逐步归还，避免停播时导航宽度跳变。
-                                animationSpec = if (readAloudCapsuleShown) snap() else spring(
-                                    dampingRatio = 1f,
-                                    stiffness = 260f
-                                ),
-                                label = "homePlaybackReserve",
-                            )
-                            val navigationAvailableWidth =
-                                (maxWidth - capsuleReserve).coerceAtLeast(0.dp)
-                            // 保留原导航项的自然宽度和居中位置，不把没有胶囊的底栏拉满。
-                            val normalNavigationWidth = (if (isCoui) {
-                                78.dp * destinations.size + 16.dp
-                            } else {
-                                MainNavigationTabMinWidth * destinations.size + 8.dp
-                            }).coerceAtMost(navigationAvailableWidth)
-                            val navigationStartInset =
-                                (navigationAvailableWidth - normalNavigationWidth) / 2
-                            val expandedCapsuleWidth = (maxWidth - ReadAloudBarCapsuleSize - gap)
-                                .coerceAtLeast(ReadAloudBarCapsuleSize)
-                            val capsuleWidth = ReadAloudBarCapsuleSize +
-                                    (expandedCapsuleWidth - ReadAloudBarCapsuleSize) * expansion
-                            val navigationWidth = normalNavigationWidth +
-                                    (ReadAloudBarCapsuleSize.coerceAtMost(maxWidth) - normalNavigationWidth) * expansion
-                            val hasCustomIcons = destinations.any { destination ->
-                                mainUiState.resolvedIconPath(
-                                    destination,
-                                    selected = true,
-                                    dark = isDark,
-                                ).isNotEmpty()
-                            }
-                            if (isMochi && !playbackControlsExpanded && expansion <= 0f) {
-                                AppMochiNavigationBar(
-                                    mochiTabs, pagerState.targetPage, onMochiTabSelect,
-                                    Modifier.align(Alignment.BottomStart)
-                                        .offset(x = navigationStartInset).width(navigationWidth),
-                                    showLabel = showLabel, alwaysShowLabel = alwaysShowLabel,
-                                    floating = true, glass = useLiquidGlass,
-                                )
-                            } else if (useMiuixGlassNavigation && !hasCustomIcons &&
-                                !playbackControlsExpanded && expansion <= 0f
-                            ) {
-                                val selectedIndex = pagerState.targetPage
-                                GlassNavigationBar(
-                                    items = destinations.mapIndexed { index, destination ->
-                                        val label = stringResource(destination.labelId)
-                                        val selected = selectedIndex == index
-                                        GlassNavigationItem(
-                                            icon = AppIcons.mainDestination(destination, selected),
-                                            label = label.takeIf { showLabel && (alwaysShowLabel || selected) },
-                                            contentDescription = label,
-                                        )
-                                    },
-                                    selectedIndex = selectedIndex,
-                                    onSelect = { index ->
-                                        destinations.getOrNull(index)?.let { handleMainDestinationClick(index, it) }
-                                    },
-                                    backdrop = miuixPageBackdrop,
-                                    modifier = Modifier.align(Alignment.BottomStart)
-                                        .offset(x = navigationStartInset).width(navigationWidth),
-                                    defaultWindowInsetsPadding = false,
-                                    height = 64.dp,
-                                    alpha = themeSettings.bottomBarBlurAlpha.coerceIn(0, 100) / 100f,
-                                    material = GlassNavigationBarDefaults.material().copy(
-                                        blurRadius = themeSettings.bottomBarBlurRadius.coerceAtLeast(0).dp,
-                                    ),
-                                    selectedColor = LegadoTheme.colorScheme.primary,
-                                )
-                            } else FloatingBottomBar(
-                                modifier = Modifier
-                                    .align(Alignment.BottomStart)
-                                    .offset {
-                                        IntOffset(
-                                            x = (navigationStartInset * (1f - expansion)).roundToPx(),
-                                            y = if (isCoui && readAloudCapsuleShown) {
-                                                (-4.dp * (1f - expansion)).roundToPx()
-                                            } else 0,
-                                        )
-                                    }
-                                    .width(navigationWidth),
-                                compactProgress = expansion,
-                                expandedWidth = normalNavigationWidth,
-                                onRestoreNavigation = { playbackControlsExpanded = false },
-                                selectedIndex = { pagerState.targetPage },
-                                onSelected = { index ->
-                                    destinations.getOrNull(index)?.let { destination ->
-                                        handleMainDestinationClick(index, destination)
-                                    }
-                                },
-                                onReselected = { index ->
-                                    destinations.getOrNull(index)?.let { destination ->
-                                        handleMainDestinationClick(index, destination)
-                                    }
-                                },
-                                backdrop = floatingBarBackdrop,
-                                tabsCount = destinations.size,
-                                isBlurEnabled = useLiquidGlass,
-                                hasCustomIcons = hasCustomIcons,
-                            ) {
-                                destinations.forEachIndexed { index, destination ->
-                                    val selected = pagerState.targetPage == index
-                                    val customIconPath = mainUiState.resolvedIconPath(
-                                        destination,
-                                        selected = selected,
-                                        dark = isDark,
+                        val gap = ReadAloudBarCapsuleEndPadding
+                        val capsuleReserve by animateDpAsState(
+                            targetValue = if (readAloudCapsuleShown) ReadAloudBarCapsuleSize + gap else 0.dp,
+                            // 入场前立即留出空间；退场后逐步归还，避免停播时导航宽度跳变。
+                            animationSpec = if (readAloudCapsuleShown) snap() else spring(
+                                dampingRatio = 1f,
+                                stiffness = 260f
+                            ),
+                            label = "homePlaybackReserve",
+                        )
+                        val navigationAvailableWidth =
+                            (maxWidth - capsuleReserve).coerceAtLeast(0.dp)
+                        // 保留原导航项的自然宽度和居中位置，不把没有胶囊的底栏拉满。
+                        val normalNavigationWidth =
+                            (MainNavigationTabMinWidth * destinations.size + 8.dp)
+                                .coerceAtMost(navigationAvailableWidth)
+                        val navigationStartInset =
+                            (navigationAvailableWidth - normalNavigationWidth) / 2
+                        val expandedCapsuleWidth = (maxWidth - ReadAloudBarCapsuleSize - gap)
+                            .coerceAtLeast(ReadAloudBarCapsuleSize)
+                        val capsuleWidth = ReadAloudBarCapsuleSize +
+                                (expandedCapsuleWidth - ReadAloudBarCapsuleSize) * expansion
+                        val navigationWidth = normalNavigationWidth +
+                                (ReadAloudBarCapsuleSize.coerceAtMost(maxWidth) - normalNavigationWidth) * expansion
+                        val hasCustomIcons = destinations.any { destination ->
+                            mainUiState.resolvedIconPath(
+                                destination,
+                                selected = true,
+                                dark = isDark,
+                            ).isNotEmpty()
+                        }
+                        FloatingBottomBar(
+                            modifier = Modifier
+                                .align(Alignment.BottomStart)
+                                .offset {
+                                    IntOffset(
+                                        x = (navigationStartInset * (1f - expansion)).roundToPx(),
+                                        y = 0,
                                     )
-                                    val destinationLabel = stringResource(destination.labelId)
-                                    val tint = if (isCoui) {
-                                        (if (LegadoTheme.isDark) Color.White else Color.Black)
-                                            .copy(alpha = if (selected) 230f / 255f else 184f / 255f)
-                                    } else Color.Unspecified
-                                    FloatingBottomBarItem(
-                                        enabled = !playbackControlsExpanded && expansion <= 0.05f,
-                                        selected = selected,
-                                        onClick = {
-                                            handleMainDestinationClick(index, destination)
-                                        },
-                                        modifier = Modifier
-                                            .defaultMinSize(
-                                                minWidth = if (isCoui) 48.dp else MainNavigationTabMinWidth
-                                            )
-                                            .semantics(mergeDescendants = true) {
-                                                contentDescription = destinationLabel
-                                            }
-                                    ) {
-                                        NavigationIcon(
-                                            destination = destination,
-                                            customIconPath = customIconPath,
-                                            selected = selected,
-                                            tint = tint,
-                                            useCouiIcons = isCoui,
+                                }
+                                .width(navigationWidth),
+                            compactProgress = expansion,
+                            expandedWidth = normalNavigationWidth,
+                            onRestoreNavigation = { playbackControlsExpanded = false },
+                            selectedIndex = { pagerState.targetPage },
+                            onSelected = { index ->
+                                destinations.getOrNull(index)?.let { destination ->
+                                    handleMainDestinationClick(index, destination)
+                                }
+                            },
+                            onReselected = { index ->
+                                destinations.getOrNull(index)?.let { destination ->
+                                    handleMainDestinationClick(index, destination)
+                                }
+                            },
+                            backdrop = floatingBarBackdrop,
+                            tabsCount = destinations.size,
+                            isBlurEnabled = useLiquidGlass,
+                            hasCustomIcons = hasCustomIcons,
+                        ) {
+                            destinations.forEachIndexed { index, destination ->
+                                val selected = pagerState.targetPage == index
+                                val customIconPath = mainUiState.resolvedIconPath(
+                                    destination,
+                                    selected = selected,
+                                    dark = isDark,
+                                )
+                                val destinationLabel = stringResource(destination.labelId)
+                                val tint = Color.Unspecified
+                                FloatingBottomBarItem(
+                                    enabled = !playbackControlsExpanded && expansion <= 0.05f,
+                                    selected = selected,
+                                    onClick = {
+                                        handleMainDestinationClick(index, destination)
+                                    },
+                                    modifier = Modifier
+                                        .defaultMinSize(
+                                            minWidth = MainNavigationTabMinWidth
                                         )
-                                        if (
-                                            showLabel && (alwaysShowLabel || selected)
-                                        ) {
-                                            AppText(
-                                                text = destinationLabel,
-                                                color = tint,
-                                                style = if (isCoui) LegadoTheme.typography.labelSmall.copy(
-                                                    fontSize = 10.sp,
-                                                    lineHeight = 12.sp,
-                                                    fontWeight = FontWeight.Medium,
-                                                ) else LegadoTheme.typography.labelSmall,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
+                                        .semantics(mergeDescendants = true) {
+                                            contentDescription = destinationLabel
                                         }
+                                ) {
+                                    NavigationIcon(
+                                        destination = destination,
+                                        customIconPath = customIconPath,
+                                        selected = selected,
+                                        tint = tint,
+                                        useCouiIcons = false,
+                                    )
+                                    if (
+                                        showLabel && (alwaysShowLabel || selected)
+                                    ) {
+                                        AppText(
+                                            text = destinationLabel,
+                                            color = tint,
+                                            style = LegadoTheme.typography.labelSmall,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
                                 }
                             }
-                            // 打开听书播放页：与阅读器共用同一条全局请求通道。
-                            ReadAloudBarCapsuleSlot(
-                                enabled = homePlaybackCapsuleEnabled,
-                                onOpenPlayer = { ReadAloudPlayerOverlayBus.request(it) },
-                                morph = readAloudMorph,
-                                anchorPreview = capsuleAnchorPreview,
-                                // 与悬浮底栏共用同一份 backdrop，液态玻璃开关一致。
-                                backdrop = floatingBarBackdrop,
-                                isBlurEnabled = useLiquidGlass,
-                                controlsExpanded = playbackControlsExpanded,
-                                expansion = expansion,
-                                width = capsuleWidth,
-                                expandedWidth = expandedCapsuleWidth,
-                                onControlsExpandedChange = { playbackControlsExpanded = it },
-                                onOccupiedWidthChanged = { readAloudCapsuleShown = it > 0 },
-                                modifier = Modifier.align(Alignment.BottomEnd),
-                            )
                         }
+                        // 打开听书播放页：与阅读器共用同一条全局请求通道。
+                        ReadAloudBarCapsuleSlot(
+                            enabled = homePlaybackCapsuleEnabled,
+                            onOpenPlayer = { ReadAloudPlayerOverlayBus.request(it) },
+                            morph = readAloudMorph,
+                            anchorPreview = capsuleAnchorPreview,
+                            // 与悬浮底栏共用同一份 backdrop，液态玻璃开关一致。
+                            backdrop = floatingBarBackdrop,
+                            isBlurEnabled = useLiquidGlass,
+                            controlsExpanded = playbackControlsExpanded,
+                            expansion = expansion,
+                            width = capsuleWidth,
+                            expandedWidth = expandedCapsuleWidth,
+                            onControlsExpandedChange = { playbackControlsExpanded = it },
+                            onOccupiedWidthChanged = { readAloudCapsuleShown = it > 0 },
+                            modifier = Modifier.align(Alignment.BottomEnd),
+                        )
                     }
+
                 }
             }
         }
