@@ -1,6 +1,6 @@
-run: 52475334277
+run: 52477354314
 result: success
-time: 2026-12-29T07:53:36Z
+time: 2026-12-29T08:10:05Z
 
 ## error excerpt
 ```
@@ -46,18 +46,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-   187db47..552601c  main -> main
 PRUNE_WARN 9l6b: TopBarOverflowMenu 已无玻璃锚点，跳过重写
 PRUNE_WARN 9l6b: SelectionBottomBar 未找到玻璃门禁注释段
 PRUNE_9L6B: TopBarOverflowMenu 55 -> 55 行, 删 MochiScrollBlurLocal.kt
 === prune-batch9l6b-repair.py ===
-[main 925cd79] prune(batch9l6b-repair): 补回 rememberMochiOverlayBackdrop
- 1 file changed, 16 insertions(+)
- create mode 100644 app/src/main/java/io/legado/app/ui/theme/MochiOverlayBackdrop.kt
+PRUNE_SAME 9l6b-repair: helper 已存在
+=== prune-batch9l6c.py ===
+[main 1a9bc70] prune(batch9l6c): 落地超 OS4 开关为 false，删顶栏模糊实现
+ 10 files changed, 9 insertions(+), 212 deletions(-)
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   552601c..925cd79  main -> main
-PRUNE_9L6B_REPAIR: 补回 MochiOverlayBackdrop.kt（16 行）
+   9402529..1a9bc70  main -> main
+PRUNE_9L6C: 摘 isMiuixHyperOs4Enabled 8 处, MiuixBarEffects 156 -> 7 行
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -74,14 +74,14 @@ PRUNE_DONE guard-baseline: 清理 2 条
 ```
 ## tail
 ```
-> Task :app:compressAppCoreDebugJavaRes
+> Task :app:compressAppCoreDebugJavaRes FROM-CACHE
 > Task :app:mergeAppCoreDebugJavaResource
 > Task :app:dexBuilderAppCoreDebug
 > Task :app:mergeProjectDexAppCoreDebug
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798530452981.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798531334397.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 55s
-171 actionable tasks: 96 executed, 75 from cache
+BUILD SUCCESSFUL in 7m 33s
+171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
