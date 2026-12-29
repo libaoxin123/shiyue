@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
@@ -31,6 +34,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.HorizontalAlignmentLine
@@ -190,18 +194,27 @@ fun RowScope.AppNavigationBarItem(
                     null
                 },
                 icon = {
-                    EInkSelectedIndicatorBox(
-                        selected = isEInkTheme && selected,
-                        outlineColor = eInkOutlineColor,
-                        content = m3Icon,
-                    )
+                    ExpressiveNavIcon(
+                        selected = selected,
+                        animate = !isEInkTheme,
+                    ) {
+                        EInkSelectedIndicatorBox(
+                            selected = isEInkTheme && selected,
+                            outlineColor = eInkOutlineColor,
+                            content = m3Icon,
+                        )
+                    }
                 },
                 colors = ShortNavigationBarItemDefaults.colors(
                     selectedIndicatorColor = if (isEInkTheme) Color.Transparent else m3IndicatorColor
                 ),
                 label = if (m3ShowLabel && (m3AlwaysShowLabel || selected)) {
                     {
-                        AnimatedText(labelString)
+                        AnimatedText(
+                            text = labelString,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                            letterSpacing = 0.2.sp,
+                        )
                     }
                 } else null
             )
@@ -243,6 +256,35 @@ private fun RowScope.MiuixCustomNavigationBarItem(
                 textAlign = TextAlign.Center,
             )
         }
+    }
+}
+
+@Composable
+private fun ExpressiveNavIcon(
+    selected: Boolean,
+    animate: Boolean,
+    content: @Composable () -> Unit,
+) {
+    val scale = animateFloatAsState(
+        targetValue = when {
+            !animate -> 1f
+            selected -> 1.10f
+            else -> 0.92f
+        },
+        animationSpec = spring(
+            dampingRatio = 0.55f,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "nav-icon-scale",
+    )
+    Box(
+        modifier = Modifier.graphicsLayer {
+            scaleX = scale.value
+            scaleY = scale.value
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
     }
 }
 
