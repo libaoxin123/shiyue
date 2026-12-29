@@ -41,11 +41,6 @@ import io.legado.app.ui.book.explore.ExploreShowIntent
 import io.legado.app.ui.book.explore.ExploreShowRouteScreen
 import io.legado.app.ui.book.explore.ExploreShowViewModel
 import io.legado.app.ui.book.search.SearchScope
-import io.legado.app.ui.main.LocalMainPageIndex
-import io.legado.app.ui.main.LocalMainPagerBottomBarState
-import io.legado.app.ui.main.LocalMainPagerTopBarHost
-import io.legado.app.ui.main.MainPagerBottomTabBar
-import io.legado.app.ui.main.MainPagerPageChromeEffect
 import io.legado.app.ui.main.explore.ExploreIntent
 import io.legado.app.ui.main.explore.ExploreRouteScreen
 import io.legado.app.ui.main.explore.ExploreViewModel
@@ -93,9 +88,6 @@ fun ExploreMainRoute(
             val pagerState = rememberPagerState { kinds.size }
             val scope = rememberCoroutineScope()
             val scrollBehavior = GlassTopAppBarDefaults.defaultScrollBehavior()
-            val pagerTopBarHost = LocalMainPagerTopBarHost.current
-            val pagerBottomBarState = LocalMainPagerBottomBarState.current
-            val mainPageIndex = LocalMainPageIndex.current
             val currentKind = kinds.getOrNull(pagerState.currentPage)
             val selectedSource = state.sources.firstOrNull { it.url == state.selectedSourceUrl }
             // 恢复该书上上次浏览的分类，并把之后的稳定翻页写回偏好。
@@ -157,22 +149,8 @@ fun ExploreMainRoute(
             }
 
             AppScaffold(
-                modifier = if (pagerTopBarHost != null) {
-                    Modifier
-                } else {
-                    Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
-                },
+                modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
                 contentWindowInsets = WindowInsets(0),
-                bottomBar = {
-                    // 横划模式把分类页签移到页面底部；源列表模式没有分类页签。
-                    if (pagerTopBarHost != null && state.showContent) {
-                        MainPagerBottomTabBar(
-                            visible = kinds.isNotEmpty() && pagerBottomBarState?.hidden != true,
-                        ) {
-                            exploreKindTabs()
-                        }
-                    }
-                },
                 topBar = {
                     if (state.showContent) {
                         val exploreTopBarActions: @Composable RowScope.() -> Unit = {
@@ -211,22 +189,13 @@ fun ExploreMainRoute(
                                 contentDescription = stringResource(R.string.explore_select_source),
                             )
                         }
-                        if (pagerTopBarHost != null) {
-                            MainPagerPageChromeEffect(
-                                host = pagerTopBarHost,
-                                pageIndex = mainPageIndex,
-                                subtitle = selectedSource?.name,
-                                actions = exploreTopBarActions,
-                            )
-                        } else {
-                            GlassMediumFlexibleTopAppBar(
-                                title = stringResource(R.string.discovery),
-                                subtitle = selectedSource?.name,
-                                scrollBehavior = scrollBehavior,
-                                actions = exploreTopBarActions,
-                                bottomContent = exploreTopBarBottom,
-                            )
-                        }
+                        GlassMediumFlexibleTopAppBar(
+                            title = stringResource(R.string.discovery),
+                            subtitle = selectedSource?.name,
+                            scrollBehavior = scrollBehavior,
+                            actions = exploreTopBarActions,
+                            bottomContent = exploreTopBarBottom,
+                        )
                     } else {
                         // 源列表模式同样由主壳渲染顶栏：横划切页时主壳顶栏高度必须恒定，
                         // 让出再恢复会让 pager 重新测量并掐断手势。
@@ -261,102 +230,43 @@ fun ExploreMainRoute(
                                 )
                             }
                         }
-                        if (pagerTopBarHost != null) {
-                            MainPagerPageChromeEffect(
-                                host = pagerTopBarHost,
-                                pageIndex = mainPageIndex,
-                                subtitle = sourceState.selectedGroup.ifEmpty { allGroupLabel },
-                                actions = {
-                                    TopBarActionButton(
-                                        onClick = {
-                                            viewModel.onIntent(
-                                                ExploreMainIntent.ShowContent(true)
-                                            )
-                                        },
-                                        imageVector = Icons.Filled.SwapHoriz,
-                                        contentDescription = stringResource(R.string.explore_main_content),
+                        DynamicTopAppBar(
+                            title = stringResource(R.string.discovery),
+                            subtitle = sourceState.selectedGroup.ifEmpty { allGroupLabel },
+                            state = sourceState,
+                            scrollBehavior = scrollBehavior,
+                            onSearchToggle = {
+                                sourceViewModel.onIntent(
+                                    ExploreIntent.ToggleSearch(
+                                        it
                                     )
-                                    TopBarActionButton(
-                                        onClick = {
-                                            sourceViewModel.onIntent(
-                                                ExploreIntent.ToggleSearch(!sourceState.isSearch)
+                                )
+                            },
+                            onSearchQueryChange = { sourceViewModel.onIntent(ExploreIntent.Search(it)) },
+                            searchPlaceholder = stringResource(R.string.search),
+                            onClearSelection = {},
+                            topBarActions = {
+                                TopBarActionButton(
+                                    onClick = {
+                                        viewModel.onIntent(
+                                            ExploreMainIntent.ShowContent(
+                                                true
                                             )
-                                        },
-                                        imageVector = AppIcons.Search,
-                                        contentDescription = stringResource(R.string.search),
-                                    )
-                                    AppActionMenu(
-                                        groups = sourceMenuGroups,
-                                        onAction = onSourceMenuAction,
-                                    ) {
-                                        AppIcon(
-                                            imageVector = AppIcons.MoreVert,
-                                            contentDescription = stringResource(R.string.more_menu),
-                                            modifier = this.modifier,
                                         )
-                                    }
-                                },
-                                bottomContent = {
-                                    AnimatedVisibility(
-                                        visible = sourceState.isSearch,
-                                        enter = expandVertically() + fadeIn(),
-                                        exit = shrinkVertically() + fadeOut(),
-                                    ) {
-                                        SearchBar(
-                                            query = sourceState.searchKey,
-                                            onQueryChange = {
-                                                sourceViewModel.onIntent(ExploreIntent.Search(it))
-                                            },
-                                            onSearch = {
-                                                sourceViewModel.onIntent(ExploreIntent.Search(it))
-                                            },
-                                            placeholder = stringResource(R.string.search),
-                                            onClear = {
-                                                sourceViewModel.onIntent(ExploreIntent.Search(""))
-                                            },
-                                        )
-                                    }
-                                },
-                            )
-                        } else {
-                            DynamicTopAppBar(
-                                title = stringResource(R.string.discovery),
-                                subtitle = sourceState.selectedGroup.ifEmpty { allGroupLabel },
-                                state = sourceState,
-                                scrollBehavior = scrollBehavior,
-                                onSearchToggle = {
+                                    },
+                                    imageVector = Icons.Filled.SwapHoriz,
+                                    contentDescription = stringResource(R.string.explore_main_content),
+                                )
+                            },
+                            menuGroups = sourceMenuGroups,
+                            onMenuAction = { id ->
+                                if (id.startsWith("group:")) {
                                     sourceViewModel.onIntent(
-                                        ExploreIntent.ToggleSearch(
-                                            it
-                                        )
+                                        ExploreIntent.SetGroup(id.removePrefix("group:"))
                                     )
-                                },
-                                onSearchQueryChange = { sourceViewModel.onIntent(ExploreIntent.Search(it)) },
-                                searchPlaceholder = stringResource(R.string.search),
-                                onClearSelection = {},
-                                topBarActions = {
-                                    TopBarActionButton(
-                                        onClick = {
-                                            viewModel.onIntent(
-                                                ExploreMainIntent.ShowContent(
-                                                    true
-                                                )
-                                            )
-                                        },
-                                        imageVector = Icons.Filled.SwapHoriz,
-                                        contentDescription = stringResource(R.string.explore_main_content),
-                                    )
-                                },
-                                menuGroups = sourceMenuGroups,
-                                onMenuAction = { id ->
-                                    if (id.startsWith("group:")) {
-                                        sourceViewModel.onIntent(
-                                            ExploreIntent.SetGroup(id.removePrefix("group:"))
-                                        )
-                                    }
-                                },
-                            )
-                        }
+                                }
+                            },
+                        )
                     }
                 },
             ) { padding ->

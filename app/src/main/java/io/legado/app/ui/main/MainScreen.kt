@@ -258,7 +258,6 @@ fun MainScreen(
     val pagerState = rememberPagerState(initialPage = initialPage) { destinations.size }
     var lastSettledMainPage by remember(pagerState) { mutableIntStateOf(pagerState.settledPage) }
     val currentOnMainDestinationChanged by rememberUpdatedState(onMainDestinationChanged)
-    val mainPagerBottomBarState = remember { MainPagerBottomBarState() }
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.settledPage }
             .distinctUntilChanged()
@@ -266,7 +265,6 @@ fun MainScreen(
                 if (lastSettledMainPage != settledPage) {
                     lastSettledMainPage = settledPage
                     currentOnMainDestinationChanged()
-                    mainPagerBottomBarState.reveal()
                 }
             }
     }
@@ -274,30 +272,6 @@ fun MainScreen(
         state = pagerState,
         orientation = Orientation.Horizontal,
     )
-    // 只旁听页面滚动的纵向位移，仍把事件原样交给 pager 自己的 fling 连接。
-    val bottomBarScrollConnection = remember(pagerNestedScrollConnection, mainPagerBottomBarState) {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                mainPagerBottomBarState.onScroll(available.y)
-                return pagerNestedScrollConnection.onPreScroll(available, source)
-            }
-
-            override fun onPostScroll(
-                consumed: Offset,
-                available: Offset,
-                source: NestedScrollSource,
-            ): Offset {
-                mainPagerBottomBarState.onScroll(available.y)
-                return pagerNestedScrollConnection.onPostScroll(consumed, available, source)
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity =
-                pagerNestedScrollConnection.onPreFling(available)
-
-            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity =
-                pagerNestedScrollConnection.onPostFling(consumed, available)
-        }
-    }
     var bookshelfScrollToTopRequest by remember { mutableLongStateOf(0L) }
     fun requestBookshelfScrollToTop() {
         bookshelfScrollToTopRequest++
@@ -324,17 +298,7 @@ fun MainScreen(
     val labelVisibilityMode = mainUiState.labelVisibilityMode
     val isUnlabeled = labelVisibilityMode == "unlabeled"
     val engine = LegadoTheme.composeEngine
-    // 横划顶栏只在 Oxygen 引擎下接管：它取 OxygenX 的配色、排版与收拢动画。
-    val usePagerTopBar = false && mainUiState.usePagerTopBar
-    val showMainBottomNavigation = mainUiState.showBottomView && !usePagerTopBar
-    val pagerTopBarTitles = destinations.map { stringResource(it.labelId) }
-        .let { labels -> remember(labels) { labels.toImmutableList() } }
-    val mainPagerTopBarHost = remember { MainPagerTopBarHost() }
-    val mainPagerTopBarAppBarState = rememberMainPagerTopBarAppBarState(usePagerTopBar)
-    // 横划顶栏隐藏底栏后内容要自己延伸到导航栏后面，底部的可滚动留白由各页补。
-    val navigationBarsBottom = WindowInsets.navigationBars
-        .asPaddingValues()
-        .calculateBottomPadding()
+    val showMainBottomNavigation = mainUiState.showBottomView
     val useFloatingBottomBar =
         shouldUseHomePlaybackCapsule(
             onMainRoute = true, showBottomView = showMainBottomNavigation,
@@ -550,23 +514,7 @@ fun MainScreen(
         }
 
         AppScaffold(
-            modifier = if (mainPagerTopBarAppBarState != null) {
-                Modifier
-                    .weight(1f)
-                    .nestedScroll(mainPagerTopBarAppBarState.nestedScrollConnection)
-            } else {
-                Modifier.weight(1f)
-            },
-            topBar = {
-                if (usePagerTopBar && !homeFullScreenOverlayVisible) {
-                    MainPagerTopBar(
-                        pagerState = pagerState,
-                        titles = pagerTopBarTitles,
-                        host = mainPagerTopBarHost,
-                        appBarState = mainPagerTopBarAppBarState,
-                    )
-                }
-            },
+            modifier = Modifier.weight(1f),
             bottomBar = if (!useRail && showMainBottomNavigation && !useFloatingBottomBar && !homeFullScreenOverlayVisible) {
                 {
 
@@ -627,7 +575,7 @@ fun MainScreen(
             // Floating content draws to the window edge; only scrollable content's end padding
             // reserves the measured overlay (including the system inset it actually handles).
             contentWindowInsets =
-                if (useFloatingBottomBar || usePagerTopBar) WindowInsets(0)
+                if (useFloatingBottomBar) WindowInsets(0)
                 else mainAdaptiveInsets.only(WindowInsetsSides.Bottom)
         ) { padding ->
             Box(
@@ -643,7 +591,7 @@ fun MainScreen(
                 ) {
                     HorizontalPager(
                         state = pagerState,
-                        pageNestedScrollConnection = bottomBarScrollConnection,
+                        pageNestedScrollConnection = pagerNestedScrollConnection,
                         modifier = Modifier
                             .fillMaxSize()
                             .then(
@@ -665,15 +613,9 @@ fun MainScreen(
                             LocalLifecycleOwner provides pageLifecycleOwner,
                             LocalBottomOverlayPadding provides when {
                                 useFloatingBottomBar && !homeFullScreenOverlayVisible -> floatingFooterHeight + 12.dp
-                                // 内容已铺到导航栏下，列表至少要让出导航栏高度。
-                                usePagerTopBar -> navigationBarsBottom
                                 else -> 0.dp
                             },
                             LocalMainPageIndex provides page,
-                            LocalMainPagerTopBarHost provides
-                                if (usePagerTopBar) mainPagerTopBarHost else null,
-                            LocalMainPagerBottomBarState provides
-                                if (usePagerTopBar) mainPagerBottomBarState else null,
                         ) {
                             when (destination) {
                             MainDestination.Home -> HomeRouteScreen(

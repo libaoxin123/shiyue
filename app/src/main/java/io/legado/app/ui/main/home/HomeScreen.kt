@@ -126,9 +126,6 @@ import io.legado.app.ui.config.backupConfig.BackupConfigIntent
 import io.legado.app.ui.config.backupConfig.BackupConfigSheet
 import io.legado.app.ui.config.backupConfig.BackupConfigViewModel
 import io.legado.app.ui.config.backupConfig.BackupRestoreWorkflowHost
-import io.legado.app.ui.main.LocalMainPageIndex
-import io.legado.app.ui.main.LocalMainPagerTopBarHost
-import io.legado.app.ui.main.MainPagerPageChromeEffect
 import io.legado.app.ui.main.homepage.HomepageFeedActions
 import io.legado.app.ui.main.homepage.HomepageManageActions
 import io.legado.app.ui.main.homepage.HomepageModuleFeed
@@ -416,8 +413,6 @@ fun HomeScreen(
     animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) {
     val scrollBehavior = GlassTopAppBarDefaults.defaultScrollBehavior()
-    val pagerTopBarHost = LocalMainPagerTopBarHost.current
-    val mainPageIndex = LocalMainPageIndex.current
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -500,39 +495,24 @@ fun HomeScreen(
         }
     }
 
-    if (pagerTopBarHost != null) {
-        MainPagerPageChromeEffect(
-            host = pagerTopBarHost,
-            pageIndex = mainPageIndex,
-            subtitle = currentPageSourceName,
-            actions = homeTopBarActions,
-        )
-    }
 
     AppScaffold(
-        modifier = if (pagerTopBarHost != null) {
-            Modifier
-        } else {
-            Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
-        },
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            if (pagerTopBarHost == null) {
-                GlassMediumFlexibleTopAppBar(
-                    title = stringResource(R.string.home),
-                    subtitle = currentPageSourceName,
-                    scrollBehavior = scrollBehavior,
-                    actions = homeTopBarActions,
-                )
-            }
+            GlassMediumFlexibleTopAppBar(
+                title = stringResource(R.string.home),
+                subtitle = currentPageSourceName,
+                scrollBehavior = scrollBehavior,
+                actions = homeTopBarActions,
+            )
         },
     ) { paddingValues ->
         AppPullToRefresh(
             isRefreshing = homepageState.isRefreshing,
             onRefresh = onRefreshHomepage,
             modifier = Modifier.fillMaxSize(),
-            // 横划顶栏由 OxygenX 自己处理收拢，宿主不再把旧顶栏的收拢进度交给刷新门控。
-            scrollBehavior = if (pagerTopBarHost != null) null else scrollBehavior,
+            scrollBehavior = scrollBehavior,
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val dashboardScrollState = rememberScrollState()

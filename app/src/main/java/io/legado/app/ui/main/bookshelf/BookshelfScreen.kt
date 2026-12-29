@@ -126,11 +126,6 @@ import io.legado.app.help.security.BiometricUnlockLauncher
 import io.legado.app.ui.book.group.GroupEditSheet
 import io.legado.app.ui.book.info.GroupSelectSheet
 import io.legado.app.ui.main.bookCoverSharedElementKey
-import io.legado.app.ui.main.LocalMainPageIndex
-import io.legado.app.ui.main.LocalMainPagerBottomBarState
-import io.legado.app.ui.main.LocalMainPagerTopBarHost
-import io.legado.app.ui.main.MainPagerBottomTabBar
-import io.legado.app.ui.main.MainPagerPageChromeEffect
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalBottomOverlayPadding
 import io.legado.app.ui.theme.adaptiveContentPaddingBookshelf
@@ -583,13 +578,6 @@ fun BookshelfScreen(
     )
 
     val scrollBehavior = GlassTopAppBarDefaults.defaultScrollBehavior()
-    val pagerTopBarHost = LocalMainPagerTopBarHost.current
-    val pagerBottomBarState = LocalMainPagerBottomBarState.current
-    val mainPageIndex = LocalMainPageIndex.current
-    // 切换分组后重新露出底部页签，否则用户要先下拉一次才能看到导航。
-    LaunchedEffect(pagerState.currentPage) {
-        pagerBottomBarState?.reveal()
-    }
     val showAlternateSearchInMenu = false
     val toggleShelfFilter = {
         toggleBookshelfFilter(
@@ -692,11 +680,7 @@ fun BookshelfScreen(
     }
 
     AppScaffold(
-        modifier = if (pagerTopBarHost != null) {
-            Modifier
-        } else {
-            Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
-        },
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
         snackbarHost = {
             SnackbarHost(
@@ -769,88 +753,36 @@ fun BookshelfScreen(
                         }
                     }
             }
-            if (pagerTopBarHost != null) {
-                val searchFirst = uiState.settings.bookshelfSearchActionDirectToSearch
-                val searchContentDescription = stringResource(R.string.search)
-                val filterContentDescription = stringResource(R.string.bookshelf_filter)
-                MainPagerPageChromeEffect(
-                    host = pagerTopBarHost,
-                    pageIndex = mainPageIndex,
-                    subtitle = uiState.subtitle,
-                    actions = {
-                        TopBarActionButton(
-                            onClick = onSearchClick,
-                            onLongClick = onAlternateSearch.takeUnless { showAlternateSearchInMenu },
-                            onLongClickLabel = if (searchFirst) filterContentDescription else searchContentDescription,
-                            imageVector = AppIcons.Search,
-                            contentDescription = if (searchFirst) searchContentDescription else filterContentDescription,
-                        )
-                        bookshelfTopBarActions()
-                    },
-                    bottomContent = {
-                        // 内联搜索栏留在顶栏下方；分组页签改由页面底部承载。
-                        AnimatedVisibility(
-                            modifier = Modifier.adaptiveHorizontalPadding(),
-                            visible = uiState.isSearch,
-                            enter = expandVertically() + fadeIn(),
-                            exit = shrinkVertically() + fadeOut(),
-                        ) {
-                            SearchBar(
-                                query = uiState.searchKey,
-                                onQueryChange = { onIntent(BookshelfIntent.SetSearchKey(it)) },
-                                onSearch = { rawQuery ->
-                                    rawQuery.trim()
-                                        .takeIf { it.isNotEmpty() }
-                                        ?.let(onNavigateToSearch)
-                                },
-                                onClear = { onIntent(BookshelfIntent.SetSearchKey("")) },
-                            )
-                        }
-                    },
-                )
-            } else {
-                // 只有旧顶栏需要滚动状态；横划模式下不读网格滚动状态，避免每帧把新 chrome
-                // 推给主壳顶栏造成全量重组。
-                val visibleGroup = uiState.groups.getOrNull(pagerState.currentPage)
-                val isContentScrolled = when {
-                    uiState.groups.isEmpty() && !uiState.isSearch -> false
-                    isShowingFolderRoot -> folderGridState.canScrollBackward
-                    isUsingStandaloneSearchGroup ->
-                        !uiState.selectedGroupLocked && standaloneSearchGridState.canScrollBackward
-                    visibleGroup != null && !uiState.isGroupLocked(visibleGroup) ->
-                        groupGridStates[visibleGroup.groupId]?.canScrollBackward == true
-                    else -> false
-                }
-                BookshelfTopBar(
-                    uiState = uiState,
-                    scrollBehavior = scrollBehavior,
-                    isContentScrolled = isContentScrolled,
-                    onSearchClick = onSearchClick,
-                    onSearchLongClick = onAlternateSearch.takeUnless { showAlternateSearchInMenu },
-                    onSearchQueryChange = { onIntent(BookshelfIntent.SetSearchKey(it)) },
-                    onSearchSubmit = { rawQuery ->
-                        rawQuery.trim()
-                            .takeIf { it.isNotEmpty() }
-                            ?.let(onNavigateToSearch)
-                    },
-                    onClearSearch = { onIntent(BookshelfIntent.SetSearchKey("")) },
-                    actions = bookshelfTopBarActions,
-                    bottomContent = bookshelfTopBarBottom,
-                )
+            // 只有旧顶栏需要滚动状态；横划模式下不读网格滚动状态，避免每帧把新 chrome
+            // 推给主壳顶栏造成全量重组。
+            val visibleGroup = uiState.groups.getOrNull(pagerState.currentPage)
+            val isContentScrolled = when {
+                uiState.groups.isEmpty() && !uiState.isSearch -> false
+                isShowingFolderRoot -> folderGridState.canScrollBackward
+                isUsingStandaloneSearchGroup ->
+                    !uiState.selectedGroupLocked && standaloneSearchGridState.canScrollBackward
+                visibleGroup != null && !uiState.isGroupLocked(visibleGroup) ->
+                    groupGridStates[visibleGroup.groupId]?.canScrollBackward == true
+                else -> false
             }
+            BookshelfTopBar(
+                uiState = uiState,
+                scrollBehavior = scrollBehavior,
+                isContentScrolled = isContentScrolled,
+                onSearchClick = onSearchClick,
+                onSearchLongClick = onAlternateSearch.takeUnless { showAlternateSearchInMenu },
+                onSearchQueryChange = { onIntent(BookshelfIntent.SetSearchKey(it)) },
+                onSearchSubmit = { rawQuery ->
+                    rawQuery.trim()
+                        .takeIf { it.isNotEmpty() }
+                        ?.let(onNavigateToSearch)
+                },
+                onClearSearch = { onIntent(BookshelfIntent.SetSearchKey("")) },
+                actions = bookshelfTopBarActions,
+                bottomContent = bookshelfTopBarBottom,
+            )
         },
         bottomBar = {
-            // 横划模式把分组页签移到页面底部；没有分组或处于多选时按需隐藏。
-            if (pagerTopBarHost != null) {
-                MainPagerBottomTabBar(
-                    visible = bookGroupStyle == 0 &&
-                        uiState.groups.isNotEmpty() &&
-                        !uiState.isEditMode &&
-                        pagerBottomBarState?.hidden != true,
-                ) {
-                    bookshelfGroupTabs()
-                }
-            }
         },
         overlay = {
             BookshelfSelectionOverlay(
@@ -887,7 +819,7 @@ fun BookshelfScreen(
                 onRefresh = { onIntent(BookshelfIntent.RefreshBooks(uiState.items)) },
                 enabled = pullToRefreshEnabled,
                 topPadding = paddingValues.calculateTopPadding(),
-                scrollBehavior = if (pagerTopBarHost != null) null else scrollBehavior,
+                scrollBehavior = scrollBehavior,
             ) {
                 folderTransition.AnimatedContent(
                 transitionSpec = {

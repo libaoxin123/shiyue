@@ -70,8 +70,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import io.legado.app.ui.main.LocalMainPageIndex
-import io.legado.app.ui.main.LocalMainPagerTopBarHost
-import io.legado.app.ui.main.MainPagerPageChromeEffect
 import io.legado.app.ui.widget.components.SearchBar
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.icon.AppIcons
@@ -174,8 +172,6 @@ fun RssScreen(
     val sourceToDelete = remember(sourceToDeleteUrl, state.items) {
         state.items.firstOrNull { it.sourceUrl == sourceToDeleteUrl }
     }
-    val pagerTopBarHost = LocalMainPagerTopBarHost.current
-    val mainPageIndex = LocalMainPageIndex.current
     val allGroupLabel = stringResource(R.string.all)
     val rssMenuGroups = persistentListOf(
         AppActionGroup(
@@ -201,49 +197,6 @@ fun RssScreen(
                 onIntent(RssIntent.SetGroup(id.removePrefix("group:")))
         }
     }
-    if (pagerTopBarHost != null) {
-        MainPagerPageChromeEffect(
-            host = pagerTopBarHost,
-            pageIndex = mainPageIndex,
-            subtitle = state.group.ifEmpty { allGroupLabel },
-            actions = {
-                TopBarActionButton(
-                    onClick = { onIntent(RssIntent.ToggleSearch(!state.isSearch)) },
-                    imageVector = AppIcons.Search,
-                    contentDescription = stringResource(R.string.search),
-                )
-                AppActionMenu(
-                    groups = rssMenuGroups,
-                    onAction = onRssMenuAction,
-                ) {
-                    AppIcon(
-                        imageVector = AppIcons.MoreVert,
-                        contentDescription = stringResource(R.string.more_menu),
-                        modifier = this.modifier,
-                    )
-                }
-            },
-            bottomContent = {
-                AnimatedVisibility(
-                    visible = state.isSearch,
-                    enter = expandVertically() + fadeIn(),
-                    exit = shrinkVertically() + fadeOut(),
-                ) {
-                    SearchBar(
-                        query = state.searchKey,
-                        onQueryChange = { onIntent(RssIntent.Search(it)) },
-                        onSearch = { onIntent(RssIntent.Search(it)) },
-                        placeholder = stringResource(R.string.search_rss_source),
-                        onClear = { onIntent(RssIntent.Search("")) },
-                    )
-                }
-            },
-        )
-    }
-    // 横划模式下主壳已经渲染顶栏，这里只保留一个空顶栏占位，避免出现两层顶栏。
-    val rssTopBarOverride: (@Composable () -> Unit)? = if (pagerTopBarHost != null) {
-        {}
-    } else null
 
     ListScaffold(
             title = stringResource(R.string.rss),
@@ -262,7 +215,6 @@ fun RssScreen(
                 }
             },
             contentWindowInsets = WindowInsets(0),
-            topBarOverride = rssTopBarOverride,
         ) { paddingValues ->
             LazyVerticalGrid(
                 overscrollEffect = rememberAppVerticalOverscrollEffect(),
