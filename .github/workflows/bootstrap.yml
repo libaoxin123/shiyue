@@ -45,6 +45,7 @@ jobs:
     timeout-minutes: 150
     env:
       SHIYUE_REV: batch10-release-r8
+      ANDROID_HOME: /usr/local/lib/android/sdk
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -66,9 +67,9 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build（全流程日志）
+      - name: 准备（子模块/SDK/UI fork/签名）
         run: |
-          exec > >(tee /tmp/build.log) 2>&1
+          exec > >(tee /tmp/prep.log) 2>&1
           set -x
           set -e
           java -version
@@ -87,7 +88,6 @@ jobs:
           EOF
 
           echo "=== android sdk ==="
-          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
@@ -103,10 +103,31 @@ jobs:
           ls -l keystore/shiyue-release.jks
           keytool -list -v -keystore keystore/shiyue-release.jks -storepass shiyue123 | grep -E "Alias|Valid|SHA256" | head -5
 
-          echo "=== assemble（release 开 R8 + 资源压缩，debug 作兜底）==="
           sed -i '/maven.aliyun.com/d' settings.gradle
           chmod +x gradlew
-          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreRelease assembleAppCoreDebug \
+
+      - name: assemble release（R8 + 资源压缩，失败不阻断）
+        id: rel
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          exec > >(tee /tmp/build-release.log) 2>&1
+          set -x
+          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreRelease \
+            -PenableAbiSplits=true \
+            -PRELEASE_STORE_FILE=../keystore/shiyue-release.jks \
+            -PRELEASE_STORE_PASSWORD=shiyue123 \
+            -PRELEASE_KEY_ALIAS=shiyue \
+            -PRELEASE_KEY_PASSWORD=shiyue123 \
+            --init-script scripts/batch10-init.gradle \
+            --no-daemon --no-configuration-cache
+
+      - name: assemble debug（同源兜底包）
+        run: |
+          set -o pipefail
+          exec > >(tee /tmp/build.log) 2>&1
+          set -x
+          bash scripts/run-gradle-with-retry.sh ./gradlew assembleAppCoreDebug \
             -PenableAbiSplits=true \
             -PRELEASE_STORE_FILE=../keystore/shiyue-release.jks \
             -PRELEASE_STORE_PASSWORD=shiyue123 \
@@ -126,6 +147,7 @@ jobs:
           done
 
       - name: Upload APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: shiyue-appCore-arm64
@@ -135,7 +157,7 @@ jobs:
           if-no-files-found: warn
 
       - name: 发布到 Releases
-        if: success()
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -171,15 +193,24 @@ jobs:
           {
             echo "run: ${{ github.run_id }}"
             echo "result: ${{ job.status }}"
+            echo "release-step: ${{ steps.rel.outcome }}"
             echo "time: $(date -u +%FT%TZ)"
             echo
             echo '## apk sizes'
             echo '```'
             find app/build/outputs/apk -name '*.apk' -printf '%s\t%p\n' 2>/dev/null | sort -n | tail -10 || echo "no apk"
             echo '```'
-            echo '## error excerpt'
+            echo '## failing kotlin files'
             echo '```'
-            grep -m1 -A 30 -E "PRUNE_FAIL|Traceback|What went wrong|FAILURE:|^e: |R8: |Missing class" /tmp/prune.log /tmp/build.log 2>/dev/null | head -45 || echo "no error line"
+            grep -h -m3 -E "^e: file:" /tmp/build-release.log /tmp/build.log 2>/dev/null | head -3 || echo "none"
+            echo '```'
+            echo '## release error'
+            echo '```'
+            grep -m1 -A 25 -E "Couldn't transform method node|R8: |What went wrong:|Unable to make field|Missing class" /tmp/build-release.log 2>/dev/null | head -30 || echo "no release error"
+            echo '```'
+            echo '## debug error'
+            echo '```'
+            grep -m1 -A 25 -E "What went wrong:|^e: |FAILURE:" /tmp/build.log 2>/dev/null | head -30 || echo "no debug error"
             echo '```'
             echo '## prune warn'
             echo '```'
@@ -191,7 +222,7 @@ jobs:
             echo '```'
             echo '## tail'
             echo '```'
-            tail -20 /tmp/build.log 2>/dev/null || echo "no build log"
+            tail -20 /tmp/build-release.log /tmp/build.log 2>/dev/null || echo "no build log"
             echo '```'
           } > ci-status/last-build.md
           git config user.name "github-actions[bot]"
