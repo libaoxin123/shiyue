@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""批次 13b（9l6f）：MainNavigationTransition 与 AnimatedText 去 Mochi 化。"""
+"""批次 13b（9l6f）：MainNavigationTransition 与 AnimatedText 去 Mochi 化。
+
+幂等：两个目标文件已迁移过时直接跳过（裁剪链重跑不会重复插入声明）。
+"""
 from prune13_common import *
 
 # ---------------------------------------------------------------- 2) 导航动画
@@ -7,6 +10,9 @@ def do_navigation_transition(warn):
     p = U + "/main/MainNavigationTransition.kt"
     rel = os.path.relpath(p, APP)
     src = read(p)
+    if "MochiMotions" not in src and "MochiRoundedRectangle" not in src:
+        print("PRUNE_13: " + rel + " 已迁移，跳过")
+        return
     src = drop(src, [[
         "import ui.feice.mochi.anim.MochiMotions",
         "import ui.feice.mochi.shape.MochiRoundedRectangle",
@@ -104,6 +110,9 @@ def do_animated_text(warn):
     p = C + "/text/AnimatedText.kt"
     rel = os.path.relpath(p, APP)
     src = read(p)
+    if "private fun TextAnimationLevel.blurTransition(" not in src:
+        print("PRUNE_13: " + rel + " 已迁移，跳过")
+        return
     src = drop(src, [[
         "import ui.feice.mochi.effect.content.MochiBlurCrossfade",
         "import ui.feice.mochi.effect.content.MochiBlurTransition",
@@ -159,6 +168,7 @@ def do_animated_text(warn):
     end = src.index("@Composable" + NL + "fun AdaptiveAnimatedText(")
     src = src[:start] + ANIMATED_HELPERS + src[end:]
     write(p, src)
+
 
 def run():
     warn = []
