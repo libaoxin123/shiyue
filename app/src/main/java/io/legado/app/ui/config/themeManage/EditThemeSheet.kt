@@ -311,11 +311,6 @@ fun EditThemeSheet(
                 checked = data.isPureBlack,
                 onCheckedChange = { data = data.copy(isPureBlack = it) }
             )
-            CompactSwitchSettingItem(
-                title = stringResource(R.string.use_flexible_top_bar),
-                checked = data.useFlexibleTopAppBar,
-                onCheckedChange = { data = data.copy(useFlexibleTopAppBar = it) }
-            )
         }
     }
 

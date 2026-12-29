@@ -415,7 +415,6 @@ object BackupConfig {
         PreferKey.usePagerTopBar,
         PreferKey.useFloatingBottomBar,
         PreferKey.useFloatingBottomBarLiquidGlass,
-        PreferKey.useFlexibleTopAppBar,
         PreferKey.topBarButtonStyle,
         PreferKey.mergeTopBarActions,
         PreferKey.mochiTopBarLiquidGlass,

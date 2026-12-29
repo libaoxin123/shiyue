@@ -63,7 +63,6 @@ object SettingsSearchCatalog {
         SettingsSearchItem("theme.font_setting", SettingsSearchPage.Theme, R.string.font_setting, groupIndex = 1, groupTitleRes = R.string.theme_fonts_and_background),
         SettingsSearchItem("theme.font_scale", SettingsSearchPage.Theme, R.string.font_scale, groupIndex = 1, groupTitleRes = R.string.theme_fonts_and_background),
         SettingsSearchItem("theme.background_image", SettingsSearchPage.Theme, R.string.background_image, groupIndex = 1, groupTitleRes = R.string.theme_fonts_and_background, descriptionRes = R.string.theme_app_background_summary),
-        SettingsSearchItem("theme.use_flexible_top_bar", SettingsSearchPage.Theme, R.string.use_flexible_top_bar, groupIndex = 2, groupTitleRes = R.string.theme_top_bar_group, parentId = "theme.compose_engine"),
         SettingsSearchItem("theme.top_bar_button_style", SettingsSearchPage.Theme, R.string.top_bar_button_style, groupIndex = 2, groupTitleRes = R.string.theme_top_bar_group, parentId = "theme.compose_engine"),
         SettingsSearchItem("theme.merge_top_bar_actions", SettingsSearchPage.Theme, R.string.merge_top_bar_actions, groupIndex = 2, groupTitleRes = R.string.theme_top_bar_group, parentId = "theme.top_bar_button_style"),
         SettingsSearchItem("theme.top_bar_button_liquid_glass", SettingsSearchPage.Theme, R.string.top_bar_button_liquid_glass, groupIndex = 2, groupTitleRes = R.string.theme_top_bar_group, descriptionRes = R.string.top_bar_button_liquid_glass_summary, parentId = "theme.compose_engine"),

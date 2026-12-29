@@ -41,7 +41,6 @@ data class ThemeSettings(
     val topBarBlurAlpha: Int = 73,
     val bottomBarBlurAlpha: Int = 40,
     val bottomBarLensRadius: Float = 24f,
-    val useFlexibleTopAppBar: Boolean = true,
     val topBarButtonStyle: String = "tonal",
     val mergeTopBarActions: Boolean = false,
     val mochiTopBarLiquidGlass: Boolean = true,

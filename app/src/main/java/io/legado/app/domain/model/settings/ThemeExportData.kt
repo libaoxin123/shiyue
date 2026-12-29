@@ -95,7 +95,6 @@ data class ThemeExportData(
     val navIconRssNightSelected: String = "",
     val navIconMyNightSelected: String = "",
     val useMiuixMonet: Boolean = false,
-    val useFlexibleTopAppBar: Boolean = true,
     val topBarButtonStyle: String = "tonal",
     val mergeTopBarActions: Boolean = false,
     val mochiTopBarLiquidGlass: Boolean = true,

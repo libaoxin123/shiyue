@@ -356,7 +356,6 @@ object ThemeImportExport {
             navIconRss = root.string("Z"),
             navIconMy = root.string("a0"),
             useMiuixMonet = root.boolean("b0"),
-            useFlexibleTopAppBar = root.boolean("c0", true),
             bgImageLight = root.nullableString("d0"),
             bgImageDark = root.nullableString("e0"),
             bgImageBlurring = root.int("f0"),

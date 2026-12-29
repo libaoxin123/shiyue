@@ -5,46 +5,42 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-
-
-
-import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
 import io.legado.app.ui.theme.LocalHazeState
-
 import io.legado.app.ui.theme.responsiveHazeEffect
 import io.legado.app.ui.widget.components.GlassDefaults
-
-
-
 import io.legado.app.ui.widget.components.text.AdaptiveAnimatedText
-import io.legado.app.ui.widget.components.text.AnimatedTextLine
 
-
-
-
-@OptIn(
-    ExperimentalMaterial3Api::class,
-    ExperimentalMaterial3ExpressiveApi::class,
-    ExperimentalLayoutApi::class,
-)
+/**
+ * 全应用统一顶栏：固定单行（64dp），永不展开、不随滚动折收。
+ *
+ * 之前的实现走 M3 Expressive 的 `MediumFlexibleTopAppBar`：展开态 112dp，标题在图标行
+ * 下方，有副标题时再占一行；滚动时按 exitUntilCollapsed 折收成 64dp。后果是顶栏先于
+ * 内容移动，且书架（副标题多空）、发现（副标题是书源名）、我的（无副标题无动作）三个
+ * 主页面高度各不相同。
+ *
+ * 现在统一成 pinned 单行：副标题降级为标题后面紧跟的小号灰字，同一行显示；页面切换
+ * 时顶栏位置不动，只有标题与动作按页更换。
+ */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun GlassMediumFlexibleTopAppBar(
     title: String,
@@ -58,101 +54,66 @@ fun GlassMediumFlexibleTopAppBar(
     compactMiuixActions: Boolean = false,
     bottomContent: @Composable (ColumnScope.() -> Unit)? = null
 ) {
-
     val hazeState = LocalHazeState.current
-    val themeSettings = LocalAppUiConfiguration.current.theme
-    val composeEngine = LegadoTheme.composeEngine
     val subtitleText = subtitle?.takeIf { it.isNotBlank() }
     val containerColor = GlassDefaults.secondaryColorOr { GlassTopAppBarDefaults.containerColor() }
-    val scrolledColor = GlassDefaults.secondaryColorOr { GlassTopAppBarDefaults.scrolledContainerColor() }
-    val fraction = scrollBehavior?.collapsedFraction ?: 0f
-    val animatedColor = lerp(containerColor, scrolledColor, fraction)
-    val background = modifier.background(color = animatedColor)
+    val background = modifier.background(color = containerColor)
     val finalModifier = hazeState?.let { background.responsiveHazeEffect(state = it) } ?: background
 
-    val transparentColors = TopAppBarDefaults.topAppBarColors(
-        containerColor = Color.Transparent,
-        scrolledContainerColor = Color.Transparent
-    )
-    Column(
-        modifier = finalModifier
-    ) {
-        if (themeSettings.useFlexibleTopAppBar) {
-            MediumFlexibleTopAppBar(
-                modifier = Modifier,
-                title = {
+    Column(modifier = finalModifier) {
+        TopAppBar(
+            title = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     AdaptiveAnimatedText(
                         text = title,
                         useCharMode = useCharMode,
-                        maxLines = 2,
+                        modifier = Modifier.weight(1f, fill = false),
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                },
-                subtitle = subtitleText?.let { text ->
-                    {
-                        AnimatedTextLine(text = text)
-                    }
-                },
-                navigationIcon = navigationIcon ?: {},
-                actions = {
-                    Box(modifier = Modifier.padding(end = 12.dp)) {
-                        TopBarActionsRow { actions() }
-                    }
-                },
-                scrollBehavior = (scrollBehavior as? M3GlassScrollBehavior)?.m3Behavior,
-                colors = transparentColors
-            )
-        } else {
-            TopAppBar(
-                modifier = Modifier,
-                title = {
-                    Column {
-                        AdaptiveAnimatedText(
-                            text = title,
-                            useCharMode = useCharMode,
+                    if (subtitleText != null) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = subtitleText,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
                         )
-                        subtitleText?.let { text ->
-                            AnimatedTextLine(
-                                text = text,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
                     }
-                },
-                navigationIcon = navigationIcon ?: {},
-                actions = {
-                    Box(modifier = Modifier.padding(end = 12.dp)) {
-                        TopBarActionsRow { actions() }
-                    }
-                },
-                scrollBehavior = (scrollBehavior as? M3GlassScrollBehavior)?.m3Behavior,
-                colors = transparentColors
+                }
+            },
+            navigationIcon = navigationIcon ?: {},
+            actions = {
+                Box(modifier = Modifier.padding(end = 12.dp)) {
+                    TopBarActionsRow { actions() }
+                }
+            },
+            scrollBehavior = (scrollBehavior as? M3GlassScrollBehavior)?.m3Behavior,
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = Color.Transparent,
+                scrolledContainerColor = Color.Transparent
             )
-        }
+        )
         bottomContent?.invoke(this)
     }
 }
 
 object GlassTopAppBarDefaults {
 
-
+    /**
+     * 恒为 pinned：顶栏高度固定，内容滚动时只滚内容。
+     *
+     * 保留了 `GlassTopAppBarScrollBehavior` 这层包装，是为了 48 个调用点的参数表不变。
+     */
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun defaultScrollBehavior(): GlassTopAppBarScrollBehavior {
-        val configuration = LocalAppUiConfiguration.current
-        return if (configuration.theme.useFlexibleTopAppBar) {
-            val m3Behavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-            remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
-        } else {
-            val m3Behavior = TopAppBarDefaults.pinnedScrollBehavior()
-            remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
-        }
+        val m3Behavior = TopAppBarDefaults.pinnedScrollBehavior()
+        return remember(m3Behavior) { M3GlassScrollBehavior(m3Behavior) }
     }
+
     @Composable
     fun glassColors(): TopAppBarColors {
 

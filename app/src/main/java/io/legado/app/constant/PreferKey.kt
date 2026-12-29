@@ -255,7 +255,6 @@ object PreferKey {
     const val topBarBlurAlpha = "topBarBlurAlpha"
     const val bottomBarBlurAlpha = "bottomBarBlurAlpha"
     const val bottomBarLensRadius = "bottomBarLensRadius"
-    const val useFlexibleTopAppBar = "useFlexibleTopAppBar"
     const val topBarButtonStyle = "topBarButtonStyle"
     const val mergeTopBarActions = "mergeTopBarActions"
     const val mochiTopBarLiquidGlass = "mochiTopBarLiquidGlass"
