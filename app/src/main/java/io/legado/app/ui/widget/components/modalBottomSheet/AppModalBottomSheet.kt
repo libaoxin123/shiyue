@@ -78,29 +78,8 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
-enum class MochiSheetLayout {
-    /** 按内容高度停靠，超过可用高度时停在全屏；滚动由调用方自己的容器负责。 */
-    HalfScreen,
-
-    /** 同 [HalfScreen]；保留名称以兼容已有调用方。 */
-    FullScreen,
-
-    /** 按内容高度停靠，超过可用高度时停在全屏；面板自带可滚正文，调用方不要再套滚动容器。 */
-    Compact,
-
-    /** 同 [Compact]，显式声明贴合内容；面板自带可滚正文，调用方不要再套滚动容器。 */
-    FitContent,
-
-    /** Use the modal window for callers that depend on its presentation contract. */
-    Compatibility,
-}
-
 /**
- * 各引擎共用的模态面板入口。
- *
- * @param windowPresentation 是否必须用独立窗口（Dialog）呈现。Miuix 玻璃面板与 Mochi 面板都画在
- * 宿主 Activity 的层内，调用点如果本身位于独立窗口（如划词浮层 Popup），面板会落到该窗口之下
- * 并被它吃掉触摸；此时置 true 强制窗口级呈现，与非浮动引擎的 M3 Dialog 行为一致。
+ * 模态面板入口（Material 3）。
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -117,8 +96,6 @@ fun AppModalBottomSheet(
     contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.modalWindowInsets },
     contentPaddingEnabled: Boolean = true,
     sheetGesturesEnabled: Boolean = true,
-    mochiLayout: MochiSheetLayout = MochiSheetLayout.HalfScreen,
-    windowPresentation: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val colorScheme = LocalLegadoThemeColors.current.colorScheme
@@ -375,8 +352,6 @@ fun <T> AppModalBottomSheet(
     animateContentSize: Boolean = true,
     contentWindowInsets: @Composable () -> WindowInsets = { BottomSheetDefaults.modalWindowInsets },
     sheetGesturesEnabled: Boolean = true,
-    mochiLayout: MochiSheetLayout = MochiSheetLayout.HalfScreen,
-    windowPresentation: Boolean = false,
     content: @Composable ColumnScope.(T) -> Unit
 ) {
     var cachedData by remember { mutableStateOf(data) }
@@ -398,8 +373,6 @@ fun <T> AppModalBottomSheet(
         animateContentSize = animateContentSize,
         contentWindowInsets = contentWindowInsets,
         sheetGesturesEnabled = sheetGesturesEnabled,
-        mochiLayout = mochiLayout,
-        windowPresentation = windowPresentation,
         content = {
             if (currentData != null) {
                 content(currentData)

@@ -36,7 +36,6 @@ import io.legado.app.ui.widget.components.menu.AppAction
 import io.legado.app.ui.widget.components.menu.AppActionGroup
 import io.legado.app.ui.widget.components.menu.AppActionMenu
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
-import io.legado.app.ui.widget.components.modalBottomSheet.MochiSheetLayout
 import io.legado.app.ui.widget.components.text.AppText
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -122,7 +121,6 @@ fun NavIconManageSheet(
         show = show,
         onDismissRequest = onDismissRequest,
         title = stringResource(R.string.theme_config_nav_icons),
-        mochiLayout = MochiSheetLayout.Compact,
     ) {
         Column(
             modifier = Modifier

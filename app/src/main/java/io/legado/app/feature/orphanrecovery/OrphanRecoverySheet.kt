@@ -158,7 +158,6 @@ private fun OrphanRecoverySheet(
         onDismissRequest = { send(OrphanRecoveryIntent.Close) },
         title = title,
         animateContentSize = false,
-        windowPresentation = true,
         sheetGesturesEnabled = state.pane == RecoveryPane.List && !state.busy,
         startSheetAction = if (state.pane != RecoveryPane.List) {
             SheetAction(

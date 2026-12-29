@@ -34,11 +34,6 @@ fun OptionSheet(
     onDismissRequest: () -> Unit,
     title: String,
     modifier: Modifier = Modifier,
-    /**
-     * 为 true 时由本容器接管垂直滚动，并在 Mochi 引擎切到 [MochiSheetLayout.HalfScreen]
-     * 避免与 Compact 默认的 MochiSheetContent 发生嵌套滚动冲突。
-     * 默认保持 false + [MochiSheetLayout.Compact]，不影响现有调用方布局与行为。
-     */
     scrollable: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
@@ -47,7 +42,6 @@ fun OptionSheet(
         title = title,
         modifier = modifier,
         onDismissRequest = onDismissRequest,
-        mochiLayout = if (scrollable) MochiSheetLayout.HalfScreen else MochiSheetLayout.Compact,
     ) {
         Column(
             modifier = Modifier

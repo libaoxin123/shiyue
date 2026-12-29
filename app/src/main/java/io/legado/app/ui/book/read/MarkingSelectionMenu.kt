@@ -370,7 +370,6 @@ fun MarkingSelectionMenu(
     ColorPickerSheet(
         show = showColorPicker,
         initialColor = colorPickerSeed,
-        windowPresentation = true,
         onDismissRequest = { showColorPicker = false },
         onColorSelected = { color ->
             selectedColor = color
