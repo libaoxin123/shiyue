@@ -1,6 +1,6 @@
-run: 52451827216
+run: 52453651342
 result: success
-time: 2026-12-29T04:58:40Z
+time: 2026-12-29T05:14:09Z
 
 ## error excerpt
 ```
@@ -46,7 +46,6 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- * [new tag]         v0.1.53    -> v0.1.53
  * [new tag]         v0.1.54    -> v0.1.54
  * [new tag]         v0.1.57    -> v0.1.57
  * [new tag]         v0.1.58    -> v0.1.58
@@ -54,10 +53,11 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
  * [new tag]         v0.1.60    -> v0.1.60
  * [new tag]         v0.1.61    -> v0.1.61
  * [new tag]         v0.1.62    -> v0.1.62
+ * [new tag]         v0.1.63    -> v0.1.63
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   c5192d7..91d808a  main -> main
-PRUNE_9L4E: AppScaffold 343 -> 227 行（import -19）
+   108fe90..a0bed9a  main -> main
+PRUNE_9L4F: MainScreen 1245 -> 1141 行
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -81,7 +81,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798520023979.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798520892549.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 38s
+BUILD SUCCESSFUL in 5m 50s
 171 actionable tasks: 95 executed, 76 from cache
 ::endgroup::
 ```
