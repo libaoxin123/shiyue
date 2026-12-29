@@ -1,6 +1,6 @@
-run: 52462676589
+run: 52464970685
 result: success
-time: 2026-12-29T06:25:31Z
+time: 2026-12-29T06:39:55Z
 
 ## error excerpt
 ```
@@ -33,8 +33,8 @@ time: 2026-12-29T06:25:31Z
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/SplicedColumnGroup.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SelectionItemCard.kt
 /tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/card/SettingCard.kt
-/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
-/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menuItem/RoundDropdownMenu.kt
+/tmp/prune.log-Auto-merging app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
+/tmp/prune.log-CONFLICT (content): Merge conflict in app/src/main/java/io/legado/app/ui/widget/components/menu/AppActionMenu.kt
 ```
 ## prune warn
 ```
@@ -46,7 +46,6 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- * [new tag]         v0.1.59    -> v0.1.59
  * [new tag]         v0.1.60    -> v0.1.60
  * [new tag]         v0.1.61    -> v0.1.61
  * [new tag]         v0.1.62    -> v0.1.62
@@ -54,10 +53,11 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
  * [new tag]         v0.1.64    -> v0.1.64
  * [new tag]         v0.1.65    -> v0.1.65
  * [new tag]         v0.1.66    -> v0.1.66
+ * [new tag]         v0.1.67    -> v0.1.67
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   7c717c7..5cefef0  main -> main
-PRUNE_9L5C: AppActionMenu 699 -> 185 行（import -27）
+   675d298..e87fcfd  main -> main
+PRUNE_9L5D: AppChoiceDropdown 578 -> 156 行（import -24）
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
@@ -81,7 +81,7 @@ PRUNE_DONE guard-baseline: 清理 2 条
 > Task :app:packageAppCoreDebug
 > Task :app:createAppCoreDebugApkListingFileRedirect
 > Task :app:assembleAppCoreDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798525042773.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798526039742.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/shiyue/shiyue/build/reports/problems/problems-report.html
 
@@ -91,7 +91,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 7m 45s
-171 actionable tasks: 95 executed, 76 from cache
+BUILD SUCCESSFUL in 5m 32s
+171 actionable tasks: 96 executed, 75 from cache
 ::endgroup::
 ```
