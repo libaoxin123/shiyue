@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用图标底色：宣纸米白（方案 D · 朱印拾字） -->
+    <color name="shiyue_launcher_bg">#F8F3E7</color>
+</resources>
