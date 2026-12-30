@@ -1,13 +1,13 @@
-run: 52637383925
+run: 52641316249
 result: success
 release-step: success
-time: 2026-12-29T23:58:10Z
+time: 2026-12-30T00:18:41Z
 
 ## apk sizes
 ```
-18024357	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18484543	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25057003	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+18024366	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18484553	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25057016	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
 71630249	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
 72090426	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
 78662922	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
+PRUNE_15: 保留语言 default + zh（简中）
+=== prune-batch16.py ===
+On branch main
+Your branch is up to date with 'origin/main'.
+
 nothing to commit, working tree clean
 Already up to date.
 Everything up-to-date
-PRUNE_15: localeFilters 已存在，跳过
-PRUNE_15: 保留语言 default + zh（简中）
-=== prune-batch16.py ===
-[main 11675e0] prune(batch16): 底部导航 M3 Expressive 动效与标签字重
- 1 file changed, 48 insertions(+), 6 deletions(-)
-Current branch main is up to date.
-To https://github.com/libaoxin123/shiyue
-   454149e..11675e0  main -> main
-PRUNE_16: 底部导航加入弹性缩放与标签字重
+PRUNE_16: 图标动效已存在，跳过
+=== prune-batch17-icon.py ===
+python3: can't open file '/home/runner/work/shiyue/shiyue/scripts/prune-batch17-icon.py': [Errno 2] No such file or directory
+PRUNE_INFO prune-batch17-icon.py: 无新改动（幂等重跑），继续
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
