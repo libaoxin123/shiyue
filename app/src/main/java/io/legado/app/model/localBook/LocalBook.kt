@@ -563,6 +563,8 @@ object LocalBook {
                     return Pair(name, author)
                 }
             }
+            // 历史正则都没命中时，用智能文件名解析兜底
+            shiyueSmartNameAuthor(shiyueCleanFileName(tempFileName))?.let { return it }
             name = BookHelp.formatBookName(tempFileName)
             author = BookHelp.formatBookAuthor(tempFileName.replace(name, ""))
                 .takeIf { it.length != tempFileName.length } ?: ""

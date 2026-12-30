@@ -181,7 +181,28 @@ fun ReadRecordOverviewScreen(
                         stringResource(R.string.books_format, state.readingBooks)
                     )
                 )
-                StatsGridCard(title = stringResource(R.string.reading_data), items = stats)
+                val today = LocalDate.now()
+                val weekStart = today.with(java.time.DayOfWeek.MONDAY)
+                val monthStart = today.withDayOfMonth(1)
+                val readTimes = state.allReadTimes
+                val weekMs = readTimes.filterKeys { !it.isBefore(weekStart) && !it.isAfter(today) }.values.sum()
+                val monthMs = readTimes.filterKeys { !it.isBefore(monthStart) && !it.isAfter(today) }.values.sum()
+                val avgMs = if (state.readingDays > 0) state.totalTime / state.readingDays else 0L
+                var streakDays = 0
+                var cursor = if ((readTimes[today] ?: 0L) > 0L) today else today.minusDays(1)
+                while ((readTimes[cursor] ?: 0L) > 0L) {
+                    streakDays++
+                    cursor = cursor.minusDays(1)
+                }
+                StatsGridCard(
+                    title = stringResource(R.string.reading_data),
+                    items = stats + listOf(
+                        StatItem(stringResource(R.string.shiyue_week_read), ReadRecordFormatter.formatDuration(weekMs)),
+                        StatItem(stringResource(R.string.shiyue_month_read), ReadRecordFormatter.formatDuration(monthMs)),
+                        StatItem(stringResource(R.string.shiyue_daily_avg), ReadRecordFormatter.formatDuration(avgMs)),
+                        StatItem(stringResource(R.string.shiyue_streak), stringResource(R.string.days_format, streakDays)),
+                    )
+                )
             }
 
             item {
