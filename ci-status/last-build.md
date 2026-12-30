@@ -1,16 +1,16 @@
-run: 52684107780
+run: 52684079203
 result: success
 release-step: success
-time: 2026-12-30T05:30:29Z
+time: 2026-12-30T05:30:57Z
 
 ## apk sizes
 ```
-18205712	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18665900	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25238362	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71897242	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72357421	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78929919	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18205726	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18665902	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25238354	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71897259	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72357430	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78929933	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,17 +31,17 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-To https://github.com/libaoxin123/shiyue
-   9e6b613..01e270f  HEAD -> main
 PRUNE_21: 写入 app/src/main/java/io/legado/app/ui/perf/PerfOverlay.kt
 === prune-batch22-version.py ===
 [main 477d79c] chore(version): 应用内版本号跟随发布 tag v0.1.<run>（批次 22）
  1 file changed, 5 insertions(+), 1 deletion(-)
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
+   9e6b613..01e270f  main       -> origin/main
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   01e270f..477d79c  HEAD -> main
+ ! [remote rejected] HEAD -> main (cannot lock ref 'refs/heads/main': is at 477d79c3e9713fe7aae34ce3ce2fc9b77bdb2a0e but expected 01e270f1da83655405ad9d2d4381d58348992e6b)
+error: failed to push some refs to 'https://github.com/libaoxin123/shiyue'
 PRUNE_22: 写入 app/build.gradle.kts
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
