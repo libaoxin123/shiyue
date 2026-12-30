@@ -1,16 +1,16 @@
-run: 52669364064
+run: 52679077897
 result: success
 release-step: success
-time: 2026-12-30T03:32:54Z
+time: 2026-12-30T04:54:13Z
 
 ## apk sizes
 ```
-18205701	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18665881	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25238335	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71880857	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72341030	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78913526	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18205705	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18665884	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25238345	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71897239	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72357413	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78929917	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
- 5 files changed, 99 insertions(+), 1 deletion(-)
- create mode 100644 app/src/main/java/io/legado/app/model/localBook/ShiyueFileNameParser.kt
+=== prune-batch21-reader-perf.py ===
+[main 932d41a] perf(reader): 折页阴影画笔缓存 + 正文图片映射 remember + 面板最长帧（批次 21）
+ 3 files changed, 80 insertions(+), 27 deletions(-)
+ create mode 100644 app/src/main/java/io/legado/app/feature/reader/ReaderCurlShadowBrushes.kt
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   2c25627..cb4b8fa  HEAD -> main
-PRUNE_20: 写入 app/src/main/java/io/legado/app/model/localBook/ShiyueFileNameParser.kt
-PRUNE_20: 写入 app/src/main/java/io/legado/app/model/localBook/LocalBook.kt
-PRUNE_20: 写入 app/src/main/java/io/legado/app/ui/book/readRecord/ReadRecordOverviewScreen.kt
-PRUNE_20: 写入 app/src/main/res/values-zh-rCN/strings.xml
-PRUNE_20: 写入 app/src/main/res/values/strings.xml
+   3daa256..932d41a  HEAD -> main
+PRUNE_21: 写入 app/src/main/java/io/legado/app/feature/reader/ReaderCurlShadowBrushes.kt
+PRUNE_21: 写入 app/src/main/java/io/legado/app/feature/reader/ReaderCanvasSurface.kt
+PRUNE_21: 写入 app/src/main/java/io/legado/app/ui/perf/PerfOverlay.kt
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
