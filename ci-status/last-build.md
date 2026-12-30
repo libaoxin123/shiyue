@@ -1,16 +1,16 @@
-run: 52652015272
+run: 52661603939
 result: success
 release-step: success
-time: 2026-12-30T01:32:51Z
+time: 2026-12-30T02:43:25Z
 
 ## apk sizes
 ```
-18205281	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18665466	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25237929	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71880421	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72340602	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78913101	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18205279	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18665462	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25237926	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71880412	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72340594	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78913093	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-PRUNE_16: 图标动效已存在，跳过
-=== prune-batch17-icon.py ===
-PRUNE_SAME 17: 图标资源已是朱印拾字，无需改动
-=== prune-batch18-locale.py ===
-[main 73602d4] fix(i18n): 保留 values-zh-rCN，恢复中文界面
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[main 10e770a] feat(perf): 内置性能面板 + 冷启动维护任务延后（批次 19）
+ 4 files changed, 136 insertions(+)
+ create mode 100644 app/src/main/java/io/legado/app/ui/perf/PerfOverlay.kt
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
-   8088d26..73602d4  HEAD -> main
-PRUNE_18: 语言过滤改为 listOf("zh", "zh-rCN")
+   54cc6f6..10e770a  HEAD -> main
+PRUNE_19: 写入 app/src/main/java/io/legado/app/ui/perf/PerfOverlay.kt
+PRUNE_19: 写入 app/src/main/java/io/legado/app/ui/main/MainActivity.kt
+PRUNE_19: 写入 app/src/main/java/io/legado/app/ui/about/AboutScreen.kt
+PRUNE_19: 写入 app/src/main/java/io/legado/app/App.kt
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
