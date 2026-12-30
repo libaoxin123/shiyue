@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.legado.app.R
+import io.legado.app.ui.perf.PerfOverlay
 import io.legado.app.constant.AppConst.appInfo
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppScaffold
@@ -123,6 +124,7 @@ private fun MaterialAboutScreen(
             )
             TextCard(
                 text = versionName,
+                onClick = { PerfOverlay.onVersionTap() },
                 cornerRadius = 8.dp,
                 modifier = Modifier
                     .fillMaxWidth()

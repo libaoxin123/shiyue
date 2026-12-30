@@ -77,6 +77,7 @@ import io.legado.app.utils.getPrefString
 import io.legado.app.utils.isDebuggable
 import io.legado.app.utils.isNightMode
 import kotlinx.coroutines.Dispatchers.Main
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -235,6 +236,8 @@ class App : Application(), SingletonImageLoader.Factory {
             launch { installGmsTlsProvider(appCtx) }
             //初始化封面
             BookCover.toString()
+            // 首帧之后再跑数据库清理、缓存清理、简繁预加载、进度同步，避免与界面争 IO
+            delay(1500)
             //清除过期数据
             appDb.cacheDao.clearDeadline(System.currentTimeMillis())
             if (getPrefBoolean(PreferKey.autoClearExpired, true)) {
