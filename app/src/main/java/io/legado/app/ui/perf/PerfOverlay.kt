@@ -69,13 +69,11 @@ fun PerfOverlayHost(modifier: Modifier = Modifier) {
     var jank by remember { mutableIntStateOf(0) }
     var memMb by remember { mutableIntStateOf(0) }
     var seconds by remember { mutableIntStateOf(0) }
-    var worstMs by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(Unit) {
         var frames = 0
         var windowStart = withFrameNanos { it }
         var last = windowStart
-        var windowWorstNs = 0L
         while (true) {
             val now = withFrameNanos { it }
             val deltaNs = now - last
@@ -83,14 +81,11 @@ fun PerfOverlayHost(modifier: Modifier = Modifier) {
             frames++
             // 单帧超过 24ms 计一次掉帧（60Hz 下两帧以上）
             if (deltaNs > 24_000_000L) jank++
-            if (deltaNs > windowWorstNs) windowWorstNs = deltaNs
             val span = now - windowStart
             if (span >= 1_000_000_000L) {
                 fps = (frames * 1_000_000_000L / span).toInt()
                 frames = 0
                 windowStart = now
-                worstMs = (windowWorstNs / 1_000_000L).toInt()
-                windowWorstNs = 0L
                 seconds++
                 val rt = Runtime.getRuntime()
                 memMb = ((rt.totalMemory() - rt.freeMemory()) / (1024 * 1024)).toInt()
@@ -119,7 +114,7 @@ fun PerfOverlayHost(modifier: Modifier = Modifier) {
             fontFamily = FontFamily.Monospace,
         )
         Text(
-            text = "已测 " + seconds + "s  最长帧 " + worstMs + "ms",
+            text = "已测 " + seconds + "s  点此关闭",
             color = Color(0xFFBDBDBD),
             fontSize = 9.sp,
             fontFamily = FontFamily.Monospace,
