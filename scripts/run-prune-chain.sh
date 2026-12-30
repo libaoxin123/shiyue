@@ -13,6 +13,12 @@ CHAIN=(
   prune-batch2.py
   prune-batch3.py
   prune-batch4.py
+  prune-batch5.py
+  prune-batch5b.py
+  prune-batch6.py
+  prune-batch6-repair.py
+  prune-batch7.py
+  prune-batch8a.py
   prune-batch9a.py
   prune-batch9b.py
   prune-batch9c.py
