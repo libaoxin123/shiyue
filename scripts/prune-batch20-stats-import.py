@@ -35,6 +35,7 @@ private val SHIYUE_TAIL_SITE = Regex(
     """(?i)[\-_—\s]*(www\.[\w.\-]+|[\u4e00-\u9fa5]{2,8}(小说网|书屋|书城|电子书下载))$"""
 )
 private val SHIYUE_SPACES = Regex("""\s{2,}""")
+private val SHIYUE_VOLUME = Regex("""^第?[0-9一二三四五六七八九十百千]{1,5}[卷册部]$|^(?i:v|vol\.?)\s?\d{1,3}$""")
 
 internal fun shiyueCleanFileName(raw: String): String {
     var s = raw.trim()
@@ -52,7 +53,11 @@ internal fun shiyueSmartNameAuthor(text: String): Pair<String, String>? {
     fun valid(name: String, author: String): Boolean {
         if (name.length !in 1..60 || author.length !in 1..24) return false
         if (name == author) return false
-        return !SHIYUE_TAG_WORDS.containsMatchIn(author)
+        if (SHIYUE_TAG_WORDS.containsMatchIn(author)) return false
+        // 全数字/纯卷号不会被当成作者，避开《书名》(3)、书名_2 这类误拆
+        if (author.none { it.isLetter() }) return false
+        if (SHIYUE_VOLUME.containsMatchIn(author)) return false
+        return true
     }
 
     fun pair(name: String, author: String): Pair<String, String>? {
@@ -144,8 +149,7 @@ def add_strings(path: pathlib.Path, add: str, changed: list, skipped: list) -> N
     if idx < 0:
         skipped.append(str(path) + " 没有 </resources>")
         return
-    out = src[:idx] + add + src[idx:]
-    path.write_text(out, encoding="utf-8")
+    path.write_text(src[:idx] + add + src[idx:], encoding="utf-8")
     changed.append(str(path))
 
 
