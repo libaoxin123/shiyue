@@ -2718,16 +2718,11 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCurlFrontShadow
             ) * 180.0 / PI).toFloat()
             withTransform({ rotate(rotation, Offset(frame.control1.x, frame.control1.y)) }) {
                 drawRect(
-                    Brush.horizontalGradient(
-                        if (reverse) listOf(
-                            Color(ReaderCurlVisualPolicy.frontShadowDarkArgb),
-                            Color.Transparent
-                        ) else listOf(
-                            Color.Transparent,
-                            Color(ReaderCurlVisualPolicy.frontShadowDarkArgb)
-                        ),
-                        left,
-                        right
+                    ReaderCurlShadowBrushes.horizontal(
+                        darkFirst = reverse,
+                        left = left,
+                        right = right,
+                        colorArgb = ReaderCurlVisualPolicy.frontShadowDarkArgb
                     ),
                     Offset(
                         left,
@@ -2759,16 +2754,11 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCurlFrontShadow
             val right = if (hmg > diagonal) frame.control2.x + diagonal - hmg else frame.control2.x
             withTransform({ rotate(rotation, Offset(frame.control2.x, frame.control2.y)) }) {
                 drawRect(
-                    Brush.verticalGradient(
-                        if (reverse) listOf(
-                            Color(ReaderCurlVisualPolicy.frontShadowDarkArgb),
-                            Color.Transparent
-                        ) else listOf(
-                            Color.Transparent,
-                            Color(ReaderCurlVisualPolicy.frontShadowDarkArgb)
-                        ),
-                        top,
-                        bottom
+                    ReaderCurlShadowBrushes.vertical(
+                        darkFirst = reverse,
+                        top = top,
+                        bottom = bottom,
+                        colorArgb = ReaderCurlVisualPolicy.frontShadowDarkArgb
                     ), Offset(left, top), Size(right - left, bottom - top)
                 )
             }
@@ -2855,7 +2845,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCurlBackShadow(
     val right = if (reverse) frame.start1.x + shadowWidth else frame.start1.x
     if (right <= left) return
     withTransform({ rotate(frame.degrees, Offset(frame.start1.x, frame.start1.y)) }) {
-        drawRect(Brush.horizontalGradient(if (reverse) listOf(Color(ReaderCurlVisualPolicy.backShadowDarkArgb), Color.Transparent) else listOf(Color.Transparent, Color(ReaderCurlVisualPolicy.backShadowDarkArgb)), left, right), Offset(left, frame.start1.y), Size(right - left, hypot(size.width.toDouble(), size.height.toDouble()).toFloat()))
+        drawRect(ReaderCurlShadowBrushes.horizontal(reverse, left, right, ReaderCurlVisualPolicy.backShadowDarkArgb), Offset(left, frame.start1.y), Size(right - left, hypot(size.width.toDouble(), size.height.toDouble()).toFloat()))
     }
 }
 
@@ -2865,7 +2855,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCurlFolderShado
     val left = if (reverse) frame.start1.x - 1f else frame.start1.x - width - 1f
     val right = if (reverse) frame.start1.x + width + 1f else frame.start1.x + 1f
     withTransform({ rotate(frame.degrees, Offset(frame.start1.x, frame.start1.y)) }) {
-        drawRect(Brush.horizontalGradient(if (reverse) listOf(Color.Transparent, Color(ReaderCurlVisualPolicy.folderShadowDarkArgb)) else listOf(Color(ReaderCurlVisualPolicy.folderShadowDarkArgb), Color.Transparent), left, right), Offset(left, frame.start1.y), Size(right - left, hypot(size.width.toDouble(), size.height.toDouble()).toFloat()))
+        drawRect(ReaderCurlShadowBrushes.horizontal(!reverse, left, right, ReaderCurlVisualPolicy.folderShadowDarkArgb), Offset(left, frame.start1.y), Size(right - left, hypot(size.width.toDouble(), size.height.toDouble()).toFloat()))
     }
 }
 
@@ -2911,10 +2901,14 @@ private fun ReaderPageCanvas(
     val badgeImage by produceState(cachedBadgeImage, badge) {
         value = badge?.let { it to withContext(Dispatchers.IO) { ReaderBookmarkBadgeRenderer.load(it) } }
     }
-    val pageImages = page.elements.filterIsInstance<ReaderElement.Image>()
-    val cachedImages = pageImages.mapNotNull { element ->
-        cachedImage(element)?.takeUnless(Bitmap::isRecycled)?.let { element to it }
-    }.toMap()
+    val pageImages = remember(page.elements) {
+        page.elements.filterIsInstance<ReaderElement.Image>()
+    }
+    val cachedImages = remember(page.elements) {
+        pageImages.mapNotNull { element ->
+            cachedImage(element)?.takeUnless(Bitmap::isRecycled)?.let { element to it }
+        }.toMap()
+    }
     var images by remember(page.id, page.layoutRevision, page.revision, pageImages) {
         mutableStateOf(cachedImages)
     }
