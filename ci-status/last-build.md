@@ -1,16 +1,16 @@
-run: 52684079203
+run: 52699270885
 result: success
 release-step: success
-time: 2026-12-30T05:30:57Z
+time: 2026-12-30T07:20:39Z
 
 ## apk sizes
 ```
-18205726	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18665902	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25238354	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71897259	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72357430	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78929933	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18205695	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18665884	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25238340	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71897249	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72357425	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78929929	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,18 +31,18 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
-PRUNE_21: 写入 app/src/main/java/io/legado/app/ui/perf/PerfOverlay.kt
 === prune-batch22-version.py ===
-[main 477d79c] chore(version): 应用内版本号跟随发布 tag v0.1.<run>（批次 22）
- 1 file changed, 5 insertions(+), 1 deletion(-)
+PRUNE_SAME 22: 版本号已跟随 GITHUB_RUN_NUMBER
+=== prune-batch23-about-links.py ===
+[main 254fa87] feat(about): 关于页开发人员/项目链接指向本仓库（批次 23）
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 From https://github.com/libaoxin123/shiyue
  * branch            main       -> FETCH_HEAD
-   9e6b613..01e270f  main       -> origin/main
 Current branch main is up to date.
 To https://github.com/libaoxin123/shiyue
- ! [remote rejected] HEAD -> main (cannot lock ref 'refs/heads/main': is at 477d79c3e9713fe7aae34ce3ce2fc9b77bdb2a0e but expected 01e270f1da83655405ad9d2d4381d58348992e6b)
-error: failed to push some refs to 'https://github.com/libaoxin123/shiyue'
-PRUNE_22: 写入 app/build.gradle.kts
+   f3a370b..254fa87  HEAD -> main
+PRUNE_23: AboutScreen.kt 替换 3 处
+PRUNE_23: MiuixAboutScreen.kt 替换 1 处
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
