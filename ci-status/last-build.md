@@ -1,16 +1,16 @@
-run: 52641316249
+run: 52646858253
 result: success
 release-step: success
-time: 2026-12-30T00:18:41Z
+time: 2026-12-30T00:52:54Z
 
 ## apk sizes
 ```
-18024366	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
-18484553	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
-25057016	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
-71630249	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
-72090426	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
-78662922	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
+18023799	app/build/outputs/apk/appCore/release/app-app-core-armeabi-v7a-release.apk
+18483976	app/build/outputs/apk/appCore/release/app-app-core-arm64-v8a-release.apk
+25056449	app/build/outputs/apk/appCore/release/app-app-core-universal-release.apk
+71629713	app/build/outputs/apk/appCore/debug/app-app-core-armeabi-v7a-debug.apk
+72089891	app/build/outputs/apk/appCore/debug/app-app-core-arm64-v8a-debug.apk
+78662395	app/build/outputs/apk/appCore/debug/app-app-core-universal-debug.apk
 ```
 ## failing kotlin files
 ```
@@ -31,6 +31,7 @@ PRUNE_WARN nav-MainRouteSettingsAiProviderEdit: 找不到锚点
 ```
 ## prune log
 ```
+PRUNE_15: localeFilters 已存在，跳过
 PRUNE_15: 保留语言 default + zh（简中）
 === prune-batch16.py ===
 On branch main
@@ -41,8 +42,7 @@ Already up to date.
 Everything up-to-date
 PRUNE_16: 图标动效已存在，跳过
 === prune-batch17-icon.py ===
-python3: can't open file '/home/runner/work/shiyue/shiyue/scripts/prune-batch17-icon.py': [Errno 2] No such file or directory
-PRUNE_INFO prune-batch17-icon.py: 无新改动（幂等重跑），继续
+PRUNE_SAME 17: 图标资源已是朱印拾字，无需改动
 === prune-empty-koin.py ===
 PRUNE_EMPTY koin: viewModel { (bookUrl: String, characterId: String?) ->
 PRUNE_EMPTY koin: viewModel { (bookUrl: String) ->
